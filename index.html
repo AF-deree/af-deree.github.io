@@ -2215,7 +2215,7 @@ window.AFPlanner={markup,mount};
       <div><h4>Follow</h4><a href="${esc(s.instagram)}" ${ext}>Instagram</a><a href="${esc(s.linkedin)}" ${ext}>LinkedIn</a></div>
       <div><h4>Contact</h4><a href="#partners">Write to the board</a><a href="${esc(s.certificateCheck)}" ${ext}>Certificate check</a><span style="display:block;padding:4px 0;user-select:all">${esc(s.email)}</span></div>
       <p class="madeby">Designed by Faidon Papathanasiou, President 2026–27</p>
-      <div class="base"><span>© ${y} ${esc(s.name)}, ${esc(s.college)}. All rights reserved.</span><span>Student society website. Not an official publication of ${esc(s.college)}.</span><span class="tm">The CFA® Program is administered by CFA Institute, which grants the CFA® charter. CFA®, Chartered Financial Analyst®, CIPM®, and CFA Institute Investment Foundations® are registered trademarks owned by CFA Institute.</span></div>
+      <div class="base"><span>© ${y} ${esc(s.name)}, ${esc(s.college)}. All rights reserved.</span><span>Student society website. Not an official publication of ${esc(s.college)}. We count visits anonymously, with no cookies.</span><span class="tm">The CFA® Program is administered by CFA Institute, which grants the CFA® charter. CFA®, Chartered Financial Analyst®, CIPM®, and CFA Institute Investment Foundations® are registered trademarks owned by CFA Institute.</span></div>
     </div>`;
   }
 
@@ -2290,4 +2290,33 @@ window.AFPlanner={markup,mount};
 
 
 
+
+<!-- Visit counter: GoatCounter (no cookies, no personal data). Counts page views and a few anonymous planner actions; never ticks, plans or codes. -->
+<script>
+window.goatcounter={no_onload:true};
+window.afCount=function(path,ev){try{if(location.hostname==="localhost"||location.hostname==="127.0.0.1")return;if(window.goatcounter&&goatcounter.count){goatcounter.count({path:path,event:!!ev})}else{(window.__afq=window.__afq||[]).push([path,ev])}}catch(e){}};
+window.afFlush=function(){(window.__afq||[]).forEach(function(x){afCount(x[0],x[1])});window.__afq=[]};
+</script>
+<script data-goatcounter="https://dereeafsociety.goatcounter.com/count" async src="https://gc.zgo.at/count.js" onload="afFlush()"></script>
+<script>
+(function(){
+  // Page views: one per section of the site (#planner, #desks, …).
+  var last="";
+  function view(){var v=(location.hash||"#home").slice(1)||"home";if(v===last)return;last=v;afCount("/"+(v==="home"?"":v))}
+  window.addEventListener("hashchange",view);view();
+  // Planner actions, counted once per visit each. Only the action's name is sent.
+  var done={};function once(k){if(done[k])return;done[k]=1;afCount("planner: "+k,true)}
+  document.addEventListener("change",function(e){var t=e.target;if(t&&t.dataset&&t.dataset.id&&t.checked)once("ticked a course")},true);
+  function mem(){try{return !!(JSON.parse(localStorage.getItem("af-planner")||"{}")||{}).unlocked}catch(e){return false}}
+  var wasMem=mem();
+  function checkUnlock(){setTimeout(function(){if(!wasMem&&mem()){wasMem=true;once("unlocked members' tools")}},60)}
+  document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-unlock],[data-view],[data-saveplan],[data-export]");if(!t)return;
+    if(t.dataset.unlock)checkUnlock();
+    else if(t.dataset.view==="plan")once("opened my plan");
+    else if(t.dataset.view==="map")once("opened prerequisite map");
+    else if(t.dataset.saveplan)once("saved a plan");
+    else if(t.dataset.export)once("export "+t.dataset.export)},true);
+  document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.dataset&&e.target.dataset.unlockin)checkUnlock()},true);
+})();
+</script>
 </body></html>
