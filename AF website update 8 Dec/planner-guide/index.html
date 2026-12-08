@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How to use the Degree Planner · A&amp;F Society Deree</title>
+<meta name="description" content="A step-by-step guide to the Accounting & Finance Society's Degree Planner: tick your courses, see what to take next, and build your plan term by term.">
+<meta property="og:title" content="How to use the Degree Planner">
+<meta property="og:description" content="Step-by-step guide for Finance and Accounting & Finance students at Deree.">
+<meta property="og:image" content="https://dereeafsociety.com/planner-guide/media/06-plan.jpg">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{
+  --stone:#F6F5F2; --white:#FFFFFF; --navy:#1E3644; --navy-deep:#13232D; --text:#4A4B4A; --muted:#7A7A76; --rule:#E2DFD8;
+  --gold:#A57F35; --gold-l:#D5BA80; --focus:#2C78B0;
+  --serif:"Newsreader","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:"Source Sans 3","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--white);color:var(--text);font-family:var(--sans);font-size:18px;line-height:1.65}
+a{color:inherit} img,video{max-width:100%;display:block} p{margin:0}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:300;color:var(--navy);margin:0;text-wrap:balance;letter-spacing:-.015em}
+.label{display:block;font:600 .78rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;font:600 .8rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.btn:hover{background:transparent;color:var(--navy)}
+.btn.w{background:transparent;border-color:rgba(255,255,255,.75);color:#fff}
+.btn.w:hover{background:#fff;color:var(--navy);border-color:#fff}
+.btn.g{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.g:hover{background:#fff;border-color:#fff;color:var(--navy)}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:28px;min-height:96px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--navy);min-width:0}
+.brand img{height:68px;width:auto;flex:none}
+.brand span{font:400 1.25rem/1.1 var(--serif)}
+.brand small{display:block;font:600 .62rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.nav{margin-left:auto;display:flex;align-items:center;gap:30px}
+.nav a{text-decoration:none;font:600 .76rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--navy);padding:6px 0;border-bottom:1px solid transparent}
+.nav a.cur{border-bottom-color:var(--gold)}
+.nav a.btn{padding:13px 20px;color:#fff;border-bottom:1px solid var(--navy)}
+.nav a.btn:hover{color:var(--navy)}
+@media (max-width:900px){.nav a:not(.btn){display:none}.brand img{height:52px}.brand small{display:none}.top .wrap{min-height:78px}.brand span{font-size:1.05rem}}
+@media (max-width:520px){.nav a.btn{padding:11px 12px;font-size:.68rem}}
+
+/* hero */
+.hero{position:relative;background:var(--navy-deep);color:#fff;overflow:hidden}
+.hero .ph{position:absolute;inset:0}
+.hero .ph img{width:100%;height:100%;object-fit:cover;opacity:.28;filter:grayscale(.3)}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(19,35,45,.96) 30%,rgba(19,35,45,.7))}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center;padding-block:96px 104px}
+.hero .label{color:var(--gold-l)}
+.hero h1{color:#fff;font-size:clamp(2.6rem,5.6vw,4.6rem);line-height:1.02;margin:22px 0 26px}
+.hero h1 em{font-style:italic;color:var(--gold-l)}
+.hero .lede{font-size:1.15rem;max-width:36rem;color:rgba(238,242,244,.86)}
+.hero .btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.hero .disc{margin-top:30px;max-width:36rem;font-size:.95rem;color:rgba(238,242,244,.75);border-left:2px solid var(--gold);padding:4px 0 4px 16px}
+.hero .disc b{color:#fff}
+.hero figure{margin:0;border:1px solid rgba(255,255,255,.18);background:#fff;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.hero figure video{width:100%}
+.stats{display:flex;gap:34px;margin-top:40px;flex-wrap:wrap}
+.stats div{font:300 2.2rem/1 var(--serif);color:#fff}
+.stats small{display:block;font:600 .66rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-l);margin-top:8px}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:44px;padding-block:64px 72px}}
+
+/* free vs members */
+.tiers{background:var(--stone);border-bottom:1px solid var(--rule)}
+.tiers .wrap{display:grid;grid-template-columns:1fr 1fr;gap:0;padding-block:0}
+.tier{padding:48px 44px 52px 0}
+.tier + .tier{padding-left:44px;border-left:1px solid var(--rule)}
+.tier h2{font-size:1.9rem;margin:12px 0 18px}
+.tier ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.tier li{position:relative;padding-left:26px}
+.tier li::before{content:"";position:absolute;left:0;top:.62em;width:12px;height:1px;background:var(--gold)}
+.tier .note{margin-top:18px;font-size:.92rem;color:var(--muted)}
+@media (max-width:800px){.tiers .wrap{grid-template-columns:1fr}.tier{padding:40px 0}.tier + .tier{padding-left:0;border-left:0;border-top:1px solid var(--rule)}}
+
+/* layout */
+.body{padding-block:90px 110px}
+.body .wrap{display:grid;grid-template-columns:250px 1fr;gap:70px;align-items:start}
+.toc{position:sticky;top:124px;font-size:.92rem}
+.toc .label{margin-bottom:16px;color:var(--navy)}
+.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--rule)}
+.toc a{display:flex;gap:12px;text-decoration:none;color:var(--muted);padding:6px 0 6px 16px;margin-left:-1px;border-left:2px solid transparent;line-height:1.35}
+.toc a span{font:600 .72rem/1.7 var(--sans);letter-spacing:.08em;color:var(--gold);min-width:18px}
+.toc a:hover{color:var(--navy)}
+.toc a.on{color:var(--navy);border-left-color:var(--gold);font-weight:600}
+.toc .grp{font:600 .66rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--navy);padding:18px 0 6px 16px}
+.toc .grp:first-child{padding-top:4px}
+.mtoc{display:none}
+@media (max-width:980px){.body .wrap{grid-template-columns:1fr;gap:0}.toc{display:none}
+  .mtoc{display:block;margin-bottom:56px;border:1px solid var(--rule);background:var(--stone)}
+  .mtoc summary{cursor:pointer;padding:18px 20px;font:600 .78rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--navy)}
+  .mtoc ol{margin:0;padding:0 20px 18px 40px;columns:1}
+  .mtoc li{padding:3px 0}.mtoc a{text-decoration:none;color:var(--text)}}
+
+.part{margin-bottom:30px}
+.part + .step{border-top:0}
+.parthead{padding:8px 0 34px;border-bottom:1px solid var(--navy);margin-bottom:0}
+.parthead h2{font-size:clamp(2rem,3.6vw,2.8rem);line-height:1.1;margin-top:10px}
+.parthead p{margin-top:12px;color:var(--muted);max-width:40rem}
+.parthead.lock .label::after{content:" · Members";color:var(--gold)}
+
+.step{padding:56px 0 64px;border-bottom:1px solid var(--rule)}
+.step:last-child{border-bottom:0}
+.step .num{font:300 1rem var(--serif);color:var(--gold);display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.step .num::after{content:"";width:36px;height:1px;background:var(--gold)}
+.step h3{font-size:clamp(1.7rem,2.8vw,2.3rem);line-height:1.12;margin-bottom:18px}
+.step .txt{max-width:44rem}
+.step .txt p + p,.step .txt p + ul,.step .txt ul + p{margin-top:14px}
+.step ul.how{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px;max-width:44rem}
+.step ul.how li{position:relative;padding-left:26px}
+.step ul.how li::before{content:"";position:absolute;left:0;top:.62em;width:12px;height:1px;background:var(--gold)}
+.step b{color:var(--navy);font-weight:600}
+.tag{display:inline-block;font:600 .66rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:5px 8px;border:1px solid var(--rule);color:var(--navy);background:#fff;vertical-align:2px;white-space:nowrap}
+.tag.gold{border-color:var(--gold);color:var(--gold)}
+.tag.red{border-color:#F1D6CF;background:#FBEDE9;color:#A0452E}
+.tag.grey{background:#EEEDE9;border-color:#EEEDE9;color:var(--muted)}
+.tag.navy{background:var(--navy);border-color:var(--navy);color:#fff}
+
+/* demo frames */
+.shot{margin:32px 0 0;border:1px solid var(--rule);background:var(--stone);box-shadow:0 18px 40px rgba(19,35,45,.08)}
+.shot .bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid var(--rule);background:#fff}
+.shot .bar i{width:9px;height:9px;border-radius:50%;background:var(--rule)}
+.shot .bar span{margin-left:10px;font:600 .7rem var(--sans);letter-spacing:.08em;color:var(--muted)}
+.shot video,.shot img{width:100%;height:auto;background:#fff}
+.shot.narrow{max-width:460px}
+.shot figcaption{padding:12px 16px;font-size:.86rem;color:var(--muted);background:#fff;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:16px;align-items:center}
+.shot figcaption button{font:600 .66rem var(--sans);letter-spacing:.14em;text-transform:uppercase;background:none;border:1px solid var(--rule);padding:7px 10px;color:var(--navy);cursor:pointer;flex:none}
+.shot figcaption button:hover{border-color:var(--navy)}
+
+.tip{margin-top:26px;padding:20px 24px;background:var(--stone);border-left:2px solid var(--gold);font-size:.96rem;max-width:44rem}
+.tip b{display:block;font:600 .7rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.rules{margin-top:26px;border-top:1px solid var(--rule);max-width:44rem}
+.rules div{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:14px 0;border-bottom:1px solid var(--rule);font-size:.96rem}
+.rules dt,.rules .k{font:600 .72rem/1.9 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--navy)}
+@media (max-width:600px){.rules div{grid-template-columns:1fr;gap:4px}}
+
+.unlock{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:30px;border:1px solid var(--rule);max-width:none}
+.unlock div{padding:22px 20px;border-right:1px solid var(--rule);font-size:.94rem}
+.unlock div:last-child{border-right:0}
+.unlock span{display:block;font:300 2rem/1 var(--serif);color:var(--gold);margin-bottom:12px}
+@media (max-width:760px){.unlock{grid-template-columns:1fr 1fr}.unlock div:nth-child(2){border-right:0}.unlock div:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
+
+/* faq */
+.faq{background:var(--stone);padding-block:100px}
+.faq .wrap{display:grid;grid-template-columns:320px 1fr;gap:70px}
+.faq h2{font-size:clamp(2.1rem,4vw,3rem);line-height:1.08;margin-top:14px}
+.faq details{border-bottom:1px solid var(--rule);padding:22px 0}
+.faq details:first-child{border-top:1px solid var(--navy)}
+.faq summary{cursor:pointer;list-style:none;font:400 1.3rem/1.3 var(--serif);color:var(--navy);display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:300 1.6rem/1 var(--serif);color:var(--gold)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin-top:12px;max-width:44rem}
+@media (max-width:900px){.faq .wrap{grid-template-columns:1fr;gap:30px}}
+
+.cta{background:var(--navy-deep);color:#fff;text-align:center;padding-block:100px}
+.cta h2{color:#fff;font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:1.05}
+.cta p{margin:18px auto 0;max-width:34rem;color:rgba(238,242,244,.8)}
+.cta .btns{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:34px}
+
+footer{background:var(--navy-deep);color:rgba(238,242,244,.6);font-size:.85rem;border-top:1px solid rgba(238,242,244,.12)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:30px}
+footer a{color:var(--gold-l);text-decoration:none}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/logo-navy.png" alt=""><span>Accounting &amp; Finance Society<small>Deree – The American College of Greece</small></span></a>
+    <nav class="nav" aria-label="Main"><a href="../#about">About</a><a href="../#events">Events</a><a href="../#desks">Join a Desk</a><a class="cur" href="../#planner">Degree Planner</a><a class="btn" href="../#planner">Open the planner</a></nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="ph"><img src="../assets/events/athex25.jpg" alt=""></div>
+  <div class="wrap">
+    <div>
+      <span class="label">Degree Planner · Guide</span>
+      <h1>How to use the <em>Degree Planner.</em></h1>
+      <p class="lede">Everything the planner does, step by step: from ticking your first course to a full term-by-term plan you can take to your advisor. Each step has a short clip of the real planner.</p>
+      <div class="btns"><a class="btn g" href="../#planner">Open the planner</a><a class="btn w" href="#s1">Start the guide</a></div>
+      <p class="disc"><b>Planning aid, not official advising.</b> The planner is built by the Accounting &amp; Finance Society. Always confirm your plan with your academic advisor before you register.</p>
+    </div>
+    <figure><video src="media/06-plan.mp4" poster="media/06-plan.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Clip: building a term-by-term plan in the Degree Planner"></video></figure>
+  </div>
+</section>
+
+<section class="tiers">
+  <div class="wrap">
+    <div class="tier">
+      <span class="label">Free for everyone</span>
+      <h2>Check where you stand.</h2>
+      <ul><li>The checklist for your program and catalog</li><li>Level rules and prerequisites, applied as you tick</li><li>Your next semester: what's open and what matters most</li><li>The prerequisite map</li><li>A plain-text summary to copy for your advisor</li></ul>
+    </div>
+    <div class="tier">
+      <span class="label">Free with your ACG email</span>
+      <h2>Plan the whole degree.</h2>
+      <ul><li>My plan: every term until graduation, with your chosen load and summers</li><li>Your projected finish date</li><li>Career tracks and ACCA planning</li><li>What if: switching majors or adding a minor</li><li>GPA calculator: your CI and what you need for honours</li><li>Saved plans, share links, PNG and PDF downloads, and backups</li></ul>
+      <p class="note">Just enter your ACG email. <a href="#s7">Step 7</a> shows how.</p>
+    </div>
+  </div>
+</section>
+
+<section class="body" id="guide">
+  <div class="wrap">
+    <nav class="toc" aria-label="Guide contents">
+      <span class="label">Contents</span>
+      <ol>
+        <li class="grp">The basics</li>
+        <li><a href="#s1"><span>01</span>Choose your program</a></li>
+        <li><a href="#s2"><span>02</span>Tick what you've done</a></li>
+        <li><a href="#s3"><span>03</span>Locked courses and waivers</a></li>
+        <li><a href="#s4"><span>04</span>Find a course fast</a></li>
+        <li><a href="#s5"><span>05</span>Your next semester</a></li>
+        <li><a href="#s6"><span>06</span>The prerequisite map</a></li>
+        <li class="grp">Members' tools</li>
+        <li><a href="#s7"><span>07</span>Unlock the members' tools</a></li>
+        <li><a href="#s8"><span>08</span>Build your plan</a></li>
+        <li><a href="#s9"><span>09</span>Move a course</a></li>
+        <li><a href="#s10"><span>10</span>Swap an option course</a></li>
+        <li><a href="#s11"><span>11</span>Pick a career track</a></li>
+        <li><a href="#s12"><span>12</span>What if I switched?</a></li>
+        <li><a href="#s13"><span>13</span>When will I finish?</a></li>
+        <li><a href="#s14"><span>14</span>Save, download, move devices</a></li>
+        <li><a href="#s15"><span>15</span>Build your timetable</a></li>
+        <li><a href="#s16"><span>16</span>Track your GPA and honours</a></li>
+        <li class="grp">Help</li>
+        <li><a href="#faq"><span>?</span>Questions</a></li>
+      </ol>
+    </nav>
+
+    <div class="content">
+      <details class="mtoc"><summary>Contents · 14 steps</summary>
+        <ol><li><a href="#s1">Choose your program</a></li><li><a href="#s2">Tick what you've done</a></li><li><a href="#s3">Locked courses and waivers</a></li><li><a href="#s4">Find a course fast</a></li><li><a href="#s5">Your next semester</a></li><li><a href="#s6">The prerequisite map</a></li><li><a href="#s7">Unlock the members' tools</a></li><li><a href="#s8">Build your plan</a></li><li><a href="#s9">Move a course</a></li><li><a href="#s10">Swap an option course</a></li><li><a href="#s11">Pick a career track</a></li><li><a href="#s12">What if I switched?</a></li><li><a href="#s13">When will I finish?</a></li><li><a href="#s14">Save, download, move devices</a></li><li><a href="#s15">Build your timetable</a></li><li><a href="#s16">Track your GPA and honours</a></li><li><a href="#faq">Questions</a></li></ol>
+      </details>
+
+      <div class="parthead">
+        <span class="label">Part one</span>
+        <h2>The basics</h2>
+        <p>Open to everyone. Five minutes with your transcript is all you need.</p>
+      </div>
+
+      <article class="step" id="s1">
+        <div class="num">01</div>
+        <h3>Choose your program and catalog</h3>
+        <div class="txt">
+          <p>At the top of the planner, pick your <b>program</b>: BSc Finance, BSc Accounting &amp; Finance, the Finance minor or the Accounting &amp; Financial Management minor.</p>
+          <p>For the two majors, also pick your <b>catalog</b>: Fall 2026 or Fall 2021. It's the catalog you entered under, not the current year. The requirement sheets differ, so the wrong one gives you the wrong courses. If you're not sure, ask your advisor.</p>
+          <p>The panel on the right counts your credits. Every square is one credit of the degree, coloured by Liberal Education, Concentration and Electives.</p>
+        </div>
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>dereeafsociety.com/#planner</span></div><video src="media/01-program.mp4" poster="media/01-program.jpg" muted loop playsinline preload="none"></video></figure>
+      </article>
+
+      <article class="step" id="s2">
+        <div class="num">02</div>
+        <h3>Tick the courses you've completed</h3>
+        <div class="txt">
+          <p>Go through the checklist and tick every course you've passed. Keep your transcript or degree audit open next to it. Your credits update at the top and in the bar that follows you down the page.</p>
+          <ul class="how">
+            <li>A box with a <b>dashed outline</b> can't be ticked yet: you haven't met its prerequisites or its level rule. Tick the courses it needs and it opens.</li>
+            <li><span class="tag gold">Unlocks 10</span> means 10 later courses depend on this one. The higher the number, the sooner you want it.</li>
+            <li><span class="tag">Summer</span> means the course ran last summer, so it may run again.</li>
+            <li>Select a course code to open its official syllabus on acg.edu.</li>
+            <li>For Liberal Education designated electives, tick the slot once you've taken any course that fills it.</li>
+          </ul>
+        </div>
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Checklist</span></div><video src="media/02-tick.mp4" poster="media/02-tick.jpg" muted loop playsinline preload="none"></video></figure>
+        <div class="tip"><b>Your ticks stay put</b>Everything is saved in your browser automatically. You don't need an account, and your ticks and plans never leave your browser. To use another device, see <a href="#s14">step 14</a>.</div>
+      </article>
+
+      <article class="step" id="s3">
+        <div class="num">03</div>
+        <h3>Locked courses and waivers</h3>
+        <div class="txt">
+          <p>Each locked course tells you why it's locked:</p>
+        </div>
+        <div class="rules">
+          <div><span class="k"><span class="tag red">Prereqs needed</span></span><span>A course it requires isn't ticked yet. The ones you've done show a ✓.</span></div>
+          <div><span class="k"><span class="tag red">L5 locked</span></span><span>Level 5 opens after 4 Level 4 courses.</span></div>
+          <div><span class="k"><span class="tag red">L6 locked</span></span><span>Level 6 opens after all Level 4 courses and 4 Level 5 courses.</span></div>
+          <div><span class="k">Asterisk *</span><span>The prerequisite isn't on your requirement sheet. Make sure you've taken it, placed out of it or had it waived.</span></div>
+        </div>
+        <div class="txt" style="margin-top:22px">
+          <p>If Advising waived a prerequisite for you, select <b>I had this waived</b>. The course opens, and the waiver is noted in the summary you give your advisor. Select <b>Undo</b> to take it back.</p>
+        </div>
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Waiver</span></div><video src="media/03-waiver.mp4" poster="media/03-waiver.jpg" muted loop playsinline preload="none"></video></figure>
+      </article>
+
+      <article class="step" id="s4">
+        <div class="num">04</div>
+        <h3>Find a course fast</h3>
+        <div class="txt">
+          <p>Use the filters above the checklist:</p>
+          <ul class="how">
+            <li><b>To do</b>: everything you haven't ticked.</li>
+            <li><b>Open now</b>: courses you're allowed to take next. This is the one to use when you register.</li>
+            <li><b>Done</b>: what you've ticked, to double-check against your transcript.</li>
+          </ul>
+          <p>Or type a course code or part of a name in the search box, for example <b>FN 3213</b> or <b>corporate</b>.</p>
+        </div>
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Filters and search</span></div><video src="media/04-find.mp4" poster="media/04-find.jpg" muted loop playsinline preload="none"></video></figure>
+      </article>
+
+      <article class="step" id="s5">
+        <div class="num">05</div>
+        <h3>See what to take next semester</h3>
+        <div class="txt">
+          <p>The <b>Next</b> tab on the right is your registration shortlist:</p>
+          <ul class="how">
+            <li><b>Level status</b>: whether Level 5 and Level 6 are open for you, and what you still need for each.</li>
+            <li><b>Next term</b>: for Spring 2027, only courses on the actual Spring 2027 schedule are listed as open.</li>
+            <li><b>Required, most important first</b>: your open required courses, sorted so the ones that unlock the most later courses come first. Take those early and you won't get stuck waiting on a prerequisite in your final year.</li>
+          </ul>
+        </div>
+        <figure class="shot narrow"><div class="bar"><i></i><i></i><i></i><span>Next tab</span></div><img src="media/next.jpg" alt="The Next tab: Level 5 unlocked, next term Spring 2027, and required courses sorted by how many courses they unlock" loading="lazy"></figure>
+      </article>
+
+      <article class="step" id="s6">
+        <div class="num">06</div>
+        <h3>Trace any course on the prerequisite map</h3>
+        <div class="txt">
+          <p>Switch to <b>Prerequisite map</b>. Every course that's part of a prerequisite chain is laid out by level: <span class="tag navy">Done</span> filled navy, open in white, and locked with a dashed outline.</p>
+          <p>Select a course to see its chain. On the left is what it <b>needs first</b>, on the right what it <b>leads to</b>. Below, it tells you how many courses it builds on and unlocks, with a box to mark it completed. Select any course in the chain to follow it further, or <b>All courses</b> to go back.</p>
+        </div>
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Prerequisite map</span></div><video src="media/05-map.mp4" poster="media/05-map.jpg" muted loop playsinline preload="none"></video></figure>
+        <div class="tip"><b>Good for</b>Working out why a Level 6 course is still locked, or which one course is holding back three others.</div>
+      </article>
+
+      <div class="parthead lock" style="margin-top:56px">
+        <span class="label">Part two</span>
+        <h2>Members' tools</h2>
+        <p>Plan every term until graduation, compare options and take it to your advisor. Membership is free.</p>
+      </div>
+
+      <article class="step" id="s7">
+        <div class="num">07</div>
+        <h3>Unlock the members' tools</h3>
+        <div class="txt">
+          <p>Members' tools show a lock until you enter your ACG email. It's free, and there's no password or code:</p>
+        </div>
+        <div class="unlock">
+          <div><span>1</span>Open any tool with a lock, for example <b>My plan</b>.</div>
+          <div><span>2</span>Type your <b>ACG email</b>, the one ending in acg.edu.</div>
+          <div><span>3</span>Tick the box if you'd like <b>Society event news</b>. It's optional.</div>
+          <div><span>4</span>Select <b>Unlock</b>. Your browser stays unlocked.</div>
+        </div>
+        <div class="txt" style="margin-top:22px"><p>Your email goes to the A&amp;F Society only. Your courses, grades and plans never leave your browser. Want to join the Society too? <a href="https://forms.cloud.microsoft/e/Vzj69WUK97" target="_blank" rel="noopener">Sign up with the form ↗</a></p></div>
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Members' tools</span></div><img src="media/lock.jpg" alt="The members' tools card with a box for your ACG email and an Unlock button" loading="lazy"></figure>
+      </article>
+
+      <article class="step" id="s8">
+        <div class="num">08</div>
+        <h3>Build your plan, term by term</h3>
+        <div class="txt">
+          <p>Open <b>My plan</b>. The planner lays out every remaining course, term by term until you graduate, with your <b>projected finish</b> at the top. It schedules the courses that unlock the most first, so prerequisites never hold you up.</p>
+          <p>Then set it to how you actually want to study:</p>
+          <ul class="how">
+            <li><b>Fall / spring</b>: 9, 12, 15 or 18 credits a term.</li>
+            <li><b>Summers</b>: none, Summer I only, or Summer I and II, at 3 or 6 credits each.</li>
+          </ul>
+          <p>Every change updates the plan and your finish date straight away. The box at the bottom of the panel shows what summers would change, for example "With both summer sessions: Fall 2028".</p>
+        </div>
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>My plan</span></div><video src="media/06-plan.mp4" poster="media/06-plan.jpg" muted loop playsinline preload="none"></video></figure>
+        <div class="txt" style="margin-top:30px"><p>The plan follows Deree's real constraints:</p></div>
+        <div class="rules">
+          <div><span class="k">Spring 2027</span><span>Only major courses on the Spring 2027 schedule. Later springs and all falls assume every course runs.</span></div>
+          <div><span class="k">Summer I</span><span>Liberal Education courses, electives and the major courses that ran in Summer 2026.</span></div>
+          <div><span class="k">Summer II</span><span>Liberal Education courses, electives and the dissertation only. Very few major courses run then.</span></div>
+          <div><span class="k">Dissertation</span><span>FN 4980 runs over two terms in a row. It can't go from Spring straight to Fall, or from Summer I to Summer II.</span></div>
+          <div><span class="k">Internship</span><span>A full-time placement, so it's the only course in its term.</span></div>
+        </div>
+      </article>
+
+      <article class="step" id="s9">
+        <div class="num">09</div>
+        <h3>Move a course to another term</h3>
+        <div class="txt">
+          <p>Select any course in your plan and choose a new term under <b>Move to</b>. Terms that wouldn't work are greyed out, with the reason, for example "Not running in Spring 2027". The planner rebuilds everything else around the courses you've placed.</p>
+          <p>A course you've moved shows <b>Let the planner place it</b>, to hand it back. <b>Reset to the suggestion</b> undoes all your changes.</p>
+        </div>
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Move a course</span></div><video src="media/07-move.mp4" poster="media/07-move.jpg" muted loop playsinline preload="none"></video></figure>
+      </article>
+
+      <article class="step" id="s10">
+        <div class="num">10</div>
+        <h3>Swap an option course</h3>
+        <div class="txt">
+          <p>Where your sheet says "choose one of", the planner picks for you. To pick yourself, select the course and use <b>Swap for another</b>. Courses that can't run in that term are greyed out.</p>
+          <p><b>Remove this option</b> tells the planner not to use that course at all, and it picks another.</p>
+        </div>
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Swap an option</span></div><video src="media/08-swap.mp4" poster="media/08-swap.jpg" muted loop playsinline preload="none"></video></figure>
+      </article>
+
+      <article class="step" id="s11">
+        <div class="num">11</div>
+        <h3>Pick a career track</h3>
+        <div class="txt">
+          <p>In the <b>Career</b> tab, choose a direction:</p>
+          <ul class="how">
+            <li>Investment banking &amp; M&amp;A</li>
+            <li>Big Four audit &amp; accounting</li>
+            <li>Forensic, risk &amp; compliance</li>
+            <li>Markets, trading &amp; asset management</li>
+            <li>Banking &amp; credit</li>
+            <li>Shipping finance</li>
+            <li>Fintech &amp; data</li>
+            <li>Sustainable finance</li>
+            <li>Startups &amp; venture capital</li>
+          </ul>
+          <p>The planner shows which of your electives fit that track. My plan then picks those courses for your option groups wherever it can, marked with the track's name.</p>
+          <p>The same tab shows <b>ACCA exemptions</b> for accredited degrees: which papers you'd be exempt from, and which courses you still need for them.</p>
+        </div>
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Career tab</span></div><video src="media/09-career.mp4" poster="media/09-career.jpg" muted loop playsinline preload="none"></video></figure>
+        <div class="tip"><b>Suggestions, not requirements</b>Career tracks are the Society's suggestions. Talk to a professor before you build your schedule around one.</div>
+      </article>
+
+      <article class="step" id="s12">
+        <div class="num">12</div>
+        <h3>What if I switched, or added a minor?</h3>
+        <div class="txt">
+          <p>In the <b>What if</b> tab, choose another major or a minor. You'll see how many of your credits would already count, the required courses you'd still need, and which of your courses wouldn't count.</p>
+          <p>Select <b>Open it with these courses ticked</b> to try that program with your ticks carried over. Switching majors needs Advising's approval, and you may be moved to the current catalog.</p>
+        </div>
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>What if</span></div><video src="media/10-whatif.mp4" poster="media/10-whatif.jpg" muted loop playsinline preload="none"></video></figure>
+      </article>
+
+      <article class="step" id="s13">
+        <div class="num">13</div>
+        <h3>When will I finish?</h3>
+        <div class="txt">
+          <p>The <b>Finish</b> tab shows your projected last term at your current load and summers. Select <b>See the plan, term by term</b> to jump to My plan.</p>
+          <p><b>Copy summary</b> copies a plain-text list of what you've done, what's left, any waivers and (for members) your plan, ready to paste into an email to your advisor. <b>Clear this program</b> starts again. Select it twice to confirm. Your saved plans are kept.</p>
+        </div>
+        <figure class="shot narrow"><div class="bar"><i></i><i></i><i></i><span>Finish tab</span></div><img src="media/finish.jpg" alt="The Finish tab showing a projected last term of Fall 2029" loading="lazy"></figure>
+      </article>
+
+      <article class="step" id="s14">
+        <div class="num">14</div>
+        <h3>Save, download and move devices</h3>
+        <div class="txt">
+          <p>Under your plan, name it and select <b>Save plan</b>. You can keep up to 8 plans per program, for example one with summers and one without, and open any of them later to compare.</p>
+          <ul class="how">
+            <li><b>Image</b>: a PNG of your plan for your phone or WhatsApp.</li>
+            <li><b>PDF</b>: one page to email your advisor.</li>
+            <li><b>Copy as text</b>: paste it into an email or your notes.</li>
+            <li><b>Backup file</b>: moves your ticks and plans to another device. On the new device, select <b>Open a backup file</b>.</li>
+            <li><b>Share link</b>: a link and QR code that open your plan, read-only, for your advisor or a friend. They can copy it into their own planner. Your grades are never included.</li>
+          </ul>
+        </div>
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Save and download</span></div><video src="media/11-save.mp4" poster="media/11-save.jpg" muted loop playsinline preload="none"></video></figure>
+        <figure class="shot narrow"><div class="bar"><i></i><i></i><i></i><span>Share link</span></div><img src="media/share.jpg" alt="The Save this plan panel with the Share link button open, showing the link, a Copy button and a QR code" loading="lazy"></figure>
+        <div class="tip"><b>Before you clear your browser</b>Plans are saved in this browser only. Download a backup file first, or you'll lose them.</div>
+      </article>
+
+      <article class="step" id="s15">
+        <div class="num">15</div>
+        <h3>Build your timetable</h3>
+        <div class="txt">
+          <p>Open <b>Timetable</b>, next to My plan. It's open to everyone, and it uses the Registrar's class schedule for the term, with every section, lab and instructor.</p>
+          <ul class="how">
+            <li><b>Your courses</b>: if you've ticked courses, it starts with the ones your plan has for next term. Add any other course by code or name, for example Liberal Education courses and electives.</li>
+            <li><b>What suits you</b>: tap a day to make it <b>rather free</b> or <b>not available</b>, choose the earliest start and latest finish, keep a time free (lunch, work, the gym), and pick <b>fewest days on campus</b> or <b>lighter days</b>.</li>
+            <li><b>Build my timetable</b> checks every combination of sections and shows the best clash-free options, each telling you anything it couldn't fit. Labs always come with their own section.</li>
+            <li><b>Professor</b>: under each course, choose a professor you'd like. The builder tries to give you one of their sections, and tells you if it can't fit them in.</li>
+            <li>Change any section by hand, or tick <b>Keep</b> to hold an exact section in place. Clashes show in red.</li>
+            <li><b>Copy for myACG</b> gives you the section codes (like AF 2007 B 1) to register with. <b>Add to my calendar</b> puts every class in your phone's calendar for the whole term.</li>
+          </ul>
+        </div>
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>dereeafsociety.com/#planner/timetable</span></div><video src="media/12-timetable.mp4" poster="media/12-timetable.jpg" muted loop playsinline preload="none"></video></figure>
+        <div class="tip"><b>Before you register</b>Seats aren't in the Registrar's schedule, so check them in myACG. Also check the final exams schedule for clashes, as the Registrar asks. The Registrar's schedule and myACG are the official record.</div>
+      </article>
+
+      <article class="step" id="s16">
+        <div class="num">16</div>
+        <h3>Track your GPA and honours</h3>
+        <div class="txt">
+          <p>Open the <b>GPA</b> tab in the side panel. Deree calls your GPA your <b>CI</b> (cumulative index).</p>
+          <ul class="how">
+            <li><b>From my grades</b>: pick a grade for each course you've ticked. Or choose <b>I know my CI</b> and type the CI and credits from your myACG transcript.</li>
+            <li><b>What you need from here</b> shows the average you need over your remaining credits for good standing (2.00), Cum Laude (3.30), Magna Cum Laude (3.50) and Summa Cum Laude (3.70), and whether you're already above each one.</li>
+            <li><b>Try your next semester</b> lists the courses your plan has for next term. Choose the grades you're aiming for to see your term GPA, your CI after it, and whether it makes the Dean's List (3.40 or above in a full-time semester).</li>
+          </ul>
+        </div>
+        <figure class="shot narrow"><div class="bar"><i></i><i></i><i></i><span>GPA tab</span></div><img src="media/gpa.jpg" alt="The GPA tab: a CI of 3.71, the average needed for each honours level, and a next-semester preview that makes the Dean's List" loading="lazy"></figure>
+        <div class="tip"><b>Good to know</b>Grade points follow the Deree 2026–27 catalog (A 4.0, A− 3.7, B+ 3.5, B 3.0, C+ 2.5, C 2.0, F 0). Honours also need at least 72 credits taken at Deree. Your grades stay in your browser and are never included in share links. Your transcript is the official record.</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div><span class="label">Help</span><h2>Questions</h2></div>
+    <div>
+      <details><summary>Is this official?</summary><p>No. The planner is a planning aid built by the Accounting &amp; Finance Society, a student society. It's built from the Academic Advising requirement sheets, each course's syllabus on acg.edu and the Spring 2027 schedule. Your academic advisor and your degree audit have the final word, so always confirm your plan with them before you register.</p></details>
+      <details><summary>Do I still need the members' code?</summary><p>No. Just enter your ACG email once. If you already unlocked with the old code, you stay unlocked.</p></details>
+      <details><summary>How does the GPA calculator work?</summary><p>Open the <b>GPA</b> tab, then add your grades or your CI from myACG. It shows what you need from here for good standing and each honours level, and lets you try next semester's grades. <a href="#s16">Step 16</a> has the details.</p></details>
+      <details><summary>My ticks disappeared.</summary><p>Everything is saved in the browser you used. A different browser or device, private browsing, or clearing your browser data starts you from zero. Download a backup file (step 14) and open it wherever you need it.</p></details>
+      <details><summary>Does it work on my phone?</summary><p>Yes. Everything works on a phone, and the PNG download is made for sharing from one. Building a full plan is easier on a laptop.</p></details>
+      <details><summary>A prerequisite or course looks wrong.</summary><p>Prerequisites come from the course syllabi, read in November 2026. Some syllabi are older than the requirement sheets. If something looks wrong, check the syllabus (select the course code), mark a waiver if Advising has approved one, and email us at dc.afsoc@acg.edu so we can fix it for everyone.</p></details>
+      <details><summary>Which programs does it cover?</summary><p>BSc Finance and BSc Business Administration – Accounting &amp; Finance, for both the Fall 2021 and Fall 2026 catalogs, the Finance minor (Fall 2026) and the Accounting &amp; Financial Management minor (Fall 2021).</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <span class="label" style="color:var(--gold-l)">Ready?</span>
+    <h2 style="margin-top:16px">Plan your degree, course by course.</h2>
+    <p>Free to start. Members get the full plan.</p>
+    <div class="btns"><a class="btn g" href="../#planner">Open the planner</a><a class="btn w" href="https://forms.cloud.microsoft/e/Vzj69WUK97" target="_blank" rel="noopener">Join the Society ↗</a></div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Accounting &amp; Finance Society, Deree – The American College of Greece. All rights reserved.</span><span>Student society website. Not an official publication of the College. We count visits anonymously, with no cookies. · <a href="../">dereeafsociety.com</a></span></div></footer>
+
+<script>
+(()=>{
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Play clips only while on screen; load them as they approach.
+  const vids=[...document.querySelectorAll("video")];
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
+    if(e.isIntersecting){if(v.preload==="none")v.preload="auto";if(!reduce)v.play().catch(()=>{})}else v.pause()}),{rootMargin:"200px 0px",threshold:.15});
+  vids.forEach(v=>{io.observe(v);if(reduce){v.removeAttribute("autoplay");v.controls=true}});
+  // Restart button on each clip.
+  document.querySelectorAll(".shot video").forEach(v=>{const f=v.closest("figure");const c=document.createElement("figcaption");
+    c.innerHTML='<span>Example student · not a real record</span><button type="button">Replay</button>';
+    c.querySelector("button").addEventListener("click",()=>{v.currentTime=0;v.play().catch(()=>{})});f.appendChild(c)});
+  // On phones, tap a clip to watch it full screen.
+  document.querySelectorAll(".shot video").forEach(v=>v.addEventListener("click",()=>{if(innerWidth>760)return;
+    if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();else if(v.requestFullscreen)v.requestFullscreen().catch(()=>{});}));
+  if(innerWidth<=760)document.querySelectorAll(".shot figcaption span").forEach(s=>s.textContent="Tap to watch full screen");
+  // Contents highlight.
+  const links=[...document.querySelectorAll(".toc a")],map=new Map(links.map(a=>[a.getAttribute("href").slice(1),a]));
+  const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove("on"));map.get(e.target.id)?.classList.add("on")}}),{rootMargin:"-30% 0px -60% 0px"});
+  document.querySelectorAll(".step,#faq").forEach(s=>so.observe(s));
+  document.querySelectorAll(".mtoc a").forEach(a=>a.addEventListener("click",()=>a.closest("details").open=false));
+})();
+</script>
+<script data-goatcounter="https://dereeafsociety.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
