@@ -47,16 +47,16 @@
     "linkedin": "https://www.linkedin.com/in/faidon-papathanasiou-716600358"
    },
    {
-    "name": "Harry Andriadakis",
-    "role": "Vice President",
-    "photo": "assets/board/harry.jpg",
-    "linkedin": "https://www.linkedin.com/in/harry-andriadakis-3a6b1736b/"
-   },
-   {
     "name": "Joud Zakout",
-    "role": "Treasurer",
+    "role": "Vice President",
     "photo": "assets/board/joud.jpg",
     "linkedin": "https://www.linkedin.com/in/joud-zakout-28a1a1352/"
+   },
+   {
+    "name": "Zoi Takketzi",
+    "role": "Treasurer",
+    "photo": "assets/board/zoi.jpg",
+    "linkedin": ""
    },
    {
     "name": "Shahd Ismail",
@@ -104,75 +104,75 @@
   }
  ],
  "upcoming": [
-    {
-      "start": "2026-11-18",
-      "date": "18 Nov 2026",
-      "type": "Talks",
-      "host": "Department of Accounting, Economics and Finance",
-      "title": "Value Investing: Who, What and Why?",
-      "short": "Value Investing: Who, What and Why?",
-      "speaker": "Prof. George Athanassakos, Ben Graham Chair in Value Investing, Ivey Business School, Western University",
-      "text": "A presentation of FN 4548 – Value Investing, a new course starting in Spring 2027. A rare chance to hear from one of the leading academics in the field before registration opens, and especially useful for Finance majors planning their Spring 2027 courses.",
-      "time": "14:30–15:30",
-      "place": "Simulated Trading Room (STR)",
-      "audience": "All students",
-      "link": "https://forms.cloud.microsoft/e/Zq4KXxkwB7",
-      "linkLabel": "Register",
-      "photo": ""
-    },
-    {
-      "start": "2026-11-23",
-      "date": "23 Nov 2026",
-      "type": "Talks",
-      "host": "",
-      "title": "Helping Brilliant Ideas Become Successful Businesses: An Introduction to Venture Capital and Its Fundamentals",
-      "short": "An Introduction to Venture Capital",
-      "speaker": "Mr. Konstantinos Karakostas, igrow",
-      "text": "How venture capital turns early-stage ideas into businesses: how investors find and assess startups, how deals are structured, and how the ecosystem works. A Q&A follows.",
-      "time": "14:30–15:30",
-      "place": "Simulated Trading Room (STR)",
-      "audience": "Seniors graduating by Dec 2027",
-      "link": "https://forms.cloud.microsoft/e/0hEpxGRZ3W",
-      "linkLabel": "Register",
-      "photo": ""
-    },
-    {
-      "start": "2026-11-25",
-      "date": "25 Nov 2026",
-      "type": "Society",
-      "host": "",
-      "title": "General Assembly 2026–27",
-      "short": "General Assembly 2026–27",
-      "speaker": "",
-      "text": "Meet the new Governing Body, hear the Society's plans for the year, see how to use our Degree Planner and find out how to join a Desk. Pizza will be served. All members are encouraged to attend.",
-      "time": "14:30–15:30",
-      "place": "Simulated Trading Room (STR)",
-      "audience": "All members",
-      "link": "https://forms.cloud.microsoft/e/DXk5Y4U6Yt",
-      "linkLabel": "Register",
-      "photo": ""
-    },
-    {
-      "start": "2026-12-07",
-      "date": "7 Dec 2026",
-      "type": "Talks",
-      "host": "",
-      "title": "CFA® Program Presentation",
-      "short": "CFA® Program Presentation",
-      "speaker": "Presented by CFA Society Greece",
-      "text": "An introduction to the CFA® charter, the exam pathway and what it means for a career in investment management.",
-      "time": "14:30–15:30",
-      "place": "Room to be announced",
-      "audience": "All students",
-      "link": "",
-      "linkLabel": "",
-      "photo": ""
-    }
-  ],
+  {
+   "start": "2026-11-18",
+   "date": "18 Nov 2026",
+   "type": "Talks",
+   "host": "Department of Accounting, Economics and Finance",
+   "title": "Value Investing: Who, What and Why?",
+   "short": "Value Investing: Who, What and Why?",
+   "speaker": "Prof. George Athanassakos, Ben Graham Chair in Value Investing, Ivey Business School, Western University",
+   "text": "A presentation of FN 4548 – Value Investing, a new course starting in Spring 2027. A rare chance to hear from one of the leading academics in the field before registration opens, and especially useful for Finance majors planning their Spring 2027 courses.",
+   "time": "14:30–15:30",
+   "place": "Simulated Trading Room (STR)",
+   "audience": "All students",
+   "link": "https://forms.cloud.microsoft/e/Zq4KXxkwB7",
+   "linkLabel": "Register",
+   "photo": ""
+  },
+  {
+   "start": "2026-11-25",
+   "date": "25 Nov 2026",
+   "type": "Society",
+   "host": "",
+   "title": "General Assembly 2026–27",
+   "short": "General Assembly 2026–27",
+   "speaker": "",
+   "text": "Meet the new Governing Body, hear the Society's plans for the year, see how to use our Degree Planner and find out how to join a Desk. Pizza will be served. All members are encouraged to attend.",
+   "time": "14:30–15:30",
+   "place": "Simulated Trading Room (STR)",
+   "audience": "All members",
+   "link": "https://forms.cloud.microsoft/e/DXk5Y4U6Yt",
+   "linkLabel": "Register",
+   "photo": ""
+  }
+ ],
  "years": [
   {
    "year": "2026–27",
    "events": [
+    {
+     "date": "Dec 2026",
+     "title": "The Value of the CFA® Charter",
+     "text": "Alexia Drakopoulou, CFA and Eleni Philos, CFA of CFA Society Greece on the value of the charter, the three levels of the CFA® Program and the careers it leads to, in the Simulated Trading Room.",
+     "photo": "assets/events/cfa26/01-group.jpg",
+     "gallery": [
+      "assets/events/cfa26/01-group.jpg",
+      "assets/events/cfa26/02-opening.jpg",
+      "assets/events/cfa26/03-speakers.jpg",
+      "assets/events/cfa26/04-membership.jpg",
+      "assets/events/cfa26/05-presentation.jpg",
+      "assets/events/cfa26/07-levels-portrait.jpg",
+      "assets/events/cfa26/08-flyer.jpg"
+     ],
+     "highlight": true,
+     "type": "Qualifications"
+    },
+    {
+     "date": "Nov 2026",
+     "title": "An Introduction to Venture Capital",
+     "text": "Mr. Konstantinos Karakostas of igrow on how venture capital helps brilliant ideas become successful businesses: how investors find and assess startups, how funding rounds work and how a VC management company runs, in the Simulated Trading Room.",
+     "photo": "assets/events/vc26/01-group.jpg",
+     "gallery": [
+      "assets/events/vc26/01-group.jpg",
+      "assets/events/vc26/02-speaker.jpg",
+      "assets/events/vc26/03-funding-rounds.jpg",
+      "assets/events/vc26/04-audience.jpg",
+      "assets/events/vc26/05-q-and-a.jpg"
+     ],
+     "highlight": true,
+     "type": "Talks"
+    },
     {
      "date": "Nov 2026",
      "title": "9th Athens Investment Forum",
