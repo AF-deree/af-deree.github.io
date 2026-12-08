@@ -195,6 +195,7 @@ section.s{padding-block:88px}
 .person{min-width:0;text-align:center}
 .person .im{overflow:hidden;background:var(--rule)}
 .person img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.person .initials{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/5;background:var(--navy);color:var(--gold-l);font:300 clamp(2.6rem,5vw,3.6rem)/1 var(--serif);letter-spacing:.06em}
 .person:hover img{transform:scale(1.05)}
 .person h3{font-size:1.5rem;margin-top:18px;display:inline-block;background:linear-gradient(var(--gold),var(--gold)) no-repeat 0 100%/0 1px;padding-bottom:4px;transition:background-size .4s}
 .person:hover h3{background-size:100% 1px}
@@ -450,6 +451,7 @@ footer .madeby + .base{margin-top:16px;padding-top:0;border-top:0}
 #plRoot .viewtabs{display:flex;gap:30px;border-bottom:1px solid var(--rule);margin-bottom:22px}
 #plRoot .viewtabs button{font:600 .76rem var(--sans);letter-spacing:.14em;text-transform:uppercase;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:12px 0;color:var(--muted);cursor:pointer}
 #plRoot .viewtabs button[aria-pressed="true"]{color:var(--navy);border-bottom-color:var(--gold)}
+@media (max-width:640px){#plRoot .viewtabs{gap:16px;overflow-x:auto;scrollbar-width:none}#plRoot .viewtabs::-webkit-scrollbar{display:none}#plRoot .viewtabs button{white-space:nowrap;flex:0 0 auto;font-size:.68rem;letter-spacing:.1em}}
 #plRoot .tools{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-bottom:22px}
 #plRoot .search{flex:1 1 240px;display:flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--rule);padding:0 14px;min-width:0;margin:0}
 #plRoot .search:focus-within{border-color:var(--navy)}
@@ -719,6 +721,149 @@ footer .madeby + .base{margin-top:16px;padding-top:0;border-top:0}
 #plRoot .gforgot ul{margin:10px 0 0;padding-left:18px;display:grid;gap:6px}
 #plRoot .gforgot a{color:var(--navy)}
 #plRoot .gforgot .em{user-select:all;color:var(--navy);font-weight:600}
+/* email sign-up */
+#plRoot .gate .gin{margin-top:18px}
+#plRoot .gin input[type=email]{text-transform:none;letter-spacing:0;font-weight:400;font-size:1rem}
+#plRoot .gate .gerr{margin:10px 0 0}
+#plRoot .gate .gerr:empty{min-height:0;margin:0}
+@media (max-width:420px){#plRoot .railtabs button{letter-spacing:.06em;font-size:.6rem}}
+#plRoot .gopt{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:.92rem;color:var(--text);cursor:pointer;line-height:1.4}
+#plRoot .gopt input{margin-top:3px;width:16px;height:16px;flex:0 0 auto;accent-color:var(--navy)}
+#plRoot .gpriv{margin-top:10px;font-size:.84rem;color:var(--muted)}
+#plRoot .memline{margin-top:18px;font-size:.84rem;color:var(--muted)}
+/* GPA */
+#plRoot .seg2{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule);margin:4px 0 16px}
+#plRoot .seg2 button{font:600 .62rem var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:10px 6px;border:0;background:var(--white);color:var(--muted);cursor:pointer}
+#plRoot .seg2 button[aria-pressed="true"]{background:var(--navy);color:#fff}
+#plRoot .gpa-in{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 4px}
+#plRoot .gpa-in label{display:grid;gap:6px;font:600 .62rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+#plRoot .gpa-in input{font:400 1rem var(--sans);color:var(--navy);padding:9px 10px;border:1px solid var(--rule);border-radius:0;width:100%;background:var(--white)}
+#plRoot .gpa-in input:focus{outline:none;border-color:var(--navy)}
+#plRoot .gpanum{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:8px}
+#plRoot .gpanum .muted{font-size:.9rem}
+#plRoot .tgt{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--rule)}
+#plRoot .tgt li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:11px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+#plRoot .tgt b{font:600 .95rem var(--sans);color:var(--navy)}
+#plRoot .tgt small{grid-column:1/-1;font-size:.85rem;color:var(--muted)}
+#plRoot .tgt .st{font:600 .62rem var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:4px 8px;white-space:nowrap}
+#plRoot .tgt .st.ok{background:var(--navy);color:#fff}
+#plRoot .tgt .st.go{background:#F3EBDA;color:#6E5420}
+#plRoot .tgt .st.no{background:#F6E7DF;color:#A2522D}
+#plRoot .gl{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--rule)}
+#plRoot .gl li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule);font-size:.88rem;color:var(--navy)}
+#plRoot .gl li .code{font-size:.66rem;padding:0}
+#plRoot .gl li>span:nth-child(2){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#plRoot .gl select{padding:6px 26px 6px 8px;font-size:.88rem;background-position:right 8px center}
+#plRoot details.gdet{margin-top:6px}
+#plRoot details.gdet summary{cursor:pointer;font-weight:600;color:var(--navy);list-style:none;border-bottom:1px solid var(--gold);display:inline-block}
+#plRoot details.gdet summary::-webkit-details-marker{display:none}
+#plRoot .dean{margin-top:12px;padding:12px 14px;background:var(--stone);font-size:.92rem;color:var(--navy)}
+#plRoot .dean b{font-weight:600}
+/* share */
+#plRoot .exb.wide{grid-column:1/-1;border-color:var(--navy)}
+#plRoot .shareb{margin-top:14px;padding:18px;border:1px solid var(--rule);background:var(--stone);display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+#plRoot .shareb .gin input{flex:1 1 100%}
+#plRoot .shareb p{font-size:.9rem;margin:6px 0 12px}
+#plRoot .shareb .gin input{text-transform:none;letter-spacing:0;font:400 .85rem var(--sans)}
+#plRoot .qr{background:#fff;padding:8px;width:150px;min-height:150px;display:grid;place-items:center;font-size:.75rem;color:var(--muted);text-align:center}
+#plRoot .qr img,#plRoot .qr canvas{display:block;width:134px!important;height:134px!important}
+#plRoot .sharebar{background:var(--gold);color:#fff}
+#plRoot .sharebar .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;padding-block:18px}
+#plRoot .sharebar p{margin:0;font-size:.98rem;max-width:62ch}
+#plRoot .sharebar .btn{padding:12px 18px}
+#plRoot .sharebar .btn.n{background:var(--navy);border-color:var(--navy);color:#fff}
+#plRoot .sharebar .btn.n:hover{background:#fff;border-color:#fff;color:var(--navy)}
+#plRoot .railtabs{grid-template-columns:repeat(5,1fr)}
+/* timetable */
+#plRoot .tthead{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between;margin:6px 0 18px}
+#plRoot .tthead h2{font:300 2.1rem/1.1 var(--serif);color:var(--navy);margin:8px 0 6px}
+#plRoot .regon{color:#2F6B5E}
+#plRoot .ttbox{background:var(--white);border:1px solid var(--rule);border-top:2px solid var(--navy);padding:22px 24px;margin-bottom:16px}
+@media (max-width:640px){#plRoot .ttbox{padding:18px 16px}}
+#plRoot .ttbox h3,#plRoot .ttopts h3{font:600 .72rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--navy);margin:0 0 12px}
+#plRoot .ttbh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+#plRoot .ttmsg{font-size:.9rem;color:#6E5420;background:#F3EBDA;padding:8px 12px;margin:0 0 10px}
+#plRoot .ttcourses{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+#plRoot .ttcourses li{display:grid;grid-template-columns:10px minmax(0,1fr) minmax(0,1.5fr) auto auto;gap:6px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
+@media (max-width:760px){#plRoot .ttcourses li{grid-template-columns:10px minmax(0,1fr) auto auto}#plRoot .ttcourses li select{grid-column:2/-1;grid-row:2}}
+#plRoot .sw{display:inline-block;width:10px;height:10px;align-self:center}
+#plRoot .tcn{display:grid;min-width:0}#plRoot .tcn b{font:600 .78rem var(--sans);letter-spacing:.08em;color:var(--navy)}#plRoot .tcn span{font-size:.9rem;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#plRoot .ttcourses select{width:100%;font-size:.86rem;padding:8px 30px 8px 10px}
+#plRoot .ttlock{display:flex;gap:6px;align-items:center;font:600 .62rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);cursor:pointer}
+#plRoot .ttlock input{accent-color:var(--navy)}
+#plRoot .ttx{border:0;background:none;font-size:1.3rem;line-height:1;color:var(--muted);cursor:pointer;padding:4px 6px}
+#plRoot .ttx:hover{color:#A2522D}
+#plRoot .ttprof{grid-column:2/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font:600 .62rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+#plRoot .ttcourses .ttprof select{width:auto;min-width:210px;font:400 .86rem var(--sans);letter-spacing:0;text-transform:none;padding:6px 28px 6px 9px;max-width:100%}
+#plRoot .ttprof .muted{font:400 .8rem var(--sans);letter-spacing:0;text-transform:none}
+#plRoot .ttwarn{grid-column:2/-1;font-size:.82rem;color:#A2522D;margin:0}
+#plRoot .ttadd{margin-top:14px}
+#plRoot .ttadd .search{max-width:none}
+#plRoot .ttres{list-style:none;margin:8px 0 0;padding:0;border:1px solid var(--rule)}
+#plRoot .ttres button{width:100%;display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:10px;align-items:baseline;text-align:left;background:var(--white);border:0;border-bottom:1px solid var(--rule);padding:10px 12px;cursor:pointer;font:inherit;color:var(--navy)}
+#plRoot .ttres li:last-child button{border-bottom:0}
+#plRoot .ttres button:hover{background:var(--stone)}
+#plRoot .ttres b{font:600 .74rem var(--sans);letter-spacing:.08em}#plRoot .ttres small{color:var(--muted);font-size:.78rem}
+#plRoot .ttpref{margin-top:14px}
+#plRoot .tplab{display:block;font:600 .62rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+#plRoot .ttdays{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#plRoot .tday{display:grid;gap:2px;padding:10px 4px;border:1px solid var(--rule);background:var(--white);color:var(--navy);font:600 .8rem var(--sans);cursor:pointer;text-align:center}
+#plRoot .tday small{font:400 .66rem var(--sans);color:var(--muted)}
+#plRoot .tday.v1{background:#F3EBDA;border-color:#D9C69B}#plRoot .tday.v1 small{color:#6E5420}
+#plRoot .tday.v2{background:#F6E7DF;border-color:#E2B9A4;color:#A2522D}#plRoot .tday.v2 small{color:#A2522D}
+#plRoot .tthint{font-size:.8rem;margin-top:6px}
+#plRoot .ttpref.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){#plRoot .ttpref.two{grid-template-columns:1fr}}
+#plRoot .ttpref.two label{display:grid;gap:6px;font:600 .62rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+#plRoot .ttbreak{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+#plRoot .ttbreak select{font-size:.88rem;padding:7px 28px 7px 9px}
+#plRoot .seg2.three{grid-template-columns:repeat(3,1fr);margin:0 0 10px}
+#plRoot .ttopts{margin:6px 0 16px}
+#plRoot .ttoptg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+#plRoot .ttopt{position:relative;text-align:left;display:grid;gap:4px;padding:14px 14px 14px 46px;border:1px solid var(--rule);background:var(--white);cursor:pointer;font:inherit;color:var(--navy)}
+#plRoot .ttopt:hover{border-color:var(--navy)}
+#plRoot .ttopt.on{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);background:var(--stone)}
+#plRoot .ttopt .tno{position:absolute;left:14px;top:12px;font:300 1.5rem var(--serif);color:var(--gold)}
+#plRoot .ttopt b{font-weight:600;font-size:.95rem}#plRoot .ttopt span{font-size:.86rem;color:var(--text)}
+#plRoot .ttopt em{font-style:normal;font-size:.8rem}#plRoot .ttopt em.ok{color:#2F6B5E}#plRoot .ttopt em.no{color:#A2522D}
+#plRoot .ttgrid{background:var(--white);border:1px solid var(--rule);margin-top:10px}
+#plRoot .tgh{display:grid;grid-template-columns:52px repeat(5,1fr);border-bottom:1px solid var(--rule)}
+#plRoot .tgh span{font:600 .66rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--navy);padding:10px 6px;text-align:center}
+#plRoot .tgb{display:grid;grid-template-columns:52px repeat(5,1fr);position:relative}
+#plRoot .tgt{position:relative}#plRoot .tgt span{position:absolute;right:8px;transform:translateY(-50%);font-size:.7rem;color:var(--muted)}
+#plRoot .tgt span:first-child{transform:none}
+#plRoot .tgd{position:relative;border-left:1px solid var(--rule)}
+#plRoot .tgd i{position:absolute;left:0;right:0;border-top:1px dashed #E6E2DA}
+#plRoot .tgc{position:absolute;left:3px;right:3px;background:var(--c);color:#fff;padding:4px 6px;overflow:hidden;font-size:.72rem;line-height:1.25;border-left:3px solid rgba(0,0,0,.25)}
+#plRoot .tgc b{display:block;font-weight:600;letter-spacing:.02em}
+#plRoot .tgc.lab{background:repeating-linear-gradient(135deg,var(--c),var(--c) 6px,color-mix(in srgb,var(--c) 82%,#fff) 6px,color-mix(in srgb,var(--c) 82%,#fff) 12px)}
+#plRoot .tgc.bad{outline:3px solid #C0392B;outline-offset:-3px;z-index:2}
+#plRoot .ttlist{display:none}
+@media (max-width:640px){#plRoot .ttgrid{display:none}#plRoot .ttlist{display:grid;gap:10px;margin-top:10px}}
+#plRoot .tld{background:var(--white);border:1px solid var(--rule);padding:12px 14px}
+#plRoot .tld h4{font:600 .66rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin:0 0 8px}
+#plRoot .tld ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#plRoot .tld li{display:grid;grid-template-columns:10px 100px minmax(0,1fr);gap:10px;align-items:center;font-size:.9rem;color:var(--navy)}
+#plRoot .tld li.bad{color:#A2522D;font-weight:600}
+#plRoot .ttexp{margin-top:16px}
+/* photo galleries (past events) */
+.galbtn{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;position:relative}
+.galbtn .gn{position:absolute;right:8px;bottom:8px;background:rgba(19,35,45,.82);color:#fff;font:600 .68rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:6px 8px}
+.galopen{margin-top:16px;padding:0;border:0;background:none;cursor:pointer;font:600 .76rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--navy);padding-bottom:4px;border-bottom:1px solid var(--gold)}
+.galopen:hover{color:var(--gold)}
+.feature .galbtn img{aspect-ratio:3/2;object-fit:cover}
+#lbx{position:fixed;inset:0;z-index:1000;background:#0D181F;display:flex;flex-direction:column}
+#lbx[hidden]{display:none}
+#lbx .lbx-top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;color:#fff;font:600 .76rem var(--sans);letter-spacing:.12em;text-transform:uppercase}
+#lbx .lbx-top span{color:var(--gold-l)}
+#lbx .lbx-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 64px 28px;position:relative}
+#lbx .lbx-stage img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+#lbx button{background:none;border:0;color:#fff;cursor:pointer;font:300 2.4rem/1 var(--serif);padding:10px 14px}
+#lbx button:hover{color:var(--gold-l)}
+#lbx .lbx-x{font-size:1.9rem}
+#lbx .lbx-pv,#lbx .lbx-nx{position:absolute;top:50%;transform:translateY(-50%)}
+#lbx .lbx-pv{left:8px}#lbx .lbx-nx{right:8px}
+@media (max-width:700px){#lbx .lbx-stage{padding:0 8px 20px}#lbx .lbx-pv,#lbx .lbx-nx{top:auto;bottom:-6px;transform:none}}
 </style>
 
 <header class="top" id="top">
@@ -1012,7 +1157,8 @@ const TRACKS=[
 let store={cur:"fin26",ticks:{},notes:{},waived:{},view:"list",track:"",whatif:""};
 try{const s=JSON.parse(localStorage.getItem("af-planner")||"null");if(s&&PROGRAMS[s.cur])store=Object.assign(store,s)}catch(e){}
 store.waived=store.waived||{};
-const save=()=>{try{localStorage.setItem("af-planner",JSON.stringify(store))}catch(e){}};
+const save=()=>{if(ui.shared)return;try{localStorage.setItem("af-planner",JSON.stringify(store))}catch(e){}};
+const G=()=>(store.grades=store.grades||{})[store.cur]||(store.grades[store.cur]={});
 const T=()=>store.ticks[store.cur]||(store.ticks[store.cur]={});
 const N=()=>store.notes[store.cur]||(store.notes[store.cur]={});
 const W=()=>store.waived[store.cur]||(store.waived[store.cur]={});
@@ -1451,35 +1597,40 @@ function planRow(c,term,p,o){
   }
   return h+`</li>`;
 }
-// ---- Members' tools: unlocked with the code pinned in the members' WhatsApp community, which admins approve against the sign-up form (change it each semester) ----
-const JOIN_FORM="https://forms.cloud.microsoft/e/Vzj69WUK97";
+// ---- Members' tools: free with an ACG email. Sign-ups go to the Society's inbox through Web3Forms. Anyone who unlocked with the old code keeps access. ----
 const UNLOCK_HASH="efc35d16";
-const hashCode=x=>{let v=0x811c9dc5;for(const ch of new TextEncoder().encode("afsoc:"+x)){v^=ch;v=Math.imul(v,0x01000193)>>>0}return v.toString(16).padStart(8,"0")};
-const isMember=()=>store.unlocked===UNLOCK_HASH;
+const WEB3FORMS_KEY=""; // optional: a separate web3forms.com key for planner sign-ups; empty = use the contact form key in data/site.json
+const ACG_RE=/^[^\s@]+@([a-z0-9-]+\.)*acg\.edu$/i;
+const isMember=()=>!!ui.shared||!!(store.member&&store.member.email)||store.unlocked===UNLOCK_HASH;
 const LOCK_ICON=`<svg class="lk" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none"/></svg>`;
 function lockCard(what,compact){const k=compact?"r":"m";
-  return `<div class="gate${compact?" sm":""}"><span class="plab">Members' tools</span>
-    <h3>${esc(what)} is for Society members.</h3>
-    <p>Sign up to the Accounting &amp; Finance Society with the form. It's free. Then ask to join the members' WhatsApp group from the confirmation page. Once we've checked your ACG email and approved you, you'll find the code pinned there.</p>
-    <ol class="gsteps"><li><a class="btn" href="${JOIN_FORM}" target="_blank" rel="noopener">Sign up to the Society ↗</a></li>
-    <li><div class="gin"><label class="vh" for="unlockIn-${k}">Unlock code</label><input id="unlockIn-${k}" data-unlockin="${k}" autocomplete="off" spellcheck="false" placeholder="Enter your code"><button type="button" class="btn ghost" data-unlock="${k}">Unlock</button></div></li></ol>
+  return `<div class="gate${compact?" sm":""}"><span class="plab">Members' tools · free</span>
+    <h3>${esc(what)}: free with your ACG email.</h3>
+    <p>Enter your ACG email once and every tool in the planner opens. No password, no code.</p>
+    <div class="gin"><label class="vh" for="unlockIn-${k}">Your ACG email</label><input id="unlockIn-${k}" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" data-unlockin="${k}" placeholder="yourname@acg.edu"><button type="button" class="btn" data-unlock="${k}">Unlock</button></div>
     <p class="gerr" id="gerr-${k}" role="alert"></p>
-    <details class="gforgot"><summary>Already signed up but forgot the code?</summary>
-      <ul><li>It's pinned in the Society's members' WhatsApp group.</li>
-      <li>Not in the community yet? Ask to join from the form's confirmation page, and we'll approve you once we've matched you to your sign-up.</li>
-      <li>Or email <span class="em">dc.afsoc@acg.edu</span> from your ACG address.</li></ul></details>
-    ${compact?"":`<p class="muted">Unlocks your term-by-term plan, saved plans, image and PDF downloads, career tracks, ACCA planning and What if. The checklist, prerequisite map and your next semester stay free for everyone.</p>`}</div>`;
+    <label class="gopt" for="news-${k}"><input type="checkbox" id="news-${k}"><span>Also send me A&amp;F Society event news. Unsubscribe anytime.</span></label>
+    <p class="gpriv">Your email goes to the A&amp;F Society only, so we know who uses the planner. Your courses, grades and plans stay in this browser.</p>
+    ${compact?"":`<p class="muted">Unlocks your term-by-term plan, saved plans, sharing links, image and PDF downloads, the GPA calculator, career tracks, ACCA planning and What if. The checklist, prerequisite map and your next semester stay open to everyone.</p>`}</div>`;
+}
+function sendSignup(email,news){
+  // Uses WEB3FORMS_KEY if set, otherwise the contact-form key in data/site.json. Only sends from the live site.
+  const go=(key,hosts)=>{if(!key||!(hosts||[]).some(h=>location.hostname===h||location.hostname.endsWith("."+h)))return;
+    fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},keepalive:true,
+      body:JSON.stringify({access_key:key,subject:"Degree Planner sign-up",from_name:"A&F Degree Planner",email,event_news:news?"Yes":"No",program:PROGRAMS[store.cur]?.label||""})}).catch(()=>{})};
+  try{fetch("data/site.json").then(r=>r.json()).then(d=>go(WEB3FORMS_KEY||d.society.contactFormKey,d.society.liveHosts)).catch(()=>{})}catch(e){}
 }
 function tryUnlock(k){const el=document.getElementById("unlockIn-"+k),er=document.getElementById("gerr-"+k);if(!el)return;
-  const v=el.value.trim().toUpperCase().replace(/\s+/g,"");
-  if(!v){er.textContent="Enter the code pinned in the members' WhatsApp group.";el.focus();return}
-  if(hashCode(v)!==UNLOCK_HASH){er.textContent="That code doesn't match. Check the code pinned in the members' WhatsApp group.";el.select();return}
-  store.unlocked=UNLOCK_HASH;save();render();setToast("Unlocked. Welcome to the Society's tools.");
+  const v=el.value.trim().toLowerCase();
+  if(!v){er.textContent="Enter your ACG email.";el.focus();return}
+  if(!ACG_RE.test(v)){er.textContent="Use your ACG email, the one ending in acg.edu.";el.focus();el.select();return}
+  const news=!!document.getElementById("news-"+k)?.checked;
+  store.member={email:v,news,ts:Date.now()};save();sendSignup(v,news);render();setToast("Unlocked. Every tool in the planner is open now.");
   const t=document.querySelector('#plRoot [aria-pressed="true"][data-view],#plRoot [aria-pressed="true"][data-tab]');t?.focus();}
 function renderPlan(p,s){
   if(!isMember())return lockCard("Your term-by-term plan");
   const o=planOpts(),ps=PS(),left=p.total-s.have;
-  if(left<=0)return `<div class="planhead"><div><span class="plab">Projected finish</span><div class="pfin">Requirements met</div><p class="muted">Check with your advisor that you're cleared to graduate.</p></div></div>`+saveSection(p,null);
+  if(left<=0)return `<div class="planhead"><div><span class="plab">Projected finish</span><div class="pfin">Requirements met</div><p class="muted">Check with your advisor that you're cleared to graduate.</p></div></div>`+(ui.shared?"":saveSection(p,null));
   const r=simulate(p,o);
   const alt=o.sumN?simulate(p,{...o,sumN:0}):simulate(p,{...o,sumN:2,sumCr1:6,sumCr2:6});
   ui.planned=new Set(r.plan.flatMap(x=>x.items.map(c=>c.i.id)));
@@ -1500,7 +1651,7 @@ function renderPlan(p,s){
   <div class="terms">${r.plan.map((x,n)=>`<article class="term${x.term.summer?" su":""}"><header><span class="tno">${String(n+1).padStart(2,"0")}</span><h4>${termLabel(x.term)}</h4><span class="tcr${x.cr>x.cap?" over":""}">${x.cr} of ${x.cap} cr</span></header><ol>${x.items.map(c=>planRow(c,x.term,p,o)).join("")}</ol></article>`).join("")}</div>`;
   if(r.stuck.length)h+=`<div class="pnote"><span class="plab">Couldn't be scheduled</span><p>${esc(r.stuck.join(" · "))}</p><p class="muted">These are waiting on a prerequisite or rule that nothing in the plan meets. Check the locked courses in the checklist, or mark a waiver.</p></div>`;
   if(removed){const items=allItems(p);h+=`<div class="pnote"><span class="plab">Options you removed</span><ul class="rmv">${ps.excl.map(id=>{const i=items.find(x=>x.id===id);return i?`<li><span class="code">${esc(i.code)}</span><span>${esc(i.name)}</span><button type="button" class="linkbtn" data-unexcl="${esc(id)}">Put back</button></li>`:""}).join("")}</ul></div>`}
-  return h+saveSection(p,r);
+  return h+(ui.shared?"":saveSection(p,r));
 }
 
 // ================= save and share =================
@@ -1515,11 +1666,15 @@ function saveSection(p,r){
     <div class="svrow"><label class="vh" for="planName">Plan name</label><input id="planName" maxlength="40" value="${esc(cur&&ps.dirty?nextPlanName():cur?cur.name:nextPlanName())}"><button type="button" class="btn" data-saveplan="1">Save plan</button>${cur&&ps.dirty?`<button type="button" class="btn ghost" data-updateplan="1">Update “${esc(cur.name)}”</button>`:""}</div>
     <p class="muted" style="margin-top:8px">Saved plans stay in this browser. Download a copy to keep it anywhere.</p>
     <div class="exp">
+      <button type="button" class="exb wide" data-share="1" aria-expanded="${!!ui.share}"><b>Share link</b><span>A link and QR code that open this plan, read-only. Grades aren't included.</span></button>
       <button type="button" class="exb" data-export="png"><b>Image</b><span>PNG for your phone or WhatsApp</span></button>
       <button type="button" class="exb" data-export="pdf"><b>PDF</b><span>One page to email your advisor</span></button>
       <button type="button" class="exb" data-export="txt"><b>Copy as text</b><span>Paste into an email or notes</span></button>
       <button type="button" class="exb" data-export="backup"><b>Backup file</b><span>Moves your ticks and plans to another device</span></button>
     </div>
+    ${ui.share?`<div class="shareb"><div><span class="plab">Share this plan</span><p>Anyone with the link sees this plan exactly as it is now, read-only, and can copy it into their own planner. Your grades and email are never included.</p>
+      <div class="gin"><label class="vh" for="shareUrl">Share link</label><input id="shareUrl" readonly value="Making the link…"><button type="button" class="btn" data-sharecopy="1">Copy</button>${navigator.share?`<button type="button" class="btn ghost" data-sharenative="1">Send…</button>`:""}</div></div>
+      <div class="qr" id="shareQr" role="img" aria-label="QR code for the share link">Making the QR code…</div></div>`:""}
     <div class="toast" id="ptoast" role="status"></div>
     <textarea class="fallback" id="pfallback" hidden readonly aria-label="Plan as text"></textarea>
   </div><div>
@@ -1693,6 +1848,7 @@ function renderFinish(p,s){
   h+=`<div class="sep"></div><span class="plab">For your advisor</span><p style="margin:10px 0 16px">Copy a plain-text summary of what you've done, what's left${isMember()?", any waivers and your plan":" and any waivers"}.</p>
     <div class="btns"><button class="btn ghost" id="copyBtn" type="button">Copy summary</button><button class="btn ghost" id="resetBtn" type="button">Clear this program</button></div>
     <div class="toast" id="toast" role="status"></div><textarea class="fallback" id="fallback" hidden readonly aria-label="Summary text"></textarea>`;
+  if(!ui.shared&&store.member&&store.member.email)h+=`<p class="memline">Unlocked with ${esc(store.member.email)} · <button type="button" class="linkbtn" data-signout="1">Use a different email</button></p>`;
   return h;
 }
 function summaryText(){
@@ -1713,6 +1869,327 @@ function summaryText(){
   return lines.join("\n");
 }
 
+// ================= share links =================
+// A link carries one program's ticks, waivers, elective names and plan settings, never grades or the email.
+const b64u=bytes=>{let b="";for(let i=0;i<bytes.length;i+=8192)b+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));return btoa(b).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+const unb64u=str=>{const b=atob(str.replace(/-/g,"+").replace(/_/g,"/"));const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
+async function shareLink(){
+  const ps=PS(),cur=ps.savedId&&SV().find(x=>x.id===ps.savedId);
+  const d={v:1,c:store.cur,t:Object.keys(T()),w:Object.keys(W()),n:N(),p:ps.pins,x:ps.excl,l:+(store.load||15),s:+(store.sumN??0),a:+(store.sumCr1||store.sumCr||6),b:+(store.sumCr2||store.sumCr||6),k:store.track||"",q:store.acca?1:0,m:cur?cur.name:""};
+  const json=JSON.stringify(d);let enc="j"+b64u(new TextEncoder().encode(json));
+  try{if(window.CompressionStream){const st=new Blob([json]).stream().pipeThrough(new CompressionStream("deflate-raw"));enc="z"+b64u(new Uint8Array(await new Response(st).arrayBuffer()))}}catch(e){}
+  return location.origin+location.pathname+"#planner/s/"+enc;
+}
+async function readShare(code){
+  let bytes=unb64u(code.slice(1));
+  if(code[0]==="z"){const st=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));bytes=new Uint8Array(await new Response(st).arrayBuffer())}
+  else if(code[0]!=="j")throw 0;
+  const d=JSON.parse(new TextDecoder().decode(bytes));
+  if(!d||d.v!==1||!PROGRAMS[d.c]||!Array.isArray(d.t))throw 0;
+  const ids=new Set(allItems(PROGRAMS[d.c]).map(i=>i.id)),obj=a=>Object.fromEntries((Array.isArray(a)?a:[]).filter(id=>ids.has(id)).map(id=>[id,true]));
+  const notes={};Object.entries(d.n||{}).forEach(([k,v])=>{if(ids.has(k))notes[k]=String(v).slice(0,80)});
+  const pins={};Object.entries(d.p||{}).forEach(([k,v])=>{if(ids.has(k))pins[k]=String(v)});
+  return{cur:d.c,ticks:{[d.c]:obj(d.t)},notes:{[d.c]:notes},waived:{[d.c]:obj(d.w)},view:"plan",tab:"finish",filter:"all",track:TRACKS.some(x=>x.id===d.k)?d.k:"",whatif:"",acca:!!d.q,
+    load:+d.l||15,sumN:[0,1,2].includes(+d.s)?+d.s:0,sumCr1:+d.a||6,sumCr2:+d.b||6,plan:{[d.c]:{pins,excl:(Array.isArray(d.x)?d.x:[]).filter(id=>ids.has(id)),savedId:null,dirty:false}},saved:{},grades:{},name:String(d.m||"").slice(0,40)};
+}
+function enterShared(st){if(!ui.shared)ui.mine=store;store=st;ui.shared={name:st.name,c:st.cur};ui.shArm=false;try{window.afCount&&afCount("planner: opened a shared plan",true)}catch(e){}}
+function leaveShared(){if(ui.shared){store=ui.mine;ui.mine=null;ui.shared=null}ui.shareErr=false}
+function shareBar(){
+  if(ui.shareErr)return `<div class="sharebar"><div class="wrap"><p><b>That share link didn't open.</b> It may have been cut short when it was copied. Ask for the link again.</p><span class="btns"><button type="button" class="btn n" data-shexit="1">Open my planner</button></span></div></div>`;
+  if(!ui.shared)return"";
+  const p=PROGRAMS[ui.shared.c];
+  return `<div class="sharebar"><div class="wrap"><p><b>You're viewing a shared plan${ui.shared.name?`: “${esc(ui.shared.name)}”`:""}</b> · ${esc(p.label)}, ${esc(p.catalog)} catalog. Look around freely. Nothing you change here is saved.</p>
+    <span class="btns"><button type="button" class="btn n" data-shimport="1">${ui.shArm?`Select again to replace your ${esc(p.label.replace("BSc Business Administration – ","BSc "))} ticks`:"Copy into my planner"}</button><button type="button" class="btn w" data-shexit="1">Back to my planner</button></span></div></div>`;
+}
+function importShared(){
+  const mine=ui.mine,sh=store,c=sh.cur;if(!mine)return;
+  ["ticks","notes","waived","plan","saved","grades"].forEach(k=>{if(typeof mine[k]!=="object"||!mine[k])mine[k]={}});
+  mine.ticks[c]={...sh.ticks[c]};mine.notes[c]={...sh.notes[c]};mine.waived[c]={...sh.waived[c]};mine.plan[c]={...sh.plan[c],savedId:null,dirty:false};
+  ["load","sumN","sumCr1","sumCr2","track","acca"].forEach(k=>mine[k]=sh[k]);mine.cur=c;mine.view="plan";
+  store=mine;ui.mine=null;ui.shared=null;save();ui.flash="Copied into your planner. Save it as a plan to keep a version.";location.hash="#planner";
+}
+let qrP;
+function loadQR(){return qrP||(qrP=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";sc.onload=()=>window.QRCode?res(window.QRCode):rej();sc.onerror=()=>{qrP=null;rej()};document.head.appendChild(sc)}))}
+async function fillShare(){
+  const inp=document.getElementById("shareUrl"),box=document.getElementById("shareQr");if(!inp)return;
+  const url=await shareLink();ui.shareUrl=url;if(!document.body.contains(inp))return;inp.value=url;
+  try{const Q=await loadQR();if(!document.body.contains(box))return;box.textContent="";new Q(box,{text:url,width:268,height:268,colorDark:"#13294B",colorLight:"#ffffff",correctLevel:Q.CorrectLevel.L})}
+  catch(e){if(document.body.contains(box))box.textContent="The QR code couldn't load. The link works on its own."}
+}
+
+// ================= GPA (Deree calls it the CI) =================
+// Grade points and honours bands: Deree 2026-27 US catalog, academic policies (catalog.acg.edu).
+const GRADES=[["A",4],["A-",3.7],["B+",3.5],["B",3],["C+",2.5],["C",2],["F",0]];
+const GP=Object.fromEntries(GRADES);
+const TARGETS=[["Good standing",2,"The CI needed to stay in good standing and to graduate."],["Cum Laude",3.3,""],["Magna Cum Laude",3.5,""],["Summa Cum Laude",3.7,""]];
+const f2=x=>(Math.round(x*100)/100).toFixed(2);
+const an=g=>(/^A/.test(g)?"an ":"a ")+g.replace("-","−");
+function needWords(x){const asc=[...GRADES].reverse(),hit=asc.find(([,v])=>Math.abs(v-x)<0.005);if(hit)return `${an(hit[0])} average`;
+  if(x<2)return "a C average covers it";const hi=asc.find(([,v])=>v>x),lo=[...asc].reverse().find(([,v])=>v<x);return `between ${an(lo[0])} and ${an(hi[0])} average`}
+function gpaNow(p){
+  const t=T(),g=G();let pts=0,cr=0,n=0;
+  allItems(p).forEach(i=>{if(!t[i.id])return;const v=GP[g[i.id]];if(v===undefined)return;pts+=v*(i.cr||3);cr+=(i.cr||3);n++});
+  const m=store.ciMan||{};
+  if(m.on){const ci=+m.ci,c=+m.cr;return ci>=0&&ci<=4&&c>0?{ci,cr:c,pts:ci*c,man:true}:{ci:null,cr:0,pts:0,man:true}}
+  return{ci:cr?pts/cr:null,cr,pts,n,man:false};
+}
+function renderGPA(p,s){
+  if(!isMember())return lockCard("The GPA calculator",true);
+  const t=T(),g=G(),nt=N(),now=gpaNow(p),man=!!(store.ciMan&&store.ciMan.on),left=Math.max(0,p.total-s.have);
+  let h=`<h2>Your GPA</h2><p class="muted" style="margin-top:-4px">Deree calls it your CI (cumulative index). It's worked out here and stays in this browser.</p>
+    <div class="seg2" role="group" aria-label="How to work out your CI"><button type="button" id="cim-0" data-cimode="0" aria-pressed="${!man}">From my grades</button><button type="button" id="cim-1" data-cimode="1" aria-pressed="${man}">I know my CI</button></div>`;
+  if(man){const m=store.ciMan;h+=`<div class="gpa-in"><label for="ciIn">My CI<input id="ciIn" type="number" inputmode="decimal" min="0" max="4" step="0.01" value="${m.ci??""}" placeholder="e.g. 3.42"></label><label for="crIn">Credits it counts<input id="crIn" type="number" inputmode="numeric" min="1" max="200" step="1" value="${m.cr??""}" placeholder="e.g. 60"></label></div><p class="muted" style="font-size:.85rem">Both are on your unofficial transcript in myACG.</p>`}
+  h+=`<div class="gpanum"><span class="est">${now.ci===null?"–":f2(now.ci)}</span><span class="muted">${now.ci===null?(man?"Enter your CI and credits":"Add grades to the courses you've ticked, below"):`from ${now.cr} graded credit${now.cr!==1?"s":""}`}</span></div>`;
+  if(now.ci!==null){
+    h+=`<div class="sep" style="margin:20px 0 14px"></div><span class="plab">What you need from here</span><p class="muted" style="margin-top:6px;font-size:.88rem">Average needed over your ${left} remaining credit${left!==1?"s":""} on this program.</p><ul class="tgt">`;
+    TARGETS.forEach(([name,T0,note])=>{let st,cls,sub;
+      if(left===0){st=now.ci>=T0-1e-9?"Reached":"Not reached";cls=now.ci>=T0-1e-9?"ok":"no";sub=""}
+      else{const need=(T0*(now.cr+left)-now.pts)/left;
+        if(need<=0){st="Secured";cls="ok";sub="Even all Fs from here would keep it."}
+        else if(need>4+1e-9){st="Out of reach";cls="no";sub=`Would need ${f2(need)}, above an A average.`}
+        else{st=f2(need);cls=now.ci>=T0-1e-9?"ok":"go";{const w=needWords(need);sub=`${w[0].toUpperCase()+w.slice(1)}${/covers/.test(w)?"":" from here"}.${now.ci>=T0-1e-9?" You're above it now.":""}`}}}
+      h+=`<li><b>${name} <span class="muted" style="font-weight:400">${f2(T0)}+</span></b><span class="st ${cls}">${st}</span><small>${note?note+" ":""}${sub}</small></li>`});
+    h+=`</ul><p class="muted" style="margin-top:10px;font-size:.84rem">Honours need at least 72 credits taken at Deree, and the CI counts every Deree course, including ones off this sheet. A retake replaces the F it repeats.</p>`;
+  }
+  // next semester
+  const r=isMember()&&left>0?simulate(p,planOpts()):null,nx=r&&r.plan[0];
+  const rows=nx?nx.items.filter(c=>c.part!==2).map(c=>({id:c.i.id,code:c.i.slot?"":c.i.code,name:c.i.slot?(nt[c.i.id]||c.i.name):c.i.name,cr:c.i.cr||3})):[1,2,3,4,5].map(k=>({id:"x"+k,code:"",name:"Course "+k,cr:3}));
+  ui.sim=ui.sim||{};
+  let tp=0,tc=0;rows.forEach(x=>{const v=GP[ui.sim[x.id]];if(v!==undefined){tp+=v*x.cr;tc+=x.cr}});
+  h+=`<div class="sep" style="margin:22px 0 14px"></div><span class="plab">Try your next semester</span><p class="muted" style="margin-top:6px;font-size:.88rem">${nx?`Courses from your plan for ${termLabel(nx.term)}.`:"Pick a grade for each course you expect to take."} Choose the grades you're aiming for.</p>
+    <ul class="gl">${rows.map(x=>`<li><span class="code">${esc(x.code)}</span><span title="${esc(x.name)}">${esc(x.name)}${x.cr!==3?` (${x.cr} cr)`:""}</span>${gradeSel("sim",x.id,ui.sim[x.id])}</li>`).join("")}</ul>`;
+  if(tc){const term=tp/tc,after=now.ci!==null?(now.pts+tp)/(now.cr+tc):null,dean=term>=3.4-1e-9&&tc>=12;
+    h+=`<div class="dean">Term GPA <b>${f2(term)}</b>${after!==null?` · CI after it <b>${f2(after)}</b>`:""}<br>${dean?"That's Dean's List (3.40+ in a full-time semester).":tc<12?"Add grades for all your courses to check the Dean's List (3.40+, full-time).":`Dean's List needs 3.40+ in a full-time semester${term<3.4?`, ${f2(3.4-term)} more`:""}.`}</div>`}
+  // grades for ticked courses
+  if(!man){const ticked=allItems(p).filter(i=>t[i.id]),graded=ticked.filter(i=>g[i.id]).length;
+    h+=`<div class="sep" style="margin:22px 0 14px"></div><details class="gdet"${ticked.length&&graded<ticked.length?" open":""}><summary>Grades for your ticked courses · ${graded} of ${ticked.length}</summary>`;
+    h+=ticked.length?`<ul class="gl">${ticked.map(i=>{const lab=i.slot?(nt[i.id]||i.name):i.name;return `<li><span class="code">${esc(i.slot?"":i.code)}</span><span title="${esc(lab)}">${esc(lab)}</span>${gradeSel("grade",i.id,g[i.id])}</li>`}).join("")}</ul><p class="muted" style="margin-top:8px;font-size:.84rem">Leave transfer credits and pass grades blank: they don't count towards the CI.</p>`
+      :`<p class="muted" style="margin-top:8px">Tick the courses you've completed in the checklist first.</p>`;
+    h+=`</details>`}
+  return h+`<p class="muted" style="margin-top:16px;font-size:.84rem">Grade points from the Deree 2026–27 catalog: A 4.0, A− 3.7, B+ 3.5, B 3.0, C+ 2.5, C 2.0, F 0. Your transcript in myACG is the official record.</p>`;
+}
+function gradeSel(kind,id,val){return `<select data-${kind}="${esc(id)}" aria-label="Grade"><option value="">–</option>${GRADES.map(([k])=>`<option value="${k}" ${val===k?"selected":""}>${k.replace("-","−")}</option>`).join("")}</select>`}
+
+// ================= timetable =================
+// Class times come from the Registrar's schedule PDF, turned into data/schedule/<term>.json by tools/schedule.py.
+const TT_TERMS={ // registration windows and class dates from the Deree 2026-27 academic calendar
+  "spring-2027":{plan:"2027-0",reg:["2026-12-01","2027-01-13"],first:"2027-01-14",last:"2027-04-14"},
+  "summer-term-2027":{reg:["2027-04-01","2027-05-18"],first:"2027-05-19",last:"2027-07-14"},
+  "summer-i-2027":{plan:"2027-1",reg:["2027-04-01","2027-05-18"],first:"2027-05-19",last:"2027-06-15"},
+  "summer-ii-2027":{plan:"2027-2",reg:["2027-04-01","2027-06-23"],first:"2027-06-24",last:"2027-07-22"},
+  "fall-2027":{plan:"2027-3",reg:["2027-07-01","2027-09-09"],first:"2027-09-10"}};
+const DAYS=[["M","Mon","Monday","MO"],["T","Tue","Tuesday","TU"],["W","Wed","Wednesday","WE"],["R","Thu","Thursday","TH"],["F","Fri","Friday","FR"]];
+const DAYNAME=Object.fromEntries(DAYS.map(d=>[d[0],d[1]]));
+const TTC=["#13294B","#B08A3E","#4F7C8A","#8A5A44","#5B6B3A","#6A4C7D","#2F6B5E","#9C4A5A","#3E5C8A","#7A6A2E"];
+const mins=t=>{const [h,m]=t.split(":").map(Number);return h*60+m};
+const hhmm=n=>String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
+const SMALL=new Set(["and","of","in","to","for","the","a","an","on","with","&"]);
+function nice(t){t=String(t||"").replace(/^LE\s*-\s*/,"");return t.toLowerCase().split(/\s+/).map((w,i)=>/^(i|ii|iii|iv|v|vi)$/.test(w)?w.toUpperCase():i&&SMALL.has(w)?w:w.charAt(0).toUpperCase()+w.slice(1)).join(" ")}
+let PNAMES=null;
+function plannerName(code){if(!PNAMES){PNAMES={};Object.values(PROGRAMS).forEach(p=>allItems(p).forEach(i=>{if(!i.slot)codesOf(i).forEach(c=>{PNAMES[c]=PNAMES[c]||i.name})}))}return PNAMES[code.replace(" ","")]}
+const cname=(code,c)=>plannerName(code)||nice(c.t);
+const todayISO=()=>new Date().toISOString().slice(0,10);
+
+async function ttLoad(){
+  if(ui.ttData||ui.ttLoading)return;ui.ttLoading=true;
+  try{const idx=await (await fetch("data/schedule/index.json",{cache:"no-cache"})).json();
+    const now=todayISO(),terms=idx.terms.filter(t=>(TT_TERMS[t.key]?.last||t.end||"")>=now);
+    ui.ttTerms=terms.length?terms:idx.terms.slice(-1);
+    const want=store.ttTerm&&ui.ttTerms.some(t=>t.key===store.ttTerm)?store.ttTerm:ui.ttTerms[0].key;
+    await ttTerm(want);
+  }catch(e){ui.ttErr=true}
+  ui.ttLoading=false;render();
+}
+async function ttTerm(key){
+  ui.ttCache=ui.ttCache||{};
+  if(!ui.ttCache[key])ui.ttCache[key]=await (await fetch(`data/schedule/${key}.json`,{cache:"no-cache"})).json();
+  ui.ttData=ui.ttCache[key];store.ttTerm=key;ui.ttOpts=null;ui.ttMsg="";
+  // first visit to this term: start from the courses in the plan for that term
+  const st=TS();if(!st.init){st.init=true;const fromPlan=planCoursesFor(key);if(fromPlan.length){st.courses=fromPlan;ui.ttMsg=`Started with ${fromPlan.length} course${fromPlan.length>1?"s":""} from your plan. Add or remove any.`}save()}
+}
+function TS(){const k=store.ttTerm||"x";store.tt=store.tt||{};const s=store.tt[k]||(store.tt[k]={courses:[],pick:{},lock:{},prefs:{days:{},from:"",to:"",breaks:[],style:"",gaps:true}});s.prefs.breaks=s.prefs.breaks||[];s.prefs.days=s.prefs.days||{};s.prof=s.prof||{};return s}
+function planCoursesFor(key){
+  const pk=TT_TERMS[key]?.plan,D=ui.ttCache[key];if(!pk||!D)return[];
+  const p=PROGRAMS[store.cur],h=compute(p).have;if(!h||h>=p.total)return[];
+  let r;try{r=simulate(p,planOpts())}catch(e){return[]}
+  const x=r.plan.find(t=>t.term.key===pk);if(!x)return[];
+  const out=[];x.items.forEach(c=>{if(c.part===2)return;const hit=codesOf(c.i).map(fmt).find(k=>D.courses[k]);if(hit&&!out.includes(hit))out.push(hit)});
+  return out;
+}
+const secList=(code)=>{const c=ui.ttData.courses[code];return c?Object.entries(c.s).map(([k,s])=>({k,...s})):[]};
+const meetsOf=s=>s.m.map(m=>({days:m[0],s:mins(m[1]),e:mins(m[2]),lab:m[3]==="L"}));
+const profsOf=code=>[...new Set(secList(code).filter(s=>s.m.length).flatMap(s=>(s.i||"").split(" & ")).filter(n=>n&&!/^TBA/.test(n)))].sort();
+const surname=n=>n.split(",")[0];
+const secText=s=>s.m.length?s.m.map(m=>`${m[3]==="L"?"Lab ":""}${m[0].split("").map(d=>DAYNAME[d]).join(" ")} ${m[1]}–${m[2]}`).join(" · "):"No set time";
+
+// ---- the solver ----
+function ttPenalty(meet,P){
+  // meet: list of {days,s,e}; returns [score, notes[]] for the soft preferences
+  let sc=0;const notes=new Set(),used=new Set();
+  const from=P.from?mins(P.from):null,to=P.to?mins(P.to):null;
+  meet.forEach(m=>{for(const d of m.days){used.add(d);
+    if(from!==null&&m.s<from){sc+=30+(from-m.s)/10;notes.add(`class before ${P.from}`)}
+    if(to!==null&&m.e>to){sc+=30+(m.e-to)/10;notes.add(`class after ${P.to}`)}
+    (P.breaks||[]).forEach(b=>{if(b.d.includes(d)&&m.s<mins(b.e)&&m.e>mins(b.s)){sc+=45;notes.add(`class in your ${b.s}–${b.e} break`)}})}});
+  used.forEach(d=>{if(P.days[d]===1){sc+=35;notes.add(`class on ${DAYNAME[d]}`)}});
+  if(P.style==="compact")sc+=used.size*14;
+  return{sc,notes,used};
+}
+function ttScore(meet,P){
+  const r=ttPenalty(meet,P);let sc=r.sc;const byDay={};
+  meet.forEach(m=>{for(const d of m.days)(byDay[d]=byDay[d]||[]).push([m.s,m.e])});
+  let gapMin=0,maxLoad=0,minLoad=1e9;
+  Object.values(byDay).forEach(a=>{a.sort((x,y)=>x[0]-y[0]);let load=0;for(let i=0;i<a.length;i++){load+=a[i][1]-a[i][0];if(i)gapMin+=Math.max(0,a[i][0]-a[i-1][1]-20)}maxLoad=Math.max(maxLoad,load);minLoad=Math.min(minLoad,load)});
+  if(P.gaps)sc+=gapMin/15;
+  if(P.style==="spread"&&Object.keys(byDay).length)sc+=Math.max(0,maxLoad-240)/12+(r.used.size<Math.min(5,Object.keys(byDay).length+1)?0:0);
+  const starts=meet.map(m=>m.s),ends=meet.map(m=>m.e);
+  return{sc,notes:[...r.notes],days:r.used.size,first:starts.length?Math.min(...starts):null,last:ends.length?Math.max(...ends):null,gap:gapMin};
+}
+const clash=(a,b)=>a.days.split("").some(d=>b.days.includes(d))&&a.s<b.e&&b.s<a.e;
+function ttSolve(){
+  const st=TS(),P=st.prefs,hard=new Set(Object.entries(P.days).filter(([,v])=>v===2).map(([d])=>d));
+  const timed=[],untimed=[];
+  for(const code of st.courses){
+    let ss=secList(code);if(!ss.length)continue;
+    if(st.lock[code]&&ss.some(s=>s.k===st.lock[code]))ss=ss.filter(s=>s.k===st.lock[code]);
+    const withTime=ss.filter(s=>s.m.length);
+    if(!withTime.length){untimed.push([code,ss[0].k]);continue}
+    const ok=withTime.filter(s=>!meetsOf(s).some(m=>[...m.days].some(d=>hard.has(d))));
+    const want=st.prof[code]&&!st.lock[code]?st.prof[code]:"";
+    timed.push({code,cands:ok.map(s=>({k:s.k,m:meetsOf(s),pp:want&&!(s.i||"").split(" & ").includes(want)?70:0,miss:want?`not with ${surname(want)} for ${code}`:""})),all:withTime.length});
+  }
+  const blocked=timed.filter(c=>!c.cands.length);
+  if(blocked.length)return{err:`Every section of ${blocked.map(c=>c.code).join(" and ")} meets on a day you marked as not available.`};
+  timed.forEach(c=>c.cands.sort((x,y)=>ttPenalty(x.m,P).sc+x.pp-ttPenalty(y.m,P).sc-y.pp));
+  timed.sort((a,b)=>a.cands.length-b.cands.length);
+  const K=5,best=[];let nodes=0,capped=false;
+  const worst=()=>best.length<K?Infinity:best[best.length-1].sc;
+  const chosen=[],meet=[];
+  (function dfs(i){
+    if(++nodes>600000){capped=true;return}
+    if(i===timed.length){const s=ttScore(meet,P);chosen.forEach(c=>{if(c.pp){s.sc+=c.pp;s.notes.push(c.miss)}});
+      if(s.sc<worst()){const key=meet.map(m=>m.days+m.s+"-"+m.e).sort().join("|");const same=best.findIndex(b=>b.key===key);
+        if(same>=0){if(s.sc<best[same].sc)best.splice(same,1);else return}
+        {best.push({...s,key,pick:Object.fromEntries(timed.map((c,j)=>[c.code,chosen[j].k]))});best.sort((a,b)=>a.sc-b.sc||a.days-b.days);if(best.length>K)best.pop()}}return}
+    for(const c of timed[i].cands){
+      if(c.m.some(m=>meet.some(x=>clash(m,x))))continue;
+      chosen.push(c);meet.push(...c.m);
+      if(ttPenalty(meet,P).sc+chosen.reduce((a,x)=>a+x.pp,0)<worst())dfs(i+1);
+      meet.splice(meet.length-c.m.length);chosen.pop();if(capped)return}
+  })(0);
+  if(!best.length){
+    // name the pair that can never fit together
+    for(let a=0;a<timed.length;a++)for(let b=a+1;b<timed.length;b++){
+      const A=timed[a],B=timed[b];if(A.cands.every(x=>B.cands.every(y=>x.m.some(m=>y.m.some(n=>clash(m,n))))))
+        return{err:`${A.code} and ${B.code} clash in every combination of sections${hard.size?" on the days you're available":""}. Drop one, or free up a day.`}}
+    return{err:"No combination of these sections fits without a clash. Try removing a course or a locked section."};
+  }
+  best.forEach(b=>untimed.forEach(([c,k])=>b.pick[c]=k));
+  return{opts:best,capped};
+}
+
+// ---- rendering ----
+function ttPrefChanged(){save();if(ui.ttOpts){ui.ttOpts=ttSolve();if(ui.ttOpts.opts)Object.assign(TS().pick,ui.ttOpts.opts[0].pick);save()}render()}
+function ttCurrentMeetings(){
+  const st=TS(),out=[];st.courses.forEach((code,ci)=>{const k=st.pick[code];const s=k&&ui.ttData.courses[code]?.s[k];if(!s)return;meetsOf(s).forEach(m=>out.push({...m,code,k,ci,instr:s.i}))});
+  out.forEach(a=>a.bad=out.some(b=>b!==a&&b.code!==a.code&&clash(a,b)));return out;
+}
+function renderTT(){
+  if(ui.ttErr)return `<div class="pnote"><span class="plab">Timetable</span><p>The class schedule couldn't load. Refresh the page to try again.</p></div>`;
+  if(!ui.ttData){ttLoad();return `<p class="muted" style="padding:30px 0">Loading the class schedule…</p>`}
+  const D=ui.ttData,st=TS(),P=st.prefs,T=TT_TERMS[D.key]||{},now=todayISO();
+  st.courses=st.courses.filter(c=>D.courses[c]);
+  const regOpen=T.reg&&now>=T.reg[0]&&now<=T.reg[1];
+  const fdate=iso=>new Date(iso+"T12:00").toLocaleDateString("en-GB",{day:"numeric",month:"long"});
+  let h=`<div class="tthead"><div><span class="plab">Timetable builder</span><h2>${esc(D.term.replace(/ Semester| Session/,""))} ${esc((D.start||"").slice(0,4))}</h2>
+    <p class="muted">${regOpen?`<b class="regon">Registration is open until ${fdate(T.reg[1])}.</b> `:T.reg&&now<T.reg[0]?`Registration opens ${fdate(T.reg[0])}. `:""}Classes from the Registrar's schedule of ${esc(fdate(D.issued||D.built))}.</p></div>
+    ${ui.ttTerms&&ui.ttTerms.length>1?`<label class="inline">Term <select id="ttTermSel">${ui.ttTerms.map(t=>`<option value="${t.key}" ${t.key===D.key?"selected":""}>${esc(t.term.replace(/ Semester| Session/,""))} ${esc((t.start||"").slice(0,4))}</option>`).join("")}</select></label>`:""}</div>`;
+  // courses
+  h+=`<section class="ttbox"><div class="ttbh"><h3>1 · Your courses</h3>${TT_TERMS[D.key]?.plan?`<button type="button" class="linkbtn" data-ttfromplan="1">Use my plan's courses</button>`:""}</div>`;
+  if(ui.ttMsg)h+=`<p class="ttmsg">${esc(ui.ttMsg)}</p>`;
+  h+=st.courses.length?`<ul class="ttcourses">${st.courses.map((code,ci)=>{const c=D.courses[code],ss=secList(code),k=st.pick[code];
+    return `<li><span class="sw" style="background:${TTC[ci%TTC.length]}"></span><div class="tcn"><b>${esc(code)}</b><span>${esc(cname(code,c))}</span></div>
+      <label class="vh" for="ttsec-${ci}">Section for ${esc(code)}</label><select id="ttsec-${ci}" data-ttsec="${esc(code)}"><option value="">Choose a section…</option>${ss.map(s=>`<option value="${esc(s.k)}" ${s.k===k?"selected":""}>${esc(s.k.replace("-"," "))} · ${esc(secText(s))} · ${esc(s.i||"TBA")}</option>`).join("")}</select>
+      <label class="ttlock" title="Keep this section when building"><input type="checkbox" data-ttlock="${esc(code)}" ${st.lock[code]?"checked":""} ${k?"":"disabled"}><span>Keep</span></label>
+      <button type="button" class="ttx" data-ttdel="${esc(code)}" aria-label="Remove ${esc(code)}">×</button>${(()=>{const ps=profsOf(code);return ps.length>1?`<label class="ttprof">Professor <select data-ttprof="${esc(code)}" aria-label="Preferred professor for ${esc(code)}"><option value="">No preference</option>${ps.map(n=>`<option value="${esc(n)}" ${st.prof[code]===n?"selected":""}>${esc(n)}</option>`).join("")}</select>${st.lock[code]&&st.prof[code]?`<span class="muted">Ignored while this section is kept</span>`:""}</label>`:""})()}${k&&c.s[k]&&c.s[k].warn?`<p class="ttwarn">${esc(c.s[k].warn)}</p>`:""}</li>`}).join("")}</ul>`
+    :`<p class="muted" style="margin:10px 0 4px">Add the courses you want to take this term.</p>`;
+  h+=`<div class="ttadd"><label class="search" for="ttq"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="ttq" type="search" placeholder="Add a course: code or name, e.g. FN 3219 or psychology" autocomplete="off" value="${esc(ui.ttq||"")}"></label><div id="ttres">${ttResults()}</div></div></section>`;
+  // preferences
+  const tsel=(id,val,list,any)=>`<select id="${id}"><option value="">${any}</option>${list.map(t=>`<option ${t===val?"selected":""}>${t}</option>`).join("")}</select>`;
+  const half=[];for(let n=8*60;n<=21*60+30;n+=30)half.push(hhmm(n));
+  h+=`<section class="ttbox"><h3>2 · What suits you</h3>
+    <div class="ttpref"><span class="tplab">Days</span><div class="ttdays">${DAYS.map(([d,s,l])=>{const v=P.days[d]||0;return `<button type="button" class="tday v${v}" data-ttday="${d}" aria-label="${l}: ${["any time","rather free","not available"][v]}">${s}<small>${["Any","Rather free","Not available"][v]}</small></button>`}).join("")}</div><p class="muted tthint">Tap a day to switch between any, rather free and not available.</p></div>
+    <div class="ttpref two"><label>Start no earlier than ${tsel("ttFrom",P.from,["08:30","09:00","09:30","10:00","10:30","11:00","12:00","13:00","14:00","16:00"],"Any time")}</label><label>Finish by ${tsel("ttTo",P.to,["12:30","13:00","14:00","15:00","16:00","17:00","18:00","19:00","20:00","21:00"],"Any time")}</label></div>
+    <div class="ttpref"><span class="tplab">Breaks</span>${P.breaks.map((b,i)=>`<div class="ttbreak"><select data-ttbd="${i}" aria-label="Days">${[["MTWRF","Every day"],["MWF","Mon, Wed, Fri"],["TR","Tue, Thu"],...DAYS.map(d=>[d[0],d[2]])].map(([v,l])=>`<option value="${v}" ${v===b.d?"selected":""}>${l}</option>`).join("")}</select><select data-ttbs="${i}" aria-label="From">${half.map(t=>`<option ${t===b.s?"selected":""}>${t}</option>`).join("")}</select><span>to</span><select data-ttbe="${i}" aria-label="To">${half.map(t=>`<option ${t===b.e?"selected":""}>${t}</option>`).join("")}</select><button type="button" class="ttx" data-ttbdel="${i}" aria-label="Remove break">×</button></div>`).join("")}
+      <button type="button" class="linkbtn" data-ttbadd="1">+ Keep a time free${P.breaks.length?" (another)":", e.g. lunch or work"}</button></div>
+    <div class="ttpref"><span class="tplab">Week shape</span><div class="seg2 three" role="group" aria-label="Week shape">${[["","No preference"],["compact","Fewest days on campus"],["spread","Lighter days"]].map(([v,l])=>`<button type="button" data-ttstyle="${v}" aria-pressed="${(P.style||"")===v}">${l}</button>`).join("")}</div>
+      <label class="chk" for="ttGaps"><input type="checkbox" id="ttGaps" ${P.gaps?"checked":""}><span>Avoid long gaps between classes</span></label></div>
+    <div class="btns" style="margin-top:14px"><button type="button" class="btn" data-ttbuild="1" ${st.courses.length?"":"disabled"}>Build my timetable</button>${Object.keys(st.pick).length?`<button type="button" class="btn ghost" data-ttclear="1">Clear sections</button>`:""}</div></section>`;
+  // options
+  if(ui.ttOpts){
+    if(ui.ttOpts.err)h+=`<div class="pwarn" role="alert">${esc(ui.ttOpts.err)}</div>`;
+    else h+=`<section class="ttopts" aria-label="Timetable options"><h3>3 · Pick an option</h3><div class="ttoptg">${ui.ttOpts.opts.map((o,n)=>{const on=Object.entries(o.pick).every(([c,k])=>st.pick[c]===k);
+      return `<button type="button" class="ttopt${on?" on":""}" data-ttopt="${n}"><span class="tno">${n+1}</span><b>${o.days} day${o.days!==1?"s":""} on campus</b><span>${o.first!==null?`${hhmm(o.first)} to ${hhmm(o.last)}`:"No set times"}${o.gap>=60?` · ${Math.round(o.gap/60*10)/10} h of gaps`:""}</span><em class="${o.notes.length?"no":"ok"}">${o.notes.length?"Doesn't fit: "+esc(o.notes.join(", ")):"Fits everything you asked for"}</em></button>`}).join("")}</div>${ui.ttOpts.capped?`<p class="muted" style="font-size:.84rem;margin-top:8px">There are so many combinations that these are the best ones found, not every one checked.</p>`:""}</section>`;
+  }
+  // grid
+  const mt=ttCurrentMeetings();
+  if(mt.length||Object.keys(st.pick).length){
+    const bad=mt.filter(m=>m.bad).map(m=>m.code);
+    if(bad.length)h+=`<div class="pwarn" role="alert">Clash: ${esc([...new Set(bad)].join(" and "))} overlap. Pick another section or build again.</div>`;
+    h+=ttGrid(mt)+ttList(mt);
+    const untimed=st.courses.filter(c=>st.pick[c]&&!ui.ttData.courses[c].s[st.pick[c]].m.length);
+    if(untimed.length)h+=`<p class="muted" style="margin-top:10px">No set weekly time: ${esc(untimed.join(", "))} (internship, thesis or online work).</p>`;
+    h+=`<section class="ttexp"><div class="btns"><button type="button" class="btn" data-ttcopy="1">Copy for myACG</button><button type="button" class="btn ghost" data-ttics="1">Add to my calendar</button></div>
+      <div class="toast" id="ptoast" role="status"></div><textarea class="fallback" id="ttfallback" hidden readonly aria-label="Timetable as text"></textarea>
+      <p class="muted" style="font-size:.86rem;margin-top:10px">Seats aren't in the Registrar's schedule, so check availability in myACG when you register. Before registering, also check the final exams schedule for clashes, as the Registrar asks. The Registrar's schedule and myACG are the official record.</p></section>`;
+  }
+  return h;
+}
+function ttResults(){
+  const q=(ui.ttq||"").trim().toLowerCase();if(q.length<2)return"";
+  const D=ui.ttData,st=TS(),nq=q.replace(/\s+/g,"");
+  const inList=st.courses.filter(code=>code.toLowerCase().replace(/\s+/g,"").includes(nq));
+  const hits=Object.entries(D.courses).filter(([code,c])=>!st.courses.includes(code)&&(code.toLowerCase().replace(/\s+/g,"").includes(nq)||cname(code,c).toLowerCase().includes(q))).slice(0,8);
+  return hits.length?`<ul class="ttres">${hits.map(([code,c])=>`<li><button type="button" data-ttaddc="${esc(code)}"><b>${esc(code)}</b><span>${esc(cname(code,c))}</span><small>${Object.keys(c.s).length} section${Object.keys(c.s).length!==1?"s":""}</small></button></li>`).join("")}</ul>`:`<p class="muted" style="margin-top:8px;font-size:.9rem">${inList.length?`${esc(inList.join(", "))} ${inList.length>1?"are":"is"} already in your list.`:`No course matches “${esc(ui.ttq)}” this term.`}</p>`;
+}
+function ttGrid(mt){
+  // the grid runs from the hour of the first class to the hour after the last one, at least six hours tall
+  let S=Math.floor(Math.min(...mt.map(m=>m.s))/60)*60,E=Math.ceil(Math.max(...mt.map(m=>m.e))/60)*60;
+  if(E-S<360){E=Math.min(23*60,S+360);S=Math.min(S,E-360)}
+  const px=.95,H=(E-S)*px;
+  const used=DAYS.filter(d=>d[0]!=="F"||mt.some(m=>m.days.includes("F"))||true);
+  let h=`<div class="ttgrid" role="img" aria-label="Weekly timetable"><div class="tgh"><span></span>${used.map(d=>`<span>${d[1]}</span>`).join("")}</div><div class="tgb" style="height:${H}px"><div class="tgt">`;
+  for(let t=S;t<E;t+=60)h+=`<span style="top:${(t-S)*px}px">${hhmm(t)}</span>`;
+  h+=`</div>${used.map(([d])=>`<div class="tgd">${Array.from({length:(E-S)/60},(_,i)=>`<i style="top:${i*60*px}px"></i>`).join("")}${mt.filter(m=>m.days.includes(d)).map(m=>`<div class="tgc${m.bad?" bad":""}${m.lab?" lab":""}" style="top:${(m.s-S)*px}px;height:${(m.e-m.s)*px}px;--c:${TTC[m.ci%TTC.length]}"><b>${esc(m.code)}${m.lab?" lab":""}</b><span>${hhmm(m.s)}–${hhmm(m.e)}</span></div>`).join("")}</div>`).join("")}</div></div>`;
+  return h;
+}
+function ttList(mt){
+  return `<div class="ttlist">${DAYS.map(([d,,l])=>{const xs=mt.filter(m=>m.days.includes(d)).sort((a,b)=>a.s-b.s);return `<div class="tld"><h4>${l}</h4>${xs.length?`<ul>${xs.map(m=>`<li class="${m.bad?"bad":""}"><span class="sw" style="background:${TTC[m.ci%TTC.length]}"></span><b>${hhmm(m.s)}–${hhmm(m.e)}</b><span>${esc(m.code)}${m.lab?" lab":""}</span></li>`).join("")}</ul>`:`<p class="muted">Free</p>`}</div>`}).join("")}</div>`;
+}
+function ttText(){
+  const st=TS(),D=ui.ttData,lines=[`My ${D.term.replace(/ Semester| Session/,"")} ${(D.start||"").slice(0,4)} timetable`,""];
+  st.courses.forEach(code=>{const k=st.pick[code];if(!k)return;const s=D.courses[code].s[k];
+    lines.push(`${s.code}  ${cname(code,D.courses[code])}`,`   ${secText(s)}${s.i&&s.i!=="TBA"?"  ·  "+s.i:""}`)});
+  lines.push("","Made with the A&F Society Timetable builder · dereeafsociety.com");return lines.join("\n");
+}
+function ttICS(){
+  const st=TS(),D=ui.ttData,T=TT_TERMS[D.key]||{},first=T.first||D.start,last=T.last||D.end;
+  const pad=n=>String(n).padStart(2,"0"),stamp=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
+  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//A&F Society//Timetable//EN","CALSCALE:GREGORIAN",
+    "BEGIN:VTIMEZONE","TZID:Europe/Athens","BEGIN:STANDARD","DTSTART:19701025T040000","TZOFFSETFROM:+0300","TZOFFSETTO:+0200","TZNAME:EET","RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU","END:STANDARD","BEGIN:DAYLIGHT","DTSTART:19700329T030000","TZOFFSETFROM:+0200","TZOFFSETTO:+0300","TZNAME:EEST","RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU","END:DAYLIGHT","END:VTIMEZONE"];
+  const until=last.replace(/-/g,"")+"T215959Z";let n=0;
+  st.courses.forEach(code=>{const k=st.pick[code];if(!k)return;const s=D.courses[code].s[k];
+    s.m.forEach(m=>{const days=m[0].split(""),idx=days.map(d=>"MTWRF".indexOf(d)+1);
+      const d0=new Date(first+"T12:00");while(!idx.includes(d0.getDay()))d0.setDate(d0.getDate()+1);
+      const ds=`${d0.getFullYear()}${pad(d0.getMonth()+1)}${pad(d0.getDate())}`;
+      L.push("BEGIN:VEVENT",`UID:${code.replace(" ","")}-${k}-${n++}-${D.key}@dereeafsociety.com`,`DTSTAMP:${stamp}`,
+        `DTSTART;TZID=Europe/Athens:${ds}T${m[1].replace(":","")}00`,`DTEND;TZID=Europe/Athens:${ds}T${m[2].replace(":","")}00`,
+        `RRULE:FREQ=WEEKLY;BYDAY=${days.map(d=>DAYS.find(x=>x[0]===d)[3]).join(",")};UNTIL=${until}`,
+        `SUMMARY:${(code+(m[3]==="L"?" lab":"")+" "+cname(code,D.courses[code])).replace(/[,;]/g,"\\$&")}`,
+        `DESCRIPTION:${(s.code+(s.i&&s.i!=="TBA"?" · "+s.i:"")+"\\nFrom the A&F Society Timetable builder. Holidays aren't removed.").replace(/[,;]/g,"\\$&")}`,"END:VEVENT")})});
+  L.push("END:VCALENDAR");return L.join("\r\n");
+}
+
 // ================= render =================
 function render(){
   if(!document.getElementById("plRoot"))return;
@@ -1729,22 +2206,26 @@ function render(){
     <div class="cells" style="grid-template-columns:repeat(${cols},1fr);${cols===6?"max-width:200px":""}" role="img" aria-label="${s.have} of ${p.total} credits completed. One square per credit.">${cells}</div>
     <div class="lcap">One square for every credit of the degree.</div>
     <div class="lkey">${gs.map(([k,v])=>`<span><span class="dot" style="background:${GCD[k]}"></span>${GROUPS[k][0]} <b>${v[0]}/${v[1]}</b></span>`).join("")}</div>`;
+  const SB=document.getElementById("shareBar");if(SB)SB.innerHTML=shareBar();
   document.getElementById("summary").innerHTML=`<div class="wrap"><span class="sprog">${esc(p.label)}</span><span class="scr">${s.have} / ${p.total} credits</span>
     <div class="bar" aria-hidden="true">${gs.map(([k,v])=>`<span style="width:${(100*v[0]/p.total).toFixed(2)}%;background:${GC[k]}"></span>`).join("")}</div></div>`;
-  const view=["list","plan","map"].includes(store.view)?store.view:"list";
-  document.getElementById("viewTabs").innerHTML=[["list","Checklist"],["plan","My plan"],["map","Prerequisite map"]].map(([k,l])=>`<button type="button" id="vw-${k}" data-view="${k}" aria-pressed="${view===k}">${l}${k==="plan"&&!isMember()?LOCK_ICON:""}</button>`).join("");
+  const view=["list","plan","map","tt"].includes(store.view)?store.view:"list";
+  document.getElementById("viewTabs").innerHTML=[["list","Checklist"],["plan","My plan"],["map","Prerequisite map"],["tt","Timetable"]].map(([k,l])=>`<button type="button" id="vw-${k}" data-view="${k}" aria-pressed="${view===k}">${l}${k==="plan"&&!isMember()?LOCK_ICON:""}</button>`).join("");
   const L=document.getElementById("listView"),PV=document.getElementById("planView"),M=document.getElementById("map");
-  L.hidden=view!=="list";PV.hidden=view!=="plan";M.hidden=view!=="map";
+  const TV=document.getElementById("ttView");
+  L.hidden=view!=="list";PV.hidden=view!=="plan";M.hidden=view!=="map";TV.hidden=view!=="tt";
+  TV.innerHTML=view==="tt"?renderTT():"";
   document.getElementById("blocks").innerHTML=view==="list"?renderList(p,s,t,nt):"";
   PV.innerHTML=view==="plan"?renderPlan(p,s):"";
   M.innerHTML=view==="map"?renderMap(p,s,t):"";
   if(view==="map")requestAnimationFrame(drawEdges);
-  const TABS=[["next","Next"],["track","Career"],["whatif","What if"],["finish","Finish"]];
+  const TABS=[["next","Next"],["track","Career"],["whatif","What if"],["gpa","GPA"],["finish","Finish"]];
   if(!TABS.some(x=>x[0]===store.tab))store.tab="next";
-  document.getElementById("railTabs").innerHTML=TABS.map(([k,l])=>`<button type="button" id="tb-${k}" data-tab="${k}" aria-pressed="${store.tab===k}">${l}${(k==="track"||k==="whatif"||k==="finish")&&!isMember()?LOCK_ICON:""}</button>`).join("");
+  document.getElementById("railTabs").innerHTML=TABS.map(([k,l])=>`<button type="button" id="tb-${k}" data-tab="${k}" aria-pressed="${store.tab===k}">${l}${(k==="track"||k==="whatif"||k==="gpa"||k==="finish")&&!isMember()?LOCK_ICON:""}</button>`).join("");
   const RB=document.getElementById("railBody");
   RB.className="railbody"+(store.tab==="whatif"?" wi":"");
-  RB.innerHTML=store.tab==="next"?renderNext(p,s,t):store.tab==="track"?(isMember()?accaHTML(p,s)+renderTrack(p,s,t):lockCard("Career tracks and ACCA planning",true)):store.tab==="whatif"?(isMember()?renderWhatIf(p):lockCard("What if",true)):renderFinish(p,s);
+  RB.innerHTML=store.tab==="next"?renderNext(p,s,t):store.tab==="track"?(isMember()?accaHTML(p,s)+renderTrack(p,s,t):lockCard("Career tracks and ACCA planning",true)):store.tab==="whatif"?(isMember()?renderWhatIf(p):lockCard("What if",true)):store.tab==="gpa"?renderGPA(p,s):renderFinish(p,s);
+  if(ui.share&&view==="plan")fillShare().catch(()=>{});
 }
 const dirty=()=>{const ps=PS();if(ps.savedId)ps.dirty=true};
 const refocus=sel=>{const el=document.querySelector(sel);if(el)el.focus({preventScroll:true})};
@@ -1778,6 +2259,32 @@ document.addEventListener("click",e=>{
   if(b=q("[data-delplan]")){const id=b.dataset.delplan;if(ui.delArm!==id){ui.delArm=id;render();refocus(`[data-delplan="${qa(id)}"]`);setTimeout(()=>{if(ui.delArm===id){ui.delArm=null;render()}},4000);return}
     store.saved[store.cur]=SV().filter(x=>x.id!==id);const ps=PS();if(ps.savedId===id){ps.savedId=null;ps.dirty=false}ui.delArm=null;save();render();setToast("Plan deleted.");return}
   if(b=q("[data-unlock]")){tryUnlock(b.dataset.unlock);return}
+  if(b=q("[data-signout]")){delete store.member;delete store.unlocked;save();render();return}
+  if(b=q("[data-share]")){ui.share=!ui.share;render();if(ui.share)document.getElementById("shareUrl")?.scrollIntoView({block:"nearest",behavior:"smooth"});return}
+  if(b=q("[data-sharecopy]")){const u=ui.shareUrl,inp=document.getElementById("shareUrl");if(!u)return;
+    const done=()=>setToast("Link copied. Paste it anywhere: WhatsApp, email, your advisor.");const fail=()=>{inp.focus();inp.select();setToast("Copy didn't work here. The link is selected: copy it yourself.")};
+    try{navigator.clipboard.writeText(u).then(done,fail)}catch(e){fail()}return}
+  if(b=q("[data-sharenative]")){if(ui.shareUrl)navigator.share({title:"My degree plan",text:"My degree plan, made with the A&F Society Degree Planner",url:ui.shareUrl}).catch(()=>{});return}
+  if(b=q("[data-shexit]")){location.hash="#planner";return}
+  if(b=q("[data-shimport]")){if(!ui.shArm){ui.shArm=true;render();refocus("[data-shimport]");setTimeout(()=>{if(ui.shArm&&ui.shared){ui.shArm=false;render()}},5000);return}importShared();return}
+  // timetable
+  if(b=q("[data-ttaddc]")){const st=TS();if(!st.courses.includes(b.dataset.ttaddc))st.courses.push(b.dataset.ttaddc);ui.ttq="";ui.ttOpts=null;ui.ttMsg="";save();render();refocus("#ttq");return}
+  if(b=q("[data-ttdel]")){const st=TS(),c=b.dataset.ttdel;st.courses=st.courses.filter(x=>x!==c);delete st.pick[c];delete st.lock[c];ui.ttOpts=null;ui.ttMsg="";save();render();refocus("#ttq");return}
+  if(b=q("[data-ttfromplan]")){const st=TS(),add=planCoursesFor(store.ttTerm);if(!add.length){ui.ttMsg="Your plan has no courses for this term yet. Tick what you've done and open My plan first.";render();return}
+    add.forEach(c=>{if(!st.courses.includes(c))st.courses.push(c)});ui.ttMsg=`Added the ${add.length} course${add.length>1?"s":""} your plan has for this term.`;ui.ttOpts=null;save();render();return}
+  if(b=q("[data-ttday]")){const P=TS().prefs,d=b.dataset.ttday;P.days[d]=((P.days[d]||0)+1)%3;ttPrefChanged();refocus(`[data-ttday="${d}"]`);return}
+  if(b=q("[data-ttbadd]")){TS().prefs.breaks.push({d:"MTWRF",s:"13:00",e:"14:00"});ttPrefChanged();return}
+  if(b=q("[data-ttbdel]")){TS().prefs.breaks.splice(+b.dataset.ttbdel,1);ttPrefChanged();return}
+  if(b=q("[data-ttstyle]")){TS().prefs.style=b.dataset.ttstyle;ttPrefChanged();refocus(`[data-ttstyle="${b.dataset.ttstyle}"]`);return}
+  if(b=q("[data-ttbuild]")){ui.ttOpts=ttSolve();if(ui.ttOpts.opts){const st=TS();Object.assign(st.pick,ui.ttOpts.opts[0].pick);save()}render();document.querySelector(".ttopts,#ttView .pwarn")?.scrollIntoView({block:"start",behavior:"smooth"});return}
+  if(b=q("[data-ttopt]")){const o=ui.ttOpts&&ui.ttOpts.opts&&ui.ttOpts.opts[+b.dataset.ttopt];if(!o)return;Object.assign(TS().pick,o.pick);save();render();refocus(`[data-ttopt="${b.dataset.ttopt}"]`);return}
+  if(b=q("[data-ttclear]")){const st=TS();st.pick={};st.lock={};ui.ttOpts=null;save();render();return}
+  if(b=q("[data-ttcopy]")){const txt=ttText(),fb=document.getElementById("ttfallback");
+    const done=()=>{setToast("Copied. Use the section codes (like AF 2007 B 1) when you register in myACG.");if(fb)fb.hidden=true};
+    const fail=()=>{if(fb){fb.value=txt;fb.hidden=false;fb.select()}setToast("Copy didn't work here. Select the text below and copy it.")};
+    try{navigator.clipboard.writeText(txt).then(done,fail)}catch(e){fail()}return}
+  if(b=q("[data-ttics]")){offerFile(`Timetable ${ui.ttData.key}.ics`,new Blob([ttICS()],{type:"text/calendar"})).then(r=>setToast(fileMsg(r,"Calendar file")||"Calendar file saved."));return}
+  if(b=q("[data-cimode]")){store.ciMan=Object.assign(store.ciMan||{},{on:b.dataset.cimode==="1"});save();render();refocus("#cim-"+b.dataset.cimode);return}
   if(b=q("[data-export]")){doExport(b.dataset.export);return}
   if(b=q("[data-bkopen]")){document.getElementById("bkIn")?.click();return}
   if(b=q("[data-bkcancel]")){ui.pendingImport=null;render();return}
@@ -1809,9 +2316,22 @@ document.addEventListener("change",e=>{
   if(el.id==="trackSel"){store.track=el.value;dirty();save();render();refocus("#trackSel");return}
   if(el.id==="wiSel"){store.whatif=el.value;save();render();refocus("#wiSel");return}
   if(el.id==="bkIn"){readBackup(el.files&&el.files[0]);el.value="";return}
+  if(el.id==="ttTermSel"){ttTerm(el.value).then(()=>{save();render();refocus("#ttTermSel")});return}
+  if(el.dataset.ttsec!==undefined){const st=TS(),c=el.dataset.ttsec;if(el.value)st.pick[c]=el.value;else delete st.pick[c];if(st.lock[c])st.lock[c]=el.value||undefined;if(!st.lock[c])delete st.lock[c];save();render();refocus(`[data-ttsec="${qa(c)}"]`);return}
+  if(el.dataset.ttlock!==undefined){const st=TS(),c=el.dataset.ttlock;if(el.checked&&st.pick[c])st.lock[c]=st.pick[c];else delete st.lock[c];save();if(ui.ttOpts&&ui.ttOpts.opts)ui.ttOpts=ttSolve();render();refocus(`[data-ttlock="${qa(c)}"]`);return}
+  if(el.dataset.ttprof!==undefined){const st=TS(),c=el.dataset.ttprof;if(el.value)st.prof[c]=el.value;else delete st.prof[c];ttPrefChanged();refocus(`[data-ttprof="${qa(c)}"]`);return}
+  if(el.id==="ttFrom"||el.id==="ttTo"){TS().prefs[el.id==="ttFrom"?"from":"to"]=el.value;ttPrefChanged();refocus("#"+el.id);return}
+  if(el.id==="ttGaps"){TS().prefs.gaps=el.checked;ttPrefChanged();refocus("#ttGaps");return}
+  if(el.dataset.ttbd!==undefined||el.dataset.ttbs!==undefined||el.dataset.ttbe!==undefined){const i=+(el.dataset.ttbd??el.dataset.ttbs??el.dataset.ttbe),b=TS().prefs.breaks[i];if(!b)return;
+    if(el.dataset.ttbd!==undefined)b.d=el.value;else if(el.dataset.ttbs!==undefined){b.s=el.value;if(b.e<=b.s)b.e=hhmm(mins(b.s)+60)}else{b.e=el.value;if(b.e<=b.s)b.s=hhmm(Math.max(480,mins(b.e)-60))}
+    const sel=el.dataset.ttbd!==undefined?`[data-ttbd="${i}"]`:el.dataset.ttbs!==undefined?`[data-ttbs="${i}"]`:`[data-ttbe="${i}"]`;ttPrefChanged();refocus(sel);return}
+  if(el.dataset.grade!==undefined){const id=el.dataset.grade;if(el.value)G()[id]=el.value;else delete G()[id];save();render();refocus(`select[data-grade="${qa(id)}"]`);return}
+  if(el.dataset.sim!==undefined){const id=el.dataset.sim;ui.sim=ui.sim||{};if(el.value)ui.sim[id]=el.value;else delete ui.sim[id];render();refocus(`select[data-sim="${qa(id)}"]`);return}
+  if(el.id==="ciIn"||el.id==="crIn"){store.ciMan=store.ciMan||{on:true};const v=el.value===""?null:+el.value;if(el.id==="ciIn")store.ciMan.ci=v===null?null:Math.min(4,Math.max(0,v));else store.ciMan.cr=v===null?null:Math.max(0,Math.round(v));save();render();refocus("#"+el.id);return}
 });
 document.addEventListener("input",e=>{
   if(!document.getElementById("plRoot"))return;
+  if(e.target.id==="ttq"){ui.ttq=e.target.value;const r=document.getElementById("ttres");if(r)r.innerHTML=ttResults();return}
   if(e.target.id==="q"){ui.q=e.target.value.trim();const p=PROGRAMS[store.cur];document.getElementById("blocks").innerHTML=renderList(p,compute(p),T(),N());return}
   if(e.target.dataset.note!==undefined){N()[e.target.dataset.note]=e.target.value;save()}
 });
@@ -1825,7 +2345,7 @@ function markup(){
       <div>
         <p class="over-l">Members' tools · Degree Planner</p>
         <h1>Plan your degree, course by course.</h1>
-        <p>Tick what you've completed. The planner applies the level rules and every prerequisite, shows what you can take next, and builds a term-by-term plan you can edit and save.</p>
+        <p>Tick what you've completed. The planner applies the level rules and every prerequisite, shows what you can take next, builds a term-by-term plan you can edit and save, and finds you a clash-free timetable.</p>
         <p class="pdisc"><b>Planning aid, not official advising.</b> Always confirm your plan with your academic advisor before you register.</p>
         <p style="margin-top:18px"><a href="planner-guide/" style="color:var(--gold-l);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold-l);padding-bottom:2px">New here? Read the step-by-step guide →</a></p>
         <div class="pick">
@@ -1836,6 +2356,7 @@ function markup(){
       <div class="ledger" id="ledger"></div>
     </div>
   </section>
+  <div id="shareBar"></div>
   <div class="summary" id="summary"></div>
   <div class="work"><div class="wrap grid">
     <div class="plmain">
@@ -1849,6 +2370,7 @@ function markup(){
       </div>
       <div id="planView" hidden></div>
       <div id="map" hidden></div>
+      <div id="ttView" hidden></div>
     </div>
     <aside><div class="rail"><div class="railtabs" id="railTabs" role="group" aria-label="Advice"></div><div class="railbody" id="railBody"></div></div></aside>
   </div></div>
@@ -1859,7 +2381,14 @@ function markup(){
   </div></div>
   </div>`;
 }
-function mount(){ui.sel=null;ui.q="";ui.edit=null;render()}
+async function mount(){ui.sel=null;ui.q="";ui.edit=null;ui.share=false;ui.shArm=false;
+  if(/^#planner\/timetable/.test(location.hash))store.view="tt";
+  const m=location.hash.match(/^#planner\/s\/([\w-]+)$/);
+  if(m){try{enterShared(await readShare(m[1]))}catch(e){leaveShared();ui.shareErr=true}}else leaveShared();
+  render();
+  if(ui.flash){setToast(ui.flash);ui.flash=null}
+  if(ui.shared||ui.shareErr){const sb=document.getElementById("shareBar");if(sb)window.scrollTo(0,sb.getBoundingClientRect().top+window.scrollY-(document.querySelector(".top")?.offsetHeight||90))}
+}
 window.AFPlanner={markup,mount};
 })();
 </script>
@@ -1964,7 +2493,7 @@ window.AFPlanner={markup,mount};
         const order=["president","vice president","treasurer","secretary","pr officer"];
         const rank=m=>{const i=order.indexOf((m.role||"").trim().toLowerCase());return i<0?order.length:i};
         const ms=b.members.slice().sort((x,y)=>rank(x)-rank(y));
-        return `<div class="people">${ms.map(m=>`<div class="person"><div class="im"><img src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy"></div>
+        return `<div class="people">${ms.map(m=>`<div class="person"><div class="im">${m.photo?`<img src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy">`:`<div class="initials" role="img" aria-label="${esc(m.name)}">${esc(m.name.split(/\s+/).map(w=>w[0]).slice(0,2).join(""))}</div>`}</div>
           <h3>${esc(m.name)}</h3><span class="role">${esc(m.role)}</span>${m.linkedin?`<a href="${esc(m.linkedin)}" ${ext}>LinkedIn ↗</a>`:""}</div>`).join("")}</div>`;
       })()}
       ${b.advisor.photo?`<div class="advisor has-photo"><div class="person"><div class="im"><img src="${esc(b.advisor.photo)}" alt="${esc(b.advisor.name)}" loading="lazy"></div><h3>${esc(b.advisor.name)}</h3><span class="role">${esc(b.advisor.role)}</span></div></div>`:`<div class="advisor"><b>${esc(b.advisor.name)}</b><span>${esc(b.advisor.role)}</span></div>`}
@@ -2021,10 +2550,19 @@ window.AFPlanner={markup,mount};
       <div class="nextup">${U.map(e=>`<a class="nx" href="#events">${calBlock(e)}<span class="meta">${esc(e.type||"")}</span><h3>${esc(e.short||e.title)}</h3><p class="fx">${esc([e.time,e.place].filter(Boolean).join(" · "))}</p></a>`).join("")}</div>
     </div></section>`;
   }
+  const galAttr = e => esc(JSON.stringify({t:e.title, p:e.gallery}));
+  const hasGal = e => Array.isArray(e.gallery) && e.gallery.length > 0;
+  function evThumb(e){
+    if(!e.photo) return "";
+    return hasGal(e)
+      ? `<button type="button" class="im galbtn" data-gal="${galAttr(e)}" aria-label="View ${e.gallery.length} photos: ${esc(e.title)}"><img src="${esc(e.photo)}" alt="" loading="lazy"><span class="gn">${e.gallery.length} photos</span></button>`
+      : `<div class="im"><img src="${esc(e.photo)}" alt="" loading="lazy"></div>`;
+  }
+  const galLink = e => hasGal(e) ? `<button type="button" class="galopen" data-gal="${galAttr(e)}">View photos (${e.gallery.length})</button>` : "";
   function evRow(e){
     return `<article class="ev"><div class="d">${esc(e.date)}</div>
-      <div><span class="meta">${esc(e.type||"")}</span><h3>${esc(e.title)}</h3><p>${esc(e.text)}</p></div>
-      <div>${e.photo?`<div class="im"><img src="${esc(e.photo)}" alt="" loading="lazy"></div>`:""}</div></article>`;
+      <div><span class="meta">${esc(e.type||"")}</span><h3>${esc(e.title)}</h3><p>${esc(e.text)}</p>${galLink(e)}</div>
+      <div>${evThumb(e)}</div></article>`;
   }
   function evList(){
     const list=D.years[year].events.filter(e=>etype==="All"||e.type===etype);
@@ -2043,7 +2581,7 @@ window.AFPlanner={markup,mount};
     ${phead("Events","Events", "Company visits, talks, recruitment sessions, qualifications and competitions throughout the academic year.", D.pages.events)}
     <section class="s"><div class="wrap">${label("Coming up")}${up}</div></section>
     ${f?`<section class="stone"><div class="wrap">${label("Featured")}
-      <div class="feature"><img src="${esc(f.photo)}" alt="" loading="lazy"><div><span class="meta" style="margin-top:0">${esc(f.type)} · ${esc(f.date)}</span><h2 style="font-size:clamp(2rem,3.6vw,2.8rem)">${esc(f.title)}</h2><p>${esc(f.text)}</p></div></div></div></section>`:""}
+      <div class="feature">${hasGal(f)?`<button type="button" class="galbtn" data-gal="${galAttr(f)}" aria-label="View ${f.gallery.length} photos: ${esc(f.title)}"><img src="${esc(f.photo)}" alt="" loading="lazy"><span class="gn">${f.gallery.length} photos</span></button>`:`<img src="${esc(f.photo)}" alt="" loading="lazy">`}<div><span class="meta" style="margin-top:0">${esc(f.type)} · ${esc(f.date)}</span><h2 style="font-size:clamp(2rem,3.6vw,2.8rem)">${esc(f.title)}</h2><p>${esc(f.text)}</p>${galLink(f)}</div></div></div></section>`:""}
     <section><div class="wrap">
       ${label("Archive")}<h2>Past events</h2>
       <div class="filters">
@@ -2246,7 +2784,7 @@ window.AFPlanner={markup,mount};
   const planner=()=>window.AFPlanner?window.AFPlanner.markup():`<div class="wrap err">The Degree Planner could not load. Refresh the page.</div>`;
   const R={home,about,events,partners,join,desks,planner};
   function show(){
-    const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"home";
+    const h=location.hash.slice(1).split("/")[0];const v=VIEWS.includes(h)?h:"home";
     document.getElementById("app").innerHTML=`<div class="view">${R[v]()}</div>`;
     document.querySelectorAll(".nav a").forEach(a=>{ if(a.getAttribute("href")==="#"+v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
     document.getElementById("drawer").hidden=true; document.getElementById("menuBtn").setAttribute("aria-expanded","false");
@@ -2302,21 +2840,43 @@ window.afFlush=function(){(window.__afq||[]).forEach(function(x){afCount(x[0],x[
 (function(){
   // Page views: one per section of the site (#planner, #desks, …).
   var last="";
-  function view(){var v=(location.hash||"#home").slice(1)||"home";if(v===last)return;last=v;afCount("/"+(v==="home"?"":v))}
+  function view(){var v=(location.hash||"#home").slice(1).split("/")[0]||"home";if(v===last)return;last=v;afCount("/"+(v==="home"?"":v))}
   window.addEventListener("hashchange",view);view();
   // Planner actions, counted once per visit each. Only the action's name is sent.
   var done={};function once(k){if(done[k])return;done[k]=1;afCount("planner: "+k,true)}
   document.addEventListener("change",function(e){var t=e.target;if(t&&t.dataset&&t.dataset.id&&t.checked)once("ticked a course")},true);
-  function mem(){try{return !!(JSON.parse(localStorage.getItem("af-planner")||"{}")||{}).unlocked}catch(e){return false}}
+  function mem(){try{var s=JSON.parse(localStorage.getItem("af-planner")||"{}")||{};return !!(s.unlocked||(s.member&&s.member.email))}catch(e){return false}}
   var wasMem=mem();
-  function checkUnlock(){setTimeout(function(){if(!wasMem&&mem()){wasMem=true;once("unlocked members' tools")}},60)}
-  document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-unlock],[data-view],[data-saveplan],[data-export]");if(!t)return;
+  function checkUnlock(){setTimeout(function(){if(!wasMem&&mem()){wasMem=true;once("signed up with email")}},60)}
+  document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-unlock],[data-view],[data-saveplan],[data-export],[data-share],[data-tab],[data-ttbuild],[data-ttcopy],[data-ttics]");if(!t)return;
     if(t.dataset.unlock)checkUnlock();
     else if(t.dataset.view==="plan")once("opened my plan");
     else if(t.dataset.view==="map")once("opened prerequisite map");
+    else if(t.dataset.view==="tt")once("opened timetable");
+    else if(t.dataset.ttbuild)once("built a timetable");
+    else if(t.dataset.ttcopy)once("copied timetable");
+    else if(t.dataset.ttics)once("timetable to calendar");
     else if(t.dataset.saveplan)once("saved a plan");
-    else if(t.dataset.export)once("export "+t.dataset.export)},true);
+    else if(t.dataset.export)once("export "+t.dataset.export);
+    else if(t.dataset.share)once("opened share link");
+    else if(t.dataset.tab==="gpa")once("opened GPA")},true);
   document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.dataset&&e.target.dataset.unlockin)checkUnlock()},true);
+})();
+</script>
+<div id="lbx" hidden role="dialog" aria-modal="true" aria-label="Event photos"><div class="lbx-top"><span id="lbxT"></span><div><b id="lbxN"></b> <button type="button" class="lbx-x" aria-label="Close">×</button></div></div><div class="lbx-stage"><button type="button" class="lbx-pv" aria-label="Previous photo">‹</button><img id="lbxI" alt=""><button type="button" class="lbx-nx" aria-label="Next photo">›</button></div></div>
+<script>
+(function(){
+  var L=document.getElementById("lbx"),I=document.getElementById("lbxI"),T=document.getElementById("lbxT"),N=document.getElementById("lbxN"),g=null,i=0,back=null,sx=null;
+  function show(){I.src=g.p[i];I.alt=g.t+", photo "+(i+1)+" of "+g.p.length;N.textContent=(i+1)+" / "+g.p.length;
+    var nx=new Image();nx.src=g.p[(i+1)%g.p.length];}
+  function open(d,el){try{g=JSON.parse(d)}catch(e){return}if(!g||!g.p||!g.p.length)return;i=0;back=el;T.textContent=g.t;L.hidden=false;document.body.style.overflow="hidden";show();L.querySelector(".lbx-x").focus();}
+  function close(){L.hidden=true;document.body.style.overflow="";I.removeAttribute("src");if(back)back.focus();}
+  function step(n){if(!g)return;i=(i+n+g.p.length)%g.p.length;show();}
+  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-gal]");if(b){e.preventDefault();open(b.getAttribute("data-gal"),b);return}
+    if(L.hidden)return;if(e.target.closest(".lbx-x"))close();else if(e.target.closest(".lbx-pv"))step(-1);else if(e.target.closest(".lbx-nx"))step(1);else if(e.target===L||e.target.classList.contains("lbx-stage"))close();});
+  document.addEventListener("keydown",function(e){if(L.hidden)return;if(e.key==="Escape")close();else if(e.key==="ArrowLeft")step(-1);else if(e.key==="ArrowRight")step(1);});
+  L.addEventListener("touchstart",function(e){sx=e.touches[0].clientX},{passive:true});
+  L.addEventListener("touchend",function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)step(dx<0?1:-1);});
 })();
 </script>
 </body></html>
