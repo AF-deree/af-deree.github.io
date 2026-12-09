@@ -609,10 +609,14 @@ footer .madeby + .base{margin-top:16px;padding-top:0;border-top:0}
 #plRoot .notes .wrap>div{max-width:86ch}
 #plRoot .notes b{color:var(--navy);font-weight:600}
 #plRoot .notes .anstate{margin:0;max-width:86ch}
-.ancard{position:fixed;z-index:80;right:20px;bottom:20px;max-width:420px;background:var(--white,#fff);color:var(--ink,#111);border:1px solid var(--rule,#ddd);border-top:3px solid var(--gold,#b8913a);box-shadow:0 12px 40px rgba(0,0,0,.18);padding:20px 22px 16px;font-size:.92rem;line-height:1.5}
-.ancard p{margin:0 0 12px}.ancard .muted{font-size:.8rem;color:var(--muted,#666);margin:10px 0 0}
-.ancard .btns{display:flex;gap:10px;flex-wrap:wrap}
-@media (max-width:700px){.ancard{left:12px;right:12px;bottom:12px;max-width:none}}
+.anwrap{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:rgba(15,25,32,.55);animation:anfade .2s ease-out}
+.ancard{width:100%;max-width:480px;background:var(--white,#fff);color:var(--text,#4A4B4A);border-top:4px solid var(--gold,#A57F35);box-shadow:0 24px 60px rgba(0,0,0,.3);padding:30px 30px 22px;font-size:.98rem;line-height:1.55}
+.ancard h2{font:300 1.6rem/1.15 var(--serif);color:var(--navy,#1E3644);margin:0 0 12px}
+.ancard p{margin:0 0 14px}.ancard ul{margin:0 0 18px;padding-left:18px;font-size:.9rem}.ancard li{margin:3px 0}
+.ancard .muted{font-size:.8rem;color:var(--muted,#7A7A76);margin:14px 0 0}
+.ancard .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@keyframes anfade{from{opacity:0}to{opacity:1}}
+@media (max-width:500px){.ancard{padding:24px 20px 18px}.ancard .btns{grid-template-columns:1fr}}
 
 /* ---- My plan ---- */
 #plRoot .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0;margin:-1px}
@@ -4181,16 +4185,21 @@ const AN=(()=>{
   // consent card: shown once, after a student has ticked a few courses
   function card(){
     if(shown||choice()||off()||gpc()||ui.shared||!document.getElementById("plRoot"))return;if(Object.keys(T()).length<3)return;shown=true;
-    const el=document.createElement("div");el.className="ancard";el.setAttribute("role","dialog");el.setAttribute("aria-label","Help plan the courses students need");
-    el.innerHTML=`<p><strong>Help Deree plan the courses you need.</strong> Share your progress anonymously (no name, no email, no grades) so the A&amp;F Society can show departments which courses students need each term.</p>
+    const el=document.createElement("div");el.className="anwrap";
+    el.innerHTML=`<div class="ancard" role="dialog" aria-modal="true" aria-labelledby="anTitle">
+      <h2 id="anTitle">Help Deree plan the courses you need</h2>
+      <p>Share your progress anonymously, so the A&amp;F Society can show departments how many students need each course, each term.</p>
+      <ul><li>Shared: your program and the course codes you still need or have planned</li><li>Never shared: your name, email, grades or notes</li></ul>
       <div class="btns"><button type="button" class="btn" data-an="yes">Count me in</button><button type="button" class="btn ghost" data-an="no">No thanks</button></div>
-      <p class="muted">You can change this any time at the bottom of the planner.</p>`;
-    document.body.appendChild(el);el.querySelector("[data-an=yes]").focus({preventScroll:true});
+      <p class="muted">Either way the planner works the same. You can change this any time at the bottom of the planner.</p></div>`;
+    document.body.appendChild(el);document.body.style.overflow="hidden";el.querySelector("[data-an=yes]").focus({preventScroll:true});
+    el.addEventListener("keydown",e=>{if(e.key==="Escape"){el.remove();document.body.style.overflow=""}
+      if(e.key==="Tab"){const f=[...el.querySelectorAll("button")],i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
   }
   document.addEventListener("click",e=>{const b=e.target.closest("[data-an]");if(!b)return;const v=b.dataset.an;
     if(v==="yes"){lss("af-an","yes");send("consent",{c:"yes"});snap()}else if(v==="no"){send("consent",{c:"no"});lss("af-an","no");lss("af-an-id",null)}
     else if(v==="off"){send("consent",{c:"off"});lss("af-an","off");lss("af-an-id",null)}else if(v==="on"){lss("af-an",null)}
-    document.querySelector(".ancard")?.remove();const st=document.getElementById("anState");if(st)st.innerHTML=anState();});
+    document.querySelector(".anwrap")?.remove();document.body.style.overflow="";const st=document.getElementById("anState");if(st)st.innerHTML=anState();});
   return{send,snap,card,choice};
 })();
 function anState(){const c=AN.choice();return c==="off"?`Usage statistics are off. <button type="button" class="linkbtn" data-an="on">Turn them back on</button>`
