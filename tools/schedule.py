@@ -154,7 +154,9 @@ def check(info, meetings, problems, day_x, data):
     errs, notes = list(problems), []
     if not info["start"] or not info["end"]:
         errs.append("couldn't read the term dates from the header")
-    if len(meetings) < 200:
+    # Semesters have 1,000+ meetings; intensive and summer sessions only a few dozen.
+    small = any(w in info["key"] for w in ("intensive", "summer", "term"))
+    if len(meetings) < (5 if small else 200):
         errs.append(f"only {len(meetings)} class meetings found")
     for d, xs in day_x.items():
         if max(xs) - min(xs) > 4:
@@ -218,12 +220,17 @@ def run_fetch():
     ok = True
     for url in links:
         tmp = "/tmp/" + hashlib.md5(url.encode()).hexdigest() + ".pdf"
-        open(tmp, "wb").write(req(url))
+        try:
+            open(tmp, "wb").write(req(url))
+        except Exception as e:
+            print("couldn't download", url, e); ok = False; continue
         try:
             info = header_info(pdfplumber.open(tmp))
         except Exception as e:
             print("skip", url, e); continue
-        if not info["end"] or info["end"] < today:   # only current and future terms
+        # Only terms that haven't started yet: the planner is for planning the next term. A term that is already
+        # running (e.g. Fall in December) would otherwise become the timetable's first, default choice.
+        if not info["start"] or info["start"] <= today:
             continue
         print("\n==", url)
         ok = run_parse(tmp) and ok
