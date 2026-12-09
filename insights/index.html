@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Degree Planner Insights · A&amp;F Society</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{--navy:#1E3644;--gold:#A57F35;--muted:#7A7A76;--rule:#E2DFD8;--stone:#F6F5F2;--text:#4A4B4A;--white:#fff;--bar:#1E3644;--bar2:#9DB0BC;
+  --serif:"Newsreader",Georgia,serif;--sans:"Source Sans 3","Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--navy:#E9EEF1;--text:#C9CDCF;--muted:#949A9D;--rule:#2E3B43;--stone:#121A1F;--white:#18232A;--bar:#8FB3C7;--bar2:#3F5A69;--gold:#D2AE68}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--stone);color:var(--text);font:16px/1.5 var(--sans)}
+header{background:var(--white);border-bottom:1px solid var(--rule)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px;flex-wrap:wrap}
+h1{font:300 2rem/1.1 var(--serif);color:var(--navy);margin:0}
+h1 small{display:block;font:600 .72rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+h2{font:400 1.35rem/1.2 var(--serif);color:var(--navy);margin:0 0 4px}
+.sub{color:var(--muted);font-size:.9rem;margin:0 0 16px;max-width:80ch}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.9rem}
+select,input,button{font:inherit;color:var(--navy);background:var(--white);border:1px solid var(--rule);padding:7px 10px;border-radius:2px}
+button{cursor:pointer;font-weight:600}
+button.primary{background:var(--navy);color:var(--white);border-color:var(--navy)}
+label.chk{display:flex;gap:6px;align-items:center;color:var(--text)}
+main .wrap{padding-block:28px 64px;display:grid;gap:20px}
+.card{background:var(--white);border:1px solid var(--rule);padding:22px 24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+@media (max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}}
+.tile{background:var(--white);padding:18px 20px}
+.tile .k{font:600 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tile .v{font:300 2.3rem/1.1 var(--serif);color:var(--navy);margin-top:6px}
+.tile .s{font-size:.82rem;color:var(--muted);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{font:600 .72rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule)}
+td{padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:middle}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.code{white-space:nowrap;color:var(--navy);font-weight:600}
+.barcell{width:42%}
+.bar{height:10px;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px}
+.bar.lite{background:var(--bar2)}
+tr:hover td{background:color-mix(in srgb,var(--stone) 70%,transparent)}
+.head{display:grid;grid-template-columns:1fr auto;align-items:start;gap:12px}
+.head .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tools button{font-size:.8rem;padding:5px 9px}
+.cols{display:flex;align-items:flex-end;gap:2px;height:120px;border-bottom:1px solid var(--rule);margin-top:10px}
+.cols div{flex:1;background:var(--bar);border-radius:3px 3px 0 0;min-height:1px;position:relative}
+.cols div:hover{background:var(--gold)}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.75rem;margin-top:4px}
+.note{font-size:.82rem;color:var(--muted);margin:12px 0 0}
+.empty{color:var(--muted);font-style:italic;padding:8px 0}
+.gate{max-width:520px}
+.gate input{width:100%;margin:6px 0 12px}
+.err{color:#B3261E;font-weight:600}
+.pill{display:inline-block;font:600 .7rem var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border:1px solid var(--rule);color:var(--muted);margin-left:8px;vertical-align:middle}
+.scroll{max-height:440px;overflow:auto}
+main .wrap>*,.grid2>*{min-width:0}
+@media (max-width:600px){.wrap{padding:0 14px}.card{padding:18px 16px}.barcell{width:30%}.tile .v{font-size:1.9rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1><small>A&amp;F Society · private</small>Degree Planner Insights</h1>
+  <div class="controls" id="ctl" hidden>
+    <label>Period <select id="days"><option value="30">Last 30 days</option><option value="120" selected>Last 120 days</option><option value="365">Last 12 months</option><option value="730">Everything</option></select></label>
+    <label>Students <select id="ds"><option value="students">Opted in, counted once</option><option value="anonymous">Anonymous visits</option><option value="both">Both</option></select></label>
+    <label class="chk"><input type="checkbox" id="small" checked> Hide groups under 5</label>
+    <button type="button" id="refresh">Refresh</button>
+    <button type="button" id="lock">Lock</button>
+  </div>
+</div></header>
+<main><div class="wrap" id="app">
+  <section class="card gate" id="gate">
+    <h2>Sign in</h2>
+    <p class="sub">Enter the Insights key that the Google Sheet's setup step showed you. It's kept only in this browser tab.</p>
+    <label>Statistics address<input id="url" placeholder="https://script.google.com/macros/s/…/exec"></label>
+    <label>Insights key<input id="key" type="password" autocomplete="off"></label>
+    <button class="primary" type="button" id="go">Open Insights</button> <span class="err" id="gerr"></span>
+  </section>
+</div></main>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let IDX={courses:{},progs:{},school:{}},DATA=null;
+const ss=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){return null}};
+fetch("../data/planner-index.json").then(r=>r.json()).then(d=>IDX=d).catch(()=>{});
+fetch("../data/site.json").then(r=>r.json()).then(d=>{if(!$("#url").value)$("#url").value=ss("ins-url")||d.society.analyticsUrl||""}).catch(()=>{});
+const MIN=()=>$("#small").checked?5:1;
+const fmt=n=>n>0&&n<MIN()?"<"+MIN():(n||0).toLocaleString("en-GB");
+const pct=(a,b)=>b?Math.round(100*a/b)+"%":"–";
+const cname=c=>IDX.courses[c]||"";
+const ccode=c=>c.replace(/^([A-Z]+)(\d+)$/,"$1 $2");
+const pname=p=>IDX.progs[p]||({minfin:"Finance (minor)",minafm:"Accounting & Financial Management (minor)",fin:"Finance",af:"Accounting & Finance"}[p])||p||"Unknown";
+const TERMS=["Spring","Summer I","Summer II","Fall"];
+const tname=k=>{const m=/^(\d{4})-(\d)$/.exec(k||"");if(!m)return k==="unclear"?"Can't tell yet":k;const y=+m[1],q=+m[2];return `${TERMS[q]} ${y}`};
+const sortE=o=>Object.entries(o||{}).sort((a,b)=>b[1]-a[1]);
+// merge two aggregate objects (students + anonymous)
+function mergeAgg(a,b){const o={n:a.n+b.n};for(const k of Object.keys(a)){if(k==="n")continue;if(k==="tt"){o.tt={n:a.tt.n+b.tt.n,gaps:a.tt.gaps+b.tt.gaps};["days","style","from","to","prof"].forEach(x=>o.tt[x]=add(a.tt[x],b.tt[x]));continue}o[k]=add(a[k],b[k])}return o}
+function add(a,b){const o={...a};for(const [k,v] of Object.entries(b||{}))o[k]=(o[k]||0)+v;return o}
+const agg=()=>{const ds=$("#ds").value;return ds==="both"?mergeAgg(DATA.students,DATA.anonymous):DATA[ds]};
+
+function barTable(rows,{cols,max,id,lite}){ // rows: [[cells...], value]
+  if(!rows.length)return `<p class="empty">No data yet.</p>`;
+  const m=max||Math.max(...rows.map(r=>r[1]));
+  return `<div class="scroll"><table data-csv="${id}"><thead><tr>${cols.map((c,i)=>`<th${i===cols.length-1?' class="num"':''}>${c}</th>`).join("")}<th class="barcell" aria-hidden="true"></th></tr></thead><tbody>${
+    rows.map(([cells,v])=>`<tr title="${esc(cells.map(c=>String(c).replace(/<[^>]+>/g,"")).join(" · "))}: ${v}">${cells.map((c,i)=>`<td${i===0&&/^[A-Z]+ \d/.test(c)?' class="code"':''}>${c}</td>`).join("")}<td class="num">${fmt(v)}</td><td class="barcell"><div class="bar${lite?" lite":""}" style="width:${v<MIN()||!v?0:Math.max(1,100*v/m)}%"></div></td></tr>`).join("")}</tbody></table></div>`}
+const keep=e=>e[1]>=MIN();
+function card(id,title,sub,body,extra=""){return `<section class="card" id="${id}"><div class="head"><div><h2>${title}</h2>${sub?`<p class="sub">${sub}</p>`:""}</div><div class="tools">${extra}<button type="button" data-csv-btn="${id}">CSV</button></div></div>${body}</section>`}
+
+function render(){
+  const D=DATA,A=agg(),T=D.totals,F=D.funnel;
+  const optin=(T.consent.yes||0),asked=(T.consent.yes||0)+(T.consent.no||0);
+  let h=`<div class="tiles">
+    <div class="tile"><div class="k">Visits</div><div class="v">${T.visits.toLocaleString("en-GB")}</div><div class="s">last ${D.days} days</div></div>
+    <div class="tile"><div class="k">Students opted in</div><div class="v">${T.students}</div><div class="s">${asked?pct(optin,asked)+" said yes when asked":"nobody asked yet"}</div></div>
+    <div class="tile"><div class="k">Came back</div><div class="v">${T.students?pct(T.returningStudents,T.students):"–"}</div><div class="s">of opted-in students, 2+ visits</div></div>
+    <div class="tile"><div class="k">Ticked courses</div><div class="v">${pct(F.ticked,F.visits)}</div><div class="s">of visits</div></div>
+    <div class="tile"><div class="k">Built a plan</div><div class="v">${pct(F.plan,F.visits)}</div><div class="s">${pct(F.output,F.visits)} exported, saved or shared</div></div></div>`;
+  // daily
+  const dd=Object.keys(D.daily).sort();const dm=Math.max(1,...Object.values(D.daily));
+  h+=card("daily","Visits per day","Each bar is one day. Hover for the count.",dd.length?`<div class="cols" role="img" aria-label="Visits per day">${dd.map(k=>`<div style="height:${100*D.daily[k]/dm}%" title="${k}: ${D.daily[k]} visits"></div>`).join("")}</div><div class="axis"><span>${dd[0]}</span><span>${dd[dd.length-1]}</span></div>
+    <table data-csv="daily" hidden><thead><tr><th>Day</th><th>Visits</th></tr></thead><tbody>${dd.map(k=>`<tr><td>${k}</td><td>${D.daily[k]}</td></tr>`).join("")}</tbody></table>`:`<p class="empty">No data yet.</p>`);
+  // funnel + channels
+  const fr=[["Opened the planner",F.visits],["Ticked a course",F.ticked],["Opened My plan",F.plan],["Exported, saved or shared",F.output],["Signed up",F.signup]].map(([a,v])=>[[a],v]);
+  const ch=sortE(D.channels).map(([k,c])=>`<tr><td>${esc(k)}</td><td class="num">${fmt(c.visits)}</td><td class="num">${pct(c.ticked,c.visits)}</td><td class="num">${pct(c.plan,c.visits)}</td><td class="num">${pct(c.output,c.visits)}</td><td class="num">${pct(c.timetable,c.visits)}</td><td class="num">${fmt(c.signup)}</td></tr>`).join("");
+  h+=`<div class="grid2">${card("funnel","From visit to plan","How far visits get. Use it to see where students drop off.",barTable(fr,{cols:["Step","Visits"],id:"funnel",max:F.visits||1}))}
+    ${card("channels","Where visits come from","Add <b>?src=instagram-story</b> (or any name) to links you share to tell them apart. Shares from other sites show as ref:site.",
+      ch?`<div class="scroll"><table data-csv="channels"><thead><tr><th>Source</th><th class="num">Visits</th><th class="num">Ticked</th><th class="num">Plan</th><th class="num">Output</th><th class="num">Timetable</th><th class="num">Sign-ups</th></tr></thead><tbody>${ch}</tbody></table></div>`:`<p class="empty">No data yet.</p>`)}</div>`;
+  // schools & programmes
+  const sch=sortE(D.schoolVisits).filter(keep).map(([k,v])=>[[esc(k||"Not chosen yet")],v]);
+  const pv=sortE(D.progVisits).filter(e=>e[0]).filter(keep).map(([k,v])=>[[esc(pname(k)),esc(IDX.school[k]||"")],v]);
+  h+=`<div class="grid2">${card("schools","Visits by school","Is the Arts and Science push working?",barTable(sch,{cols:["School","Visits"],id:"schools"}))}
+    ${card("progs","Visits by programme","The programme each visit ended on.",barTable(pv,{cols:["Programme","School","Visits"],id:"progs"}))}</div>`;
+  // demand
+  const src=$("#ds").value==="students"?"opted-in students, each counted once":$("#ds").value==="anonymous"?"anonymous visits (a student who came twice counts twice)":"opted-in students plus anonymous visits";
+  h+=`<h2 style="margin-top:12px">Course demand <span class="pill">${A.n} ${A.n===1?"plan":"plans"}</span></h2><p class="sub">From the latest plan of ${src}. These are planner users, mostly students who follow the Society, so treat the numbers as a signal, not a census.</p>`;
+  const nextTerms=[...new Set(Object.keys(A.next).map(k=>k.split("|")[0]))].sort();
+  const allTerms=[...new Set(Object.keys(A.terms).map(k=>k.split("|")[0]))].sort();
+  const curT=ui.term&&allTerms.includes(ui.term)?ui.term:(nextTerms[0]||allTerms[0]||"");
+  const termRows=sortE(A.terms).filter(([k])=>k.startsWith(curT+"|")).filter(keep).map(([k,v])=>{const c=k.split("|")[1];return[[ccode(c),esc(cname(c))],v]});
+  const needRows=sortE(A.need).filter(keep).slice(0,80).map(([c,v])=>[[ccode(c),esc(cname(c))],v]);
+  h+=`<div class="grid2">${card("term","Planned for a term","How many plans put each course in that term: a seat forecast.",barTable(termRows,{cols:["Course","Title","Plans"],id:"term"}),
+      allTerms.length?`<select id="termSel" aria-label="Term">${allTerms.map(t=>`<option value="${t}" ${t===curT?"selected":""}>${tname(t)}</option>`).join("")}</select>`:"")}
+    ${card("need","Still needed","Required courses not yet done, across all plans.",barTable(needRows,{cols:["Course","Title","Plans"],id:"need",lite:1}))}</div>`;
+  const lk=sortE(A.blockers||A.locked).filter(keep).slice(0,40).map(([c,v])=>[[ccode(c),esc(cname(c))],v]);
+  const fin={};Object.entries(A.finish).forEach(([k,v])=>{const [p,t]=k.split("|");(fin[p]=fin[p]||{})[t]=v});
+  const finRows=Object.entries(fin).filter(([,o])=>Object.values(o).reduce((a,b)=>a+b,0)>=MIN()).sort((a,b)=>pname(a[0]).localeCompare(pname(b[0])))
+    .map(([p,o])=>`<tr><td>${esc(pname(p))}</td><td>${Object.entries(o).sort().map(([t,v])=>`${tname(t)}: ${fmt(v)}`).join(" · ")}</td></tr>`).join("");
+  h+=`<div class="grid2">${card("locked","Bottlenecks","Prerequisites that are holding students back: how many plans have at least one required course waiting on each one. Offering these more often unblocks the most students.",barTable(lk,{cols:["Prerequisite","Title","Plans held back"],id:"locked",lite:1}))}
+    ${card("finish","Projected finish","When each programme's plans end, at the load students chose.",finRows?`<div class="scroll"><table data-csv="finish"><thead><tr><th>Programme</th><th>Projected last term</th></tr></thead><tbody>${finRows}</tbody></table></div>`:`<p class="empty">No data yet.</p>`)}</div>`;
+  // choices
+  const progsWithPicks=[...new Set(Object.keys(A.picks).map(k=>k.split("|")[0]))].sort((a,b)=>pname(a).localeCompare(pname(b)));
+  const curP=ui.pp&&progsWithPicks.includes(ui.pp)?ui.pp:progsWithPicks[0]||"";
+  const pk=sortE(A.picks).filter(([k])=>k.startsWith(curP+"|")).filter(keep).map(([k,v])=>{const c=k.split("|")[1];return[[ccode(c),esc(cname(c))],v]});
+  const pairs=sortE(A.pairs).filter(keep).slice(0,40).map(([k,v])=>{const [a,b]=k.split("|");return[[esc(pname(a)),esc(pname(b))],v]});
+  h+=`<div class="grid2">${card("picks","Most chosen options","Courses students ticked inside option groups.",barTable(pk,{cols:["Course","Title","Students"],id:"picks"}),
+      progsWithPicks.length?`<select id="ppSel" aria-label="Programme">${progsWithPicks.map(p=>`<option value="${p}" ${p===curP?"selected":""}>${esc(pname(p))}</option>`).join("")}</select>`:"")}
+    ${card("pairs","Majors and minors together","Students with courses ticked in both.",barTable(pairs,{cols:["Major","Minor","Students"],id:"pairs"}))}</div>`;
+  const wi=sortE(add(D.whatif,{})).filter(keep).slice(0,40).map(([k,v])=>{const [a,b]=k.split("→");return[[esc(pname(a)),esc(pname(b)),D.adopt[k]?fmt(D.adopt[k]):"0"],v]});
+  const ft=sortE(D.features).map(([k,v])=>[[esc(FEAT[k]||k)],v]);
+  h+=`<div class="grid2">${card("whatif","What-if switches","Students checking how their credits would count in another programme: an early sign of interest in switching.",barTable(wi,{cols:["From","To","Switched","Checks"],id:"whatif"}))}
+    ${card("features","Features used","Visits that used each feature at least once.",barTable(ft,{cols:["Feature","Visits"],id:"features",lite:1}))}</div>`;
+  // timetable
+  const tt=A.tt,dayN={M:"Mon",T:"Tue",W:"Wed",R:"Thu",F:"Fri"};
+  const days=Object.entries(tt.days).filter(([k])=>/2$/.test(k)).map(([k,v])=>[[`${dayN[k[0]]} off`],v]).sort((a,b)=>b[1]-a[1]);
+  const prof=sortE(tt.prof).filter(keep).slice(0,40).map(([k,v])=>{const [c,p]=k.split("|");return[[ccode(c),esc(p)],v]});
+  h+=`<div class="grid2">${card("ttprefs","Timetable preferences",`${tt.n} timetables. ${tt.n?pct(tt.gaps,tt.n)+" asked for no long gaps.":""} Start and end times: ${topList(tt.from)} / ${topList(tt.to)}.`,barTable(days.filter(r=>r[1]>=MIN()),{cols:["Day","Timetables"],id:"ttprefs"}))}
+    ${card("prof","Professor requests","For you only: don't publish professor-level numbers.",barTable(prof,{cols:["Course","Professor","Requests"],id:"prof",lite:1}))}</div>`;
+  h+=`<p class="note">Generated ${new Date(D.generated).toLocaleString("en-GB")}. Visits are counted without cookies; opted-in students carry a random id with no name or email. Groups under 5 are hidden while the box at the top is ticked: keep it ticked for anything you share outside the board.</p>`;
+  $("#app").innerHTML=h;
+}
+const FEAT={export_pdf:"Downloaded the plan (PDF)",export_png:"Downloaded the plan (image)",export_backup:"Saved a backup",export_txt:"Downloaded the plan (text)",plan_save:"Saved a plan",plan_edit:"Edited the plan",plan_settings:"Changed load or summers",
+  share:"Opened sharing",share_send:"Shared a link",share_import:"Copied a shared plan",copy_summary:"Copied the advisor summary",signup:"Signed up",tt_build:"Built a timetable",tt_add:"Added a course to the timetable",
+  tt_from_plan:"Filled the timetable from the plan",tt_prof:"Chose a professor",tt_calendar:"Added the timetable to a calendar",tt_copy:"Copied section codes"};
+function topList(o){const e=sortE(o).filter(x=>x[0]!=="-").slice(0,3);return e.length?e.map(([k,v])=>`${k} (${fmt(v)})`).join(", "):"none set"}
+const ui={};
+async function load(fresh){
+  const url=$("#url")?.value.trim()||ss("ins-url"),key=$("#key")?.value.trim()||ss("ins-key");
+  if(!url||!key){return}
+  try{const r=await fetch(`${url}?key=${encodeURIComponent(key)}&days=${$("#days").value}${fresh?"&fresh=1":""}`);const d=await r.json();
+    if(d.error){throw new Error("key")}DATA=d;ss("ins-url",url);ss("ins-key",key);$("#ctl").hidden=false;render()}
+  catch(e){const g=$("#gerr");if(g)g.textContent=e.message==="key"?"That key doesn't match.":"Couldn't reach the statistics address.";else alert("Couldn't refresh. Check your connection.")}
+}
+document.addEventListener("click",e=>{
+  if(e.target.id==="go")load();
+  if(e.target.id==="refresh")load(true);
+  if(e.target.id==="lock"){ss("ins-key",null);location.reload()}
+  const b=e.target.closest("[data-csv-btn]");if(b){const t=document.querySelector(`#${b.dataset.csvBtn} table[data-csv]`);if(!t)return;
+    const rows=[...t.querySelectorAll("tr")].map(r=>[...r.children].filter(c=>!c.classList.contains("barcell")).map(c=>`"${c.textContent.replace(/"/g,'""')}"`).join(","));
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.join("\n")],{type:"text/csv"}));a.download=`planner-${b.dataset.csvBtn}-${new Date().toISOString().slice(0,10)}.csv`;a.click()}
+});
+document.addEventListener("change",e=>{const id=e.target.id;
+  if(id==="days")load();else if(id==="ds"||id==="small"){if(DATA)render()}
+  else if(id==="termSel"){ui.term=e.target.value;render()}else if(id==="ppSel"){ui.pp=e.target.value;render()}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.target.id==="key"||e.target.id==="url"))load()});
+if(ss("ins-key")&&ss("ins-url")){$("#url").value=ss("ins-url");$("#key").value=ss("ins-key");load()}
+})();
+</script>
+</body>
+</html>
