@@ -13,7 +13,7 @@
   "joinForm": "https://forms.cloud.microsoft/e/Vzj69WUK97",
   "certificateCheck": "https://af-deree.github.io/verify/",
   "contactFormKey": "6010aa4d-0193-4d3a-9693-6cace8e293e2",
-  "analyticsUrl": "",
+  "analyticsUrl": "https://script.google.com/macros/s/AKfycbyWD8szdNelH_G9i8bp1CLyx3QB8hX15-LfOdvGVnbjTxdLJ1FAh3zUsmOcegBQT98/exec",
   "liveHosts": [
    "af-deree.github.io",
    "dereeafsociety.com",
