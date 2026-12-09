@@ -20,6 +20,7 @@ jobs:
       - name: Read the Registrar's schedules
         run: python3 tools/schedule.py fetch
       - name: Publish if anything changed
+        if: always()   # still publish the terms that passed when another term failed its checks
         run: |
           if [ -n "$(git status --porcelain data/schedule)" ]; then
             git config user.name "A&F schedule bot"
