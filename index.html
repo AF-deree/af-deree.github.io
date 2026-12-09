@@ -3514,7 +3514,7 @@ function lockCard(what,compact){const k=compact?"r":"m";
     <div class="gin"><label class="vh" for="unlockIn-${k}">Your ACG email</label><input id="unlockIn-${k}" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" data-unlockin="${k}" placeholder="yourname@acg.edu"><button type="button" class="btn" data-unlock="${k}">Unlock</button></div>
     <p class="gerr" id="gerr-${k}" role="alert"></p>
     <label class="gopt" for="news-${k}"><input type="checkbox" id="news-${k}"><span>Also send me A&amp;F Society event news. Unsubscribe anytime.</span></label>
-    <p class="gpriv">Your email goes to the A&amp;F Society only, so we know who uses the planner. Your courses, grades and plans stay in this browser.</p>
+    <p class="gpriv">Your email goes to the A&amp;F Society only, so we know who uses the planner. Your courses, grades and plans stay in this browser. <a href="privacy/">Privacy</a></p>
     ${compact?"":`<p class="muted">Unlocks your term-by-term plan, saved plans, sharing links, image and PDF downloads, the GPA calculator, career tracks, ACCA planning and What if. The checklist, prerequisite map and your next semester stay open to everyone.</p>`}</div>`;
 }
 function sendSignup(email,news){
@@ -4163,7 +4163,7 @@ const AN=(()=>{
   const codes=items=>[...new Set(items.flatMap(i=>i.slot?[]:codesOf(i)))].slice(0,90);
   function snap(){
     try{
-      if(off()||ui.shared||!PROGRAMS[store.cur])return;const p=PROGRAMS[store.cur],t=T(),n=Object.keys(t).length;if(!n)return;
+      if(off()||ui.shared||choice()!=="yes"||gpc()||!PROGRAMS[store.cur])return;const p=PROGRAMS[store.cur],t=T(),n=Object.keys(t).length;if(!n)return;
       const s=compute(p,t),w=W();
       const req=p.blocks.filter(b=>!b.n).flatMap(b=>b.items).filter(i=>!t[i.id]&&!w[i.id]);
       const lk=req.filter(i=>{const l=locked(i,s);return l&&l.pre});
@@ -4189,9 +4189,9 @@ const AN=(()=>{
     el.innerHTML=`<div class="ancard" role="dialog" aria-modal="true" aria-labelledby="anTitle">
       <h2 id="anTitle">Help Deree plan the courses you need</h2>
       <p>Share your progress anonymously, so the A&amp;F Society can show departments how many students need each course, each term.</p>
-      <ul><li>Shared: your program and the course codes you still need or have planned</li><li>Never shared: your name, email, grades or notes</li></ul>
+      <ul><li>Shared: your program, the course codes you have done, still need or have planned, and your timetable preferences</li><li>Never shared: your name, email, grades or notes</li></ul>
       <div class="btns"><button type="button" class="btn" data-an="yes">Count me in</button><button type="button" class="btn ghost" data-an="no">No thanks</button></div>
-      <p class="muted">Either way the planner works the same. You can change this any time at the bottom of the planner.</p></div>`;
+      <p class="muted">Either way the planner works the same. You can change this any time at the bottom of the planner. <a href="privacy/">Privacy</a></p></div>`;
     document.body.appendChild(el);document.body.style.overflow="hidden";el.querySelector("[data-an=yes]").focus({preventScroll:true});
     el.addEventListener("keydown",e=>{if(e.key==="Escape"){el.remove();document.body.style.overflow=""}
       if(e.key==="Tab"){const f=[...el.querySelectorAll("button")],i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
@@ -4202,8 +4202,8 @@ const AN=(()=>{
     document.querySelector(".anwrap")?.remove();document.body.style.overflow="";const st=document.getElementById("anState");if(st)st.innerHTML=anState();});
   return{send,snap,card,choice};
 })();
-function anState(){const c=AN.choice();return c==="off"?`Usage statistics are off. <button type="button" class="linkbtn" data-an="on">Turn them back on</button>`
-  :`The planner counts anonymous usage (no cookies, no names, no IP addresses)${c==="yes"?" and, because you agreed, your progress under a random id":""}. <button type="button" class="linkbtn" data-an="off">Turn statistics off</button>${c==="yes"?` · <button type="button" class="linkbtn" data-an="no">Stop sharing my progress</button>`:""}`}
+function anState(){const c=AN.choice();return c==="off"?`Usage statistics are off. <button type="button" class="linkbtn" data-an="on">Turn them back on</button> · <a href="privacy/">Privacy</a>`
+  :`The planner counts anonymous usage (no cookies, no names, no IP addresses)${c==="yes"?" and, because you agreed, your progress under a random id":""}. <button type="button" class="linkbtn" data-an="off">Turn statistics off</button>${c==="yes"?` · <button type="button" class="linkbtn" data-an="no">Stop sharing my progress</button>`:""} · <a href="privacy/">Privacy</a>`}
 // what students do, logged alongside the existing handlers
 document.addEventListener("click",e=>{if(!document.getElementById("plRoot"))return;const q=s=>e.target.closest(s);let b;
   if(b=q("[data-view]"))AN.send("view",{v:b.dataset.view});
@@ -4757,7 +4757,7 @@ window.AFPlanner={markup,mount};
       <div><img src="assets/logo-white.png" alt="Accounting & Finance Society"><p style="margin-top:20px;max-width:30ch">${esc(s.name)}<br>${esc(s.college)}<br>Founded ${esc(s.founded)}</p></div>
       <div><h4>The Society</h4><a href="#about">About</a><a href="#events">Events</a><a href="#partners">Partners</a><a href="#join">Join</a><a href="#desks">Join a Desk</a><a href="#planner">Degree Planner</a></div>
       <div><h4>Follow</h4><a href="${esc(s.instagram)}" ${ext}>Instagram</a><a href="${esc(s.linkedin)}" ${ext}>LinkedIn</a></div>
-      <div><h4>Contact</h4><a href="#partners">Write to the board</a><a href="${esc(s.certificateCheck)}" ${ext}>Certificate check</a><span style="display:block;padding:4px 0;user-select:all">${esc(s.email)}</span></div>
+      <div><h4>Contact</h4><a href="#partners">Write to the board</a><a href="${esc(s.certificateCheck)}" ${ext}>Certificate check</a><span style="display:block;padding:4px 0;user-select:all">${esc(s.email)}</span><a href="privacy/">Privacy</a></div>
       <p class="madeby">Designed by Faidon Papathanasiou, President 2026–27</p>
       <div class="base"><span>© ${y} ${esc(s.name)}, ${esc(s.college)}. All rights reserved.</span><span>Student society website. Not an official publication of ${esc(s.college)}. We count visits anonymously, with no cookies.</span><span class="tm">The CFA® Program is administered by CFA Institute, which grants the CFA® charter. CFA®, Chartered Financial Analyst®, CIPM®, and CFA Institute Investment Foundations® are registered trademarks owned by CFA Institute.</span></div>
     </div>`;
@@ -4835,10 +4835,10 @@ window.AFPlanner={markup,mount};
 
 
 
-<!-- Visit counter: GoatCounter (no cookies, no personal data). Counts page views and a few anonymous planner actions; never ticks, plans or codes. -->
+<!-- Visit counter: GoatCounter (no cookies, no personal data). Counts page views and a few anonymous planner actions; never ticks, plans or codes. Stops when the visitor turns statistics off. -->
 <script>
 window.goatcounter={no_onload:true};
-window.afCount=function(path,ev){try{if(location.hostname==="localhost"||location.hostname==="127.0.0.1")return;if(window.goatcounter&&goatcounter.count){goatcounter.count({path:path,event:!!ev})}else{(window.__afq=window.__afq||[]).push([path,ev])}}catch(e){}};
+window.afCount=function(path,ev){try{if(location.hostname==="localhost"||location.hostname==="127.0.0.1")return;try{if(localStorage.getItem("af-an")==="off")return}catch(e){}if(window.goatcounter&&goatcounter.count){goatcounter.count({path:path,event:!!ev})}else{(window.__afq=window.__afq||[]).push([path,ev])}}catch(e){}};
 window.afFlush=function(){(window.__afq||[]).forEach(function(x){afCount(x[0],x[1])});window.__afq=[]};
 </script>
 <script data-goatcounter="https://dereeafsociety.goatcounter.com/count" async src="https://gc.zgo.at/count.js" onload="afFlush()"></script>
