@@ -701,6 +701,7 @@ footer .madeby + .base{margin-top:16px;padding-top:0;border-top:0}
 #plRoot .bkc{margin-top:14px;background:#F3EBDA;padding:16px 18px;color:var(--navy)}
 #plRoot .ppart{display:inline-block;margin-left:8px;font:600 .56rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);vertical-align:1px}
 #plRoot .pill.sum{border-color:transparent;background:#EEF2F4;color:var(--navy)}
+#plRoot .pill.sem{border-color:transparent;background:#EAF0E6;color:#3F6233}
 #plRoot .pill.nosp{border-color:transparent;background:#F6E7DF;color:#A2522D}
 #plRoot .mvh{text-transform:none;letter-spacing:0;font:400 .76rem var(--sans);color:var(--muted)}
 #plRoot .ptrk{margin-top:14px;font-size:.92rem;color:rgba(255,255,255,.85)}
@@ -3226,6 +3227,9 @@ function rowHTML(i,s,t,nt,p){
   else if(i.lvl)tags.push(`<span class="pill">Level ${i.lvl}</span>`);
   if(!on&&!i.slot){const n=itemUnlocks(i,p).size;if(n>=2)tags.push(`<span class="pill ulk" title="Later courses on your sheet that need this one">Unlocks ${n}</span>`)}
   if(!on&&!i.slot&&!runsInSpring(i))tags.push(`<span class="pill nosp" title="Not running in ${SPRING_SRC} (14 Jan – 23 Apr 2027)">Not in Spring 2027</span>`);
+  if(!on&&fallOnly(i))tags.push(`<span class="pill sem" title="Ran only in fall semesters in ${OFFER_SRC}">Fall only</span>`);
+  if(!on&&springOnly(i))tags.push(`<span class="pill sem" title="Ran only in spring semesters in ${OFFER_SRC}">Spring only</span>`);
+  if(!on&&ranOnce(i))tags.push(`<span class="pill nosp" title="Ran only in ${ranOnce(i)} in ${OFFER_SRC}, so it may not run when you need it. Ask your advisor">Rarely runs</span>`);
   if(!on&&ranInSummer(i))tags.push(`<span class="pill sum" title="Ran in ${SUMMER_SRC}">Summer</span>`);
   const tr=inTrack(i);if(tr)tags.push(`<span class="pill trk">${esc(trackOf().short)}</span>`);
   const name=i.slot?`<div class="slotname">${esc(i.name)}</div><input type="text" id="nt-${cid}" data-note="${esc(i.id)}" value="${esc(nt[i.id]||"")}" placeholder="Course you took (optional)">`:`<label for="${cid}">${esc(i.name)}</label>${i.note?`<div class="cnote">${esc(i.note)}</div>`:""}${on?"":preHTML(i,s)}${extra}`;
@@ -3366,11 +3370,24 @@ const SPRING=new Set("AF2007 AF3104 AF3116 AF4045 AF4096 AF4218 AF4323 AF4450 AH
 const SPRING_UNKNOWN=new Set("AF4460".split(" "));
 const runsInSpring=i=>i.slot||isMulti(i)||isLE(i)||codesOf(i).some(c=>SPRING.has(c)||SPRING_UNKNOWN.has(c));
 const SPRING_YEAR=2027;
+// Which semester each course runs in, from the Registrar's class schedules for Spring 2024 to Spring 2027
+// (four springs, three falls; acg.edu, read 14 Dec 2026). Fall only: ran in at least two falls and no spring.
+// Spring only: ran in at least two springs and no fall. Everything else is treated as running in both.
+const OFFER_SRC="the Registrar's schedules from Spring 2024 to Spring 2027";
+const FALL_ONLY=new Set("AF3131 AF4141 AF4242 AN3007 AR2009 AR3035 AR4040 AR4934 AT2006 AT3012 AT3018 AT4038 BAN4041 CL1002 CN3311 CN4065 CN4239 CN4338 CN4426 CN4470 CN4500 CN4667 CS3247 CS4252 CS4384 DA2000 DR2010 DR2012 DR2015 DR2032 DR2220 DR3142 DR4330 EC2011 EC3471 EC4004 EC4020 EC4021 EN2103 EN2216 EN2220 EN3317 EN3323 EN3405 EN4429 EN4445 EN4453 EN4660 ES3139 ES3220 ES3241 ES4126 ES4443 FN4150 FR2202 FR3323 GE1000 HM3115 HSS2217 HT3038 HT4032 HY3033 HY3146 IB4168 IR4250 ITC3063 ITC3137 ITC3138 ITC3154 ITC4346 ITC4380 ITC4445 ITC4558 JS3015 MG3164 MG4028 MG4122 MG4129 MG4548 MG4579 MK4143 MK4245 MK4249 MU2014 MU3215 MU4043 MU4489 PH2014 PH2020 PH3034 PH3118 PH4032 PH4121 PS4621 PS4663 PS4924 SM3004 SM3102 SM4107 SM4545 SO3411".split(" "));
+const SPRING_ONLY=new Set("AF3104 AF4045 AF4096 AF4218 AF4450 AH3021 AN2011 AN3020 AN3131 AR4002 AR4233 AR4941 AT2013 AT3016 AT3043 AT4034 AT4037 AT4039 BI1007 CIN2010 CIN2024 CIN3140 CIN4050 CL3022 CN3409 CN3425 CN4345 CN4404 CN4436 CN4465 CN4545 CN4566 CN4568 CS3144 CS3245 CS3348 CS3355 CS4249 CSC3131 DA2018 DR2111 DR2126 DR2336 DR3116 DR3140 DR3339 EC2350 EC3134 EC3219 EC3225 EC3232 EC3473 EC3474 EC4007 EC4009 EC4010 EC4157 EC4667 EN2113 EN2218 EN2222 EN2263 EN2271 EN3304 EN3306 EN3321 EN3373 EN4428 EN4430 EN4459 EN4472 EN4477 EN4754 EN4975 ES3216 ES3232 ES3340 ES4115 ES4328 FN3219 FN4007 FN4009 FN4045 FN4157 FN4254 FR2210 GD4321 GD4622 GE1101 GG3115 HHU2204 HM3110 HM4040 HNS2285 HSE2224 HSS2225 HT3037 HT4045 HT4234 HY2038 HY3021 HY3026 HY4061 HY4155 IB4118 IR4042 IT2202 ITC3065 ITC3125 ITC3133 ITC3161 ITC4035 ITC4226 ITC4244 ITC4350 ITC4441 ITC4448 ITC4568 JS2010 JS3038 LM3045 LM4477 LM4641 MA2010 MG3118 MG3272 MG4091 MG4145 MG4151 MG4167 MG4174 MG4246 MG4282 MK4153 MK4242 MU2032 MU2159 MU2177 MU3063 MU3329 MU4440 OC1001 PH1001 PH2029 PH3026 PH3037 PH4028 PH4135 PH4141 PH4143 PO4025 PS4719 PS4723 SM3003 SM3005 SM4020 SM4040 SM4108 SM4141 SM4710 SM4810 SO2004 SO3038 SO3046 SO3148 SO3516 SO4050 SO4106".split(" "));
+// Courses that ran in only one of those seven semesters: allowed in any fall or spring, but flagged.
+const RAN_ONCE={"AF3337":"Fall 2026","AN2215":"Fall 2025","AT2005":"Fall 2025","AT3007":"Fall 2025","AT3008":"Spring 2027","AT3036":"Spring 2026","AT4030":"Spring 2025","AT4041":"Fall 2024","AT4048":"Fall 2026","BMS3425":"Spring 2024","BMS4430":"Spring 2025","BU3133":"Spring 2027","BU4950":"Spring 2027","CH2115":"Spring 2024","CIN4155":"Fall 2024","CL1103":"Spring 2026","CL2225":"Spring 2027","CN3164":"Fall 2024","CN3434":"Fall 2024","CN3521":"Fall 2024","CN4632":"Fall 2024","CN4668":"Spring 2024","CS3155":"Spring 2027","CS4858":"Spring 2026","CSC4334":"Spring 2027","CSC4343":"Fall 2026","CYN3231":"Fall 2024","DA2050":"Fall 2024","DR3118":"Fall 2025","DR3228":"Fall 2025","DR4349":"Fall 2025","DR4352":"Spring 2026","DR4429":"Fall 2025","DR4521":"Fall 2025","EC3125":"Spring 2026","EC4150":"Fall 2024","EC4345":"Fall 2026","EC4545":"Spring 2025","EC4565":"Fall 2026","EN2102":"Spring 2025","EN3357":"Spring 2025","EN3358":"Spring 2026","EN3365":"Fall 2025","EN3366":"Spring 2024","EN3367":"Fall 2024","EN3370":"Spring 2027","EN3374":"Fall 2026","EN3376":"Fall 2025","EN3742":"Spring 2024","EN4452":"Spring 2026","ES3002":"Spring 2024","ES4125":"Fall 2026","ES4135":"Spring 2025","ES4242":"Fall 2025","ES4430":"Fall 2024","FN3237":"Spring 2024","FN4004":"Fall 2024","FN4548":"Spring 2027","GBU2001":"Spring 2027","GD3311":"Spring 2027","GD3538":"Spring 2027","GL2221":"Spring 2025","GL3232":"Fall 2024","GMG3034":"Spring 2027","HHU2208":"Fall 2026","HHU2210":"Fall 2026","HHU2215":"Spring 2026","HHU2221":"Spring 2027","HHU2286":"Spring 2026","HSE2205":"Fall 2024","HSE2230":"Fall 2024","HSS2214":"Spring 2026","HSS2215":"Fall 2024","HT4540":"Spring 2027","HY2028":"Fall 2024","HY4054":"Fall 2025","HY4058":"Spring 2024","HY4557":"Spring 2025","IR4140":"Spring 2024","IR4365":"Spring 2024","IT3352":"Fall 2026","ITC1004":"Spring 2027","ITC1007":"Spring 2027","ITC1009":"Spring 2027","ITC1011":"Spring 2027","ITC2124":"Spring 2027","ITC2193":"Spring 2027","ITC3632":"Spring 2024","ITC4827":"Fall 2024","MA2027":"Fall 2026","MA3240":"Fall 2026","MA3323":"Spring 2027","MA4345":"Spring 2027","MG4071":"Fall 2025","MG4178":"Fall 2026","MG4242":"Spring 2025","MG4580":"Fall 2026","MK4156":"Spring 2027","MK4246":"Spring 2027","MU2030":"Spring 2024","MU3141":"Fall 2025","MU3164":"Fall 2024","MU3436":"Spring 2027","MU3437":"Fall 2025","MU4131":"Spring 2026","MU4690":"Spring 2025","MU4848":"Spring 2025","MUA1044":"Spring 2026","NU1010":"Spring 2027","OC1000":"Fall 2025","ORN1000":"Spring 2027","PH1004":"Spring 2027","PH2003":"Spring 2026","PH3009":"Spring 2025","PH3023":"Fall 2025","PH3027":"Fall 2025","PH4031":"Fall 2025","PH4040":"Fall 2025","PH4450":"Fall 2025","SH3058":"Fall 2026","SH3131":"Spring 2027","SH3232":"Spring 2027","SH4071":"Fall 2026","SH4270":"Spring 2027","SH4880":"Spring 2027","SM2021":"Spring 2027","SM4747":"Spring 2024","SO2037":"Fall 2026","SO3012":"Fall 2024","SO3025":"Spring 2027","SO3037":"Spring 2024","SO3127":"Spring 2024","SO4026":"Fall 2025","SO4117":"Fall 2025","SO4143":"Fall 2026","SO4280":"Spring 2027","SO4318":"Fall 2024","SO4790":"Fall 2024"};
+const semOnly=(i,set)=>{if(!i||i.slot||isMulti(i)||isLE(i))return false;const cs=codesOf(i);return cs.length>0&&cs.every(c=>set.has(c))};
+const fallOnly=i=>semOnly(i,FALL_ONLY),springOnly=i=>semOnly(i,SPRING_ONLY);
+const ranOnce=i=>{if(!i||i.slot)return "";const cs=codesOf(i);return cs.length>0&&cs.every(c=>RAN_ONCE[c])?RAN_ONCE[cs[0]]:""};
 // Internships run every term, but a student on one takes nothing else that term.
 const INTERN=new Set(["AF4090","FN4090"]);
 const isIntern=i=>!!i&&!i.slot&&codesOf(i).some(c=>INTERN.has(c));
 const INTERN_MSG="An internship is a full-time placement, so it should be the only course that term";
-const offeredIn=(i,k,y)=>isIntern(i)?true:k===0?(y!==SPRING_YEAR||runsInSpring(i)):k===3?true:inSummer(i,k);
+const offeredIn=(i,k,y)=>isIntern(i)?true:k===0?(y===SPRING_YEAR?runsInSpring(i):!fallOnly(i)):k===3?!springOnly(i):inSummer(i,k);
+const ONLY_FALL_MSG="Only runs in the fall (no spring section since 2024)",ONLY_SPRING_MSG="Only runs in the spring (no fall section since 2024)";
+const notOffered=(i,k,y)=>k===0&&y!==SPRING_YEAR?ONLY_FALL_MSG:k===3?ONLY_SPRING_MSG:NOT_OFFERED[k];
 const NOT_OFFERED=["Not running in Spring 2027","Didn't run last summer, so it may not be offered","Summer II runs very few major courses, so it may not be offered",""];
 const pairOK=(a,b)=>!(a.k===0&&b.k===3)&&!(a.k===1&&b.k===2);
 function nextEnabled(n,sumN){for(let m=n+1;m<n+6;m++){const tm=termAt(m);if(termEnabled(tm,sumN))return{m,tm}}return null}
@@ -3409,7 +3426,7 @@ function simulate(p,o){
         if(i.lvl===5&&!can5)out.push("Level 5 opens after 4 Level 4 courses");
         if(i.lvl===6&&!can6)out.push("Level 6 opens after all Level 4 and 4 Level 5 courses");
       }
-      if(!offeredIn(i,term.k,term.year))out.push(NOT_OFFERED[term.k]);
+      if(!offeredIn(i,term.k,term.year))out.push(notOffered(i,term.k,term.year));
       if(isMulti(i)&&!multiOK)out.push(MULTI_MSG);
       return out;};
     const why=i=>reasons(i).join(". ");
@@ -3461,16 +3478,16 @@ function simulate(p,o){
 }
 
 // ================= my plan view =================
-const shortReason=r=>/^Needs /.test(r)?r.replace(/ first$/,"").replace(/^Needs/,"needs"):/^Level 5/.test(r)?"Level 5 not open yet":/^Level 6/.test(r)?"Level 6 not open yet":/Spring 2027/.test(r)?"not running in Spring 2027":/last summer/.test(r)?"didn't run last summer":/Summer II/.test(r)?"rarely offered in Summer II":/dissertation/i.test(r)?"can't start here":r;
+const shortReason=r=>/^Needs /.test(r)?r.replace(/ first$/,"").replace(/^Needs/,"needs"):/^Level 5/.test(r)?"Level 5 not open yet":/^Level 6/.test(r)?"Level 6 not open yet":/Spring 2027/.test(r)?"not running in Spring 2027":/^Only runs in the fall/.test(r)?"fall only":/^Only runs in the spring/.test(r)?"spring only":/last summer/.test(r)?"didn't run last summer":/Summer II/.test(r)?"rarely offered in Summer II":/dissertation/i.test(r)?"can't start here":r;
 function termOptions(sel,o,i,p){const pr=simulate(p,{...o,probe:i.id}).probe;let h="";
   for(let n=0;n<16;n++){const tm=termAt(n);if(!termEnabled(tm,o.sumN))continue;
-    let rs=pr[tm.key];if(!rs){rs=[];if(!offeredIn(i,tm.k,tm.year))rs.push(NOT_OFFERED[tm.k]);if(isMulti(i)){const nx=nextEnabled(n,o.sumN);if(!nx||!pairOK(tm,nx.tm))rs.push(MULTI_MSG)}}
+    let rs=pr[tm.key];if(!rs){rs=[];if(!offeredIn(i,tm.k,tm.year))rs.push(notOffered(i,tm.k,tm.year));if(isMulti(i)){const nx=nextEnabled(n,o.sumN);if(!nx||!pairOK(tm,nx.tm))rs.push(MULTI_MSG)}}
     const bad=rs.length>0,cur=tm.key===sel;
     h+=`<option value="${tm.key}" ${cur?"selected":""} ${bad&&!cur?"disabled":""}>${termLabel(tm)}${bad?" · "+rs.map(shortReason).join(", "):""}</option>`}
   return h}
 function swapOptions(alts,term,o,p,id){
   const base={...o,pins:{...o.pins},excl:[...o.excl,id]};delete base.pins[id];
-  const rows=alts.map(a=>{const rs=(simulate(p,{...base,probe:a.id}).probe[term.key])||(offeredIn(a,term.k,term.year)?[]:[NOT_OFFERED[term.k]]);return{a,rs}});
+  const rows=alts.map(a=>{const rs=(simulate(p,{...base,probe:a.id}).probe[term.key])||(offeredIn(a,term.k,term.year)?[]:[notOffered(a,term.k,term.year)]);return{a,rs}});
   rows.sort((x,y)=>(x.rs.length?1:0)-(y.rs.length?1:0));
   return rows.map(({a,rs})=>`<option value="${esc(a.id)}" ${rs.length?"disabled":""}>${esc(a.code)} · ${esc(a.name)}${rs.length?" · "+rs.map(shortReason).join(", "):""}</option>`).join("");
 }
@@ -3546,7 +3563,7 @@ function renderPlan(p,s){
     <div><span class="plab">Projected finish</span><div class="pfin">${r.stuck.length?"Can't tell yet":termLabel(r.last)}</div>
       <p class="muted">${r.stuck.length?`Some requirements can't be scheduled from what's ticked: ${esc(r.stuck.slice(0,4).join(", "))}.`:`${left} credits to go · ${fall} fall/spring term${fall!==1?"s":""}${sum?` · ${sum} summer session${sum!==1?"s":""}`:""}`}</p>
       ${o.track?`<p class="ptrk">Option courses follow your career track: <b>${esc(o.track.name)}</b>. <button type="button" class="linkbtn lb-l" data-tab="track" data-tabfocus="1">Change</button></p>`:`<p class="ptrk">Pick a career track and the plan will choose your option courses to match. <button type="button" class="linkbtn lb-l" data-tab="track" data-tabfocus="1">Choose a track</button></p>`}
-      <p class="muted" style="margin-top:6px">Spring 2027 uses the courses on its schedule. Later springs and all falls assume every course runs.</p>
+      <p class="muted" style="margin-top:6px">Spring 2027 uses the courses on its schedule. Later terms follow the last three years of schedules: fall-only courses go in a fall and spring-only courses in a spring.</p>
       ${o.sumN?`<p class="muted" style="margin-top:6px">Summer I uses Liberal Education courses, electives and the major courses that ran in ${SUMMER_SRC}. Summer II, which runs even fewer major courses, only gets Liberal Education courses, electives and the dissertation.</p>`:""}
       ${!r.stuck.length&&!alt.stuck.length&&termLabel(alt.last)!==termLabel(r.last)?`<p class="cmp">${o.sumN?"Without summer sessions":"With both summer sessions"}: <b>${termLabel(alt.last)}</b></p>`:""}
     </div>${settingsHTML(o)}</div>
@@ -4382,7 +4399,7 @@ function markup(){
     <div><b>Planning aid, not official advising.</b> Finance and Accounting &amp; Finance (majors and minors) are built from the Academic Advising requirement sheets. Every other Deree major and minor, across the School of Business and Economics, the School of Arts, Humanities and Social Sciences and the School of Science and Technology, is built from the Deree catalogs for 2021–22 to 2026–27 (the PDF catalogs and catalog.acg.edu), with renamed courses matched to today's codes. Where a catalog page doesn't add up, the planner says so. Confirm your plan with your academic advisor. Degree Planner created and built by <a href="https://www.linkedin.com/in/faidon-papathanasiou-716600358" target="_blank" rel="noopener">Faidon Papathanasiou</a> for the Accounting &amp; Finance Society.</div>
     <p class="anstate" id="anState">${anState()}</p>
     <div>Prerequisites come from each course's syllabus on acg.edu (select a course code to open it), read in November 2026, and for Arts and Science courses from the 2026–27 course pages on catalog.acg.edu, read in December 2026. Some syllabi are older than the requirement sheets, and a few cite course codes with typos (for example FN 2128); those were matched by course title. The AF 4460 syllabus couldn't be read. Waivers, placement and the minimum CI for minors (2.0) aren't tracked.</div>
-    <div>The plan schedules courses that unlock the most first, within your chosen load, and fits the rest around courses you place yourself. Spring 2027 uses the major courses on its schedule; later springs and all falls assume every course runs. The dissertation and internships can be taken in any term, and an internship is the only course in its term. Summer I uses Liberal Education courses, electives and the major courses that ran in Summer 2026; Summer II only gets Liberal Education courses, electives and the dissertation. The dissertation is split over two terms in a row. It doesn't check timetable clashes. Career tracks are the Society's suggestions, not degree requirements. Your ticks and saved plans stay in this browser; download a backup file to move them to another device.</div>
+    <div>The plan schedules courses that unlock the most first, within your chosen load, and fits the rest around courses you place yourself. Spring 2027 uses the major courses on its schedule. Later springs and falls follow the Registrar’s schedules from Spring 2024 to Spring 2027: a course that only ran in the fall goes in a fall, one that only ran in the spring goes in a spring, and a course that ran only once is flagged “Rarely runs”. Departments can change this, so check with your advisor. The dissertation and internships can be taken in any term, and an internship is the only course in its term. Summer I uses Liberal Education courses, electives and the major courses that ran in Summer 2026; Summer II only gets Liberal Education courses, electives and the dissertation. The dissertation is split over two terms in a row. It doesn't check timetable clashes. Career tracks are the Society's suggestions, not degree requirements. Your ticks and saved plans stay in this browser; download a backup file to move them to another device.</div>
   </div></div>
   </div>`;
 }
