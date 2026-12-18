@@ -880,6 +880,25 @@ footer .madeby + .base{margin-top:16px;padding-top:0;border-top:0}
 #lbx .lbx-pv{left:8px}#lbx .lbx-nx{right:8px}
 @media (max-width:700px){#lbx .lbx-stage{padding:0 8px 20px}#lbx .lbx-pv,#lbx .lbx-nx{top:auto;bottom:-6px;transform:none}}
 
+/* research hub (#research, unlisted until 3–4 pieces): data/research.json; each piece lives in research/<slug>/ */
+.rsfeat{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0;margin-top:48px;border:1px solid var(--rule);background:var(--white);text-decoration:none;color:inherit}
+.rsfeat .rsimg{background:#1E3644;overflow:hidden;display:flex;align-items:center}
+.rsfeat .rsimg img{width:100%;height:auto;display:block}
+.rsfeat .rsbody{padding:clamp(24px,3.5vw,48px);display:flex;flex-direction:column;gap:14px}
+.rsfeat h3{font-size:clamp(1.6rem,2.6vw,2.3rem)}
+.rsser{font:600 .74rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.rsmeta{font-size:.9rem;color:var(--muted);margin-top:auto}
+.rsfeat:hover h3,.rscard:hover h3{color:var(--gold)}
+.rsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px;margin-top:28px}
+.rscard{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--navy);padding-top:18px;text-decoration:none;color:inherit}
+.rscard h3{font-size:1.45rem;transition:color .2s}
+.rscard p{margin:0;font-size:1rem}
+.rsempty{margin-top:40px;color:var(--muted)}
+.rsnote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:40px}
+.rsnote h4{font:400 1.35rem var(--serif);color:var(--navy);margin-bottom:8px}
+.rsnote p{margin:0;font-size:1rem}
+@media (max-width:860px){.rsfeat{grid-template-columns:1fr}.rsnote{grid-template-columns:1fr;gap:28px}}
+
 /* markets panel (data/markets.json, refreshed by .github/workflows/markets.yml) */
 .mkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));padding:1px 0 0 1px;margin-top:40px}
 .mkgrid.home{grid-template-columns:repeat(6,1fr);margin-top:48px}
@@ -4455,7 +4474,7 @@ window.AFPlanner={markup,mount};
 (function(){
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const ext = 'target="_blank" rel="noopener"';
-  const VIEWS = ["home","about","events","partners","join","desks","planner","markets"];
+  const VIEWS = ["home","about","events","partners","join","desks","planner","markets","research"];
   const TOPICS = [["Speak at an event","Speaker enquiry"],["Host a company visit","Company visit enquiry"],["Sponsor the Society","Sponsorship enquiry"],["Recruit our members","Recruitment enquiry"],["Something else","Enquiry"]];
   const ROMAN = ["I","II","III","IV","V","VI"];
   let D=null, year=0, etype="All", topic=0, cardName="";
@@ -4566,6 +4585,62 @@ window.AFPlanner={markup,mount};
         const h=document.getElementById("mkHome"); if(h) h.outerHTML=mkHome();
         const f=document.getElementById("mkFull"); if(f) f.outerHTML=mkFull();
       });
+  }
+
+  /* Research hub: pieces from data/research.json (unlisted: not in the menu or on the home page yet) */
+  let RS=null, rsState="wait", rsSer="all", rsAuth="all";
+  const rsDate=d=>{const [y,m,dd]=d.split("-").map(Number);return `${dd} ${MON[m-1]} ${y}`};
+  const rsSerName=(id,one)=>{const s=(RS.series||[]).find(s=>s.id===id)||{};return (one&&s.one)||s.name||id};
+  const rsMeta=p=>`${esc(rsDate(p.date))} · ${esc((p.authors||[]).join(", ")||"Research Desk")}${p.minutes?` · ${esc(p.minutes)} min read`:""}`;
+  function rsList(){
+    if(rsState==="wait") return `<p class="rsempty">Loading…</p>`;
+    if(rsState!=="ok") return `<p class="rsempty">The first pieces are on their way. Check back soon.</p>`;
+    const list=RS.pieces.filter(p=>(rsSer==="all"||p.series===rsSer)&&(rsAuth==="all"||(p.authors||[]).includes(rsAuth)));
+    if(!list.length) return `<p class="rsempty">Nothing here yet for this filter.</p>`;
+    const [f,...rest]=list;
+    return `<a class="rsfeat" href="${esc(f.url)}">${f.thumb||f.cover?`<div class="rsimg"><img src="${esc(f.thumb||f.cover)}" alt=""></div>`:""}
+        <div class="rsbody"><span class="rsser">${esc(rsSerName(f.series,1))}</span><h3>${esc(f.title)}</h3><p>${esc(f.summary)}</p><span class="rsmeta">${rsMeta(f)}</span><span class="more" style="align-self:flex-start">Read now</span></div></a>
+      ${rest.length?`<div class="rsgrid">${rest.map(p=>`<a class="rscard" href="${esc(p.url)}"><span class="rsser">${esc(rsSerName(p.series,1))}</span><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><span class="rsmeta">${rsMeta(p)}</span></a>`).join("")}</div>`:""}`;
+  }
+  function rsFilters(){
+    if(rsState!=="ok") return "";
+    const ser=[...new Set(RS.pieces.map(p=>p.series))], au=[...new Set(RS.pieces.flatMap(p=>p.authors||[]))].sort();
+    if(ser.length<2&&au.length<2) return "";
+    const b=(k,v,txt,cur)=>`<button type="button" data-${k}="${esc(v)}" aria-pressed="${cur===v}">${esc(txt)}</button>`;
+    return `<div class="filters">
+      ${ser.length>1?`<div class="grp" aria-label="Series">${b("rs","all","All series",rsSer)}${ser.map(s=>b("rs",s,rsSerName(s),rsSer)).join("")}</div>`:""}
+      ${ser.length>1&&au.length>1?`<span class="sep"></span>`:""}
+      ${au.length>1?`<div class="grp" aria-label="Author">${b("ra","all","All authors",rsAuth)}${au.map(a=>b("ra",a,a,rsAuth)).join("")}</div>`:""}
+    </div>`;
+  }
+  function rsBody(){ return `<div id="rsBody">${rsFilters()}<div id="rsList">${rsList()}</div></div>`; }
+  function research(){
+    return `${phead("Research","Research from the A&F Society","Market reports, explainers and event briefings, written by Deree students in the Society's Research Desk.","assets/events/forum26-wide.jpg")}
+    <section class="s"><div class="wrap">
+      <div class="toprow"><div>${label("Latest")}<h2>Read the latest</h2></div></div>
+      ${rsBody()}
+    </div></section>
+    ${mkHome()}
+    <section class="s"><div class="wrap">
+      ${label("How we publish")}
+      <div class="rsnote">
+        <div><h4>Written by students</h4><p>Every piece is researched and written by members of the Society's Research Desk.</p></div>
+        <div><h4>Checked twice</h4><p>A second analyst checks every number against its source, and the Desk Head signs it off.</p></div>
+        <div><h4>For learning</h4><p>Our research is educational content, not investment advice. Spotted a mistake? Email <a href="mailto:dc.afsoc@acg.edu">dc.afsoc@acg.edu</a>.</p></div>
+      </div>
+    </div></section>`;
+  }
+  function rsWire(){
+    document.querySelectorAll("[data-rs],[data-ra]").forEach(b=>b.addEventListener("click",()=>{
+      if(b.dataset.rs) rsSer=b.dataset.rs; else rsAuth=b.dataset.ra;
+      const box=document.getElementById("rsBody"); if(box){box.outerHTML=rsBody(); rsWire();}
+    }));
+  }
+  function rsLoad(){
+    if(rsState!=="wait") return;
+    fetch("data/research.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()})
+      .then(d=>{RS=d;RS.pieces=(d.pieces||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));rsState=RS.pieces.length?"ok":"none"})
+      .catch(()=>{rsState="none"}).then(()=>{const box=document.getElementById("rsBody"); if(box){box.outerHTML=rsBody(); rsWire();}});
   }
 
   function home(){
@@ -4915,7 +4990,7 @@ window.AFPlanner={markup,mount};
   }
 
   const planner=()=>window.AFPlanner?window.AFPlanner.markup():`<div class="wrap err">The Degree Planner could not load. Refresh the page.</div>`;
-  const R={home,about,events,partners,join,desks,planner,markets};
+  const R={home,about,events,partners,join,desks,planner,markets,research};
   function show(){
     const h=location.hash.slice(1).split("/")[0];const v=VIEWS.includes(h)?h:"home";
     document.getElementById("app").innerHTML=`<div class="view">${R[v]()}</div>`;
@@ -4923,6 +4998,7 @@ window.AFPlanner={markup,mount};
     document.getElementById("drawer").hidden=true; document.getElementById("menuBtn").setAttribute("aria-expanded","false");
     window.scrollTo(0,0); wire(); startFilm(); hdr();
     if(v==="planner"&&window.AFPlanner) window.AFPlanner.mount();
+    if(v==="research"){rsLoad();rsWire();}
   }
   function wire(){
     roll();
