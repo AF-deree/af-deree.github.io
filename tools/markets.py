@@ -26,6 +26,7 @@ SOURCES = {
     "ecbfx": ("ECB euro reference rates, via Frankfurter", "https://www.frankfurter.dev/"),
     "fred": ("FRED, Federal Reserve Bank of St. Louis", "https://fred.stlouisfed.org/"),
     "ecb": ("ECB Data Portal", "https://data.ecb.europa.eu/"),
+    "estat": ("Eurostat", "https://ec.europa.eu/eurostat/"),
 }
 
 
@@ -72,6 +73,26 @@ def ecb(flow, key, months):
             d += "-01"
         if re.match(r"\d{4}-\d\d-\d\d$", d):
             out.append((d, v))
+    return sorted(out)
+
+
+def eurostat(dataset, geo, months, **filters):
+    """One series from Eurostat's JSON-stat API (values are keyed by a flat index across all dimensions)."""
+    q = urllib.parse.urlencode({"geo": geo, "lastTimePeriod": months, **filters})
+    j = json.loads(get(f"https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/{dataset}?{q}",
+                       f"estat_{dataset}_{geo}.json"))
+    ids, size, dims = j["id"], j["size"], j["dimension"]
+    stride, acc = {}, 1
+    for k, n in reversed(list(zip(ids, size))):
+        stride[k] = acc
+        acc *= n
+    if any(n != 1 for k, n in zip(ids, size) if k != "time"):
+        raise ValueError("Eurostat query matched more than one series")
+    out = []
+    for t, pos in dims["time"]["category"]["index"].items():
+        v = j["value"].get(str(pos * stride["time"]))
+        if v is not None and re.match(r"\d{4}-\d\d$", t):
+            out.append((t + "-01", float(v)))
     return sorted(out)
 
 
@@ -156,12 +177,12 @@ SPECS = [
      "ECB long-term interest rates, monthly average", lambda: ecb("IRS", "M.DE.L.L40.CI.0000.EUR.N.Z", 15)),
     ("grde", "Bonds", "Greece–Germany 10-year spread", "GR–DE spread", "bp", 0, "bp", "monthly", "ecb",
      "Greece minus Germany, from the two rows above", None),
-    ("hicp_gr", "Inflation", "Greece inflation (HICP)", "Greece CPI", "pct", 1, "pp", "monthly", "ecb",
-     "Eurostat HICP, annual rate, via ECB (ICP.M.GR.N.000000.4.ANR)",
-     lambda: ecb("ICP", "M.GR.N.000000.4.ANR", 15)),
-    ("hicp_ea", "Inflation", "Euro area inflation (HICP)", "Euro area CPI", "pct", 1, "pp", "monthly", "ecb",
-     "Eurostat HICP, annual rate, via ECB (ICP.M.U2.N.000000.4.ANR)",
-     lambda: ecb("ICP", "M.U2.N.000000.4.ANR", 15)),
+    ("hicp_gr", "Inflation", "Greece inflation (HICP)", "Greece CPI", "pct", 1, "pp", "monthly", "estat",
+     "Eurostat HICP, annual rate (prc_hicp_minr)",
+     lambda: eurostat("prc_hicp_minr", "EL", 14, unit="RCH_A", coicop18="TOTAL")),
+    ("hicp_ea", "Inflation", "Euro area inflation (HICP)", "Euro area CPI", "pct", 1, "pp", "monthly", "estat",
+     "Eurostat HICP, annual rate (prc_hicp_minr)",
+     lambda: eurostat("prc_hicp_minr", "EA", 14, unit="RCH_A", coicop18="TOTAL")),
     ("cpi_us", "Inflation", "US inflation (CPI)", "US CPI", "pct", 1, "pp", "monthly", "fred",
      "US BLS CPI-U, year on year (CPIAUCSL)", lambda: yoy(fred("CPIAUCSL", 30))),
     ("brent", "Commodities", "Brent crude", "Brent", "usd", 2, "pct", "daily", "fred",
