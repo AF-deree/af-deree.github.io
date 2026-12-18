@@ -1,0 +1,36 @@
+{
+  "series": [
+    {
+      "id": "market-report",
+      "name": "The A&F Market Report",
+      "one": "The A&F Market Report"
+    },
+    {
+      "id": "explainer",
+      "name": "Explainers",
+      "one": "Explainer"
+    },
+    {
+      "id": "event-briefing",
+      "name": "Event Briefings",
+      "one": "Event briefing"
+    }
+  ],
+  "pieces": [
+    {
+      "slug": "corporate-finance-forum-2026",
+      "url": "research/corporate-finance-forum-2026/",
+      "series": "event-briefing",
+      "title": "Energy, securitisation and a new normal for M&A: notes from Athens' first Corporate Finance Forum",
+      "summary": "What bankers, investors, advisers and corporates said at CFA Society Greece's first Corporate Finance Forum, and what it means for students who want to work in Greek corporate finance.",
+      "date": "2026-12-18",
+      "authors": [
+        "Faidon Papathanasiou"
+      ],
+      "minutes": 12,
+      "cover": "research/corporate-finance-forum-2026/cover.png",
+      "pdf": "research/corporate-finance-forum-2026/briefing.pdf",
+      "thumb": "research/corporate-finance-forum-2026/thumb.jpg"
+    }
+  ]
+}
