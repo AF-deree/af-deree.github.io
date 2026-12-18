@@ -4499,7 +4499,7 @@ window.AFPlanner={markup,mount};
 
   /* Markets panel: figures from data/markets.json (written each weekday by tools/markets.py) */
   let MK=null, mkState="wait";
-  const MKSRC={ecbfx:"ECB",fred:"FRED",ecb:"ECB"};
+  const MKSRC={ecbfx:"ECB",fred:"FRED",ecb:"ECB",estat:"Eurostat"};
   const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const mkDate=(d,monthly)=>{const [y,m,dd]=d.split("-").map(Number);return monthly?`${MON[m-1]} ${y}`:`${dd} ${MON[m-1]} ${y}`};
   const mkNum=(v,dp)=>Number(v).toLocaleString("en-GB",{minimumFractionDigits:dp,maximumFractionDigits:dp});
