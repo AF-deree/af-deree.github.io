@@ -4465,7 +4465,7 @@ window.AFPlanner={markup,mount};
     const latest = allEvents().filter(e=>e.photo).slice(0,3);
     return `
     <section class="head hero" style="padding:0">
-      <div class="slides">${sl.map((x,i)=>`<figure class="slide${i===0?" on":""}"><img src="${esc(x.photo)}" alt="" ${i?'loading="lazy"':""}></figure>`).join("")}</div>
+      <div class="slides">${sl.map((x,i)=>`<figure class="slide${i===0?" on":""}"><img src="${esc(x.photo)}" alt=""${x.pos?` style="object-position:${esc(x.pos)}"`:""} ${i?'loading="lazy"':""}></figure>`).join("")}</div>
       <div class="wrap inner">
         <img class="mark" src="assets/logo-white.png" alt="Accounting & Finance Society logo">
         <p class="over-l">${esc(s.college)} · Founded ${esc(s.founded)}</p>
@@ -4733,15 +4733,15 @@ window.AFPlanner={markup,mount};
   function deskCallout(){
     const o=D.desks; if(!o) return ""; const st=deskState(); if(st==="closed") return "";
     return `<section class="callout" style="padding:0"><div class="wrap"><div><span class="k">${st==="open"?"Applications open":"Coming "+esc(o.opensText.replace(/^\w+ /,"").replace(/ \d{4}$/,""))}</span>
-      <p>Join a Desk: 12 student roles in Research, Events and Media for ${esc(o.term)}.</p></div><a class="more" href="#desks">${st==="open"?"Apply by "+esc(o.deadlineText.replace(/^\w+ /,"").replace(/ \d{4}$/,"")):"See the roles"}</a></div></section>`;
+      <p>Join a Desk: 12 student roles in Research and Events for ${esc(o.term)}.</p></div><a class="more" href="#desks">${st==="open"?"Apply by "+esc(o.deadlineText.replace(/^\w+ /,"").replace(/ \d{4}$/,"")):"See the roles"}</a></div></section>`;
   }
   function desks(){
     const o=D.desks, st=deskState(), total=o.list.reduce((a,d)=>a+d.roles.reduce((b,r)=>b+r[1],0),0);
     return `
-    ${phead(o.term+(st==="open"?" · Applications open":st==="soon"?" · Applications open "+o.opensText.replace(/^\w+ /,"").replace(/ \d{4}$/,""):""),"Join a Desk", total+" student roles across Research, Events and Media.", o.photo)}
+    ${phead(o.term+(st==="open"?" · Applications open":st==="soon"?" · Applications open "+o.opensText.replace(/^\w+ /,"").replace(/ \d{4}$/,""):""),"Join a Desk", total+" student roles across Research and Events.", o.photo)}
     <section><div class="wrap center"><p class="statement">${esc(o.intro)}</p>${crest()}</div></section>
     <section style="padding-top:0"><div class="wrap">
-      <div class="center">${label("The Desks")}<h2>Three Desks, ${total} roles</h2></div>
+      <div class="center">${label("The Desks")}<h2>${o.list.length===2?"Two":o.list.length===3?"Three":o.list.length} Desks, ${total} roles</h2></div>
       <div class="desks">${o.list.map((d,i)=>`
         <article class="desk"><div><span class="no">${ROMAN[i]}.</span><h3>${esc(d.name)}</h3><p class="lead">${esc(d.lead)}</p>
           <div class="roles">${d.roles.map(r=>`<span><b>${r[1]}</b>${esc(r[0])}</span>`).join("")}</div></div>
