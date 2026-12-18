@@ -879,6 +879,42 @@ footer .madeby + .base{margin-top:16px;padding-top:0;border-top:0}
 #lbx .lbx-pv,#lbx .lbx-nx{position:absolute;top:50%;transform:translateY(-50%)}
 #lbx .lbx-pv{left:8px}#lbx .lbx-nx{right:8px}
 @media (max-width:700px){#lbx .lbx-stage{padding:0 8px 20px}#lbx .lbx-pv,#lbx .lbx-nx{top:auto;bottom:-6px;transform:none}}
+
+/* markets panel (data/markets.json, refreshed by .github/workflows/markets.yml) */
+.mkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));padding:1px 0 0 1px;margin-top:40px}
+.mkgrid.home{grid-template-columns:repeat(6,1fr);margin-top:48px}
+.mkt{background:var(--white);border:1px solid var(--rule);margin:-1px 0 0 -1px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.stone .mkt{background:var(--white)}
+.mkl{font:600 .74rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--navy)}
+.mkv{font-family:var(--serif);font-weight:300;font-size:2.1rem;line-height:1.05;color:var(--navy);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.mkc{font-size:.92rem;color:var(--text);font-variant-numeric:tabular-nums}
+.mkc i{font-style:normal;color:var(--muted)}
+.mkc .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mkc b{font-weight:600;color:var(--navy)}
+.mks{display:block;width:100%;height:34px;margin:4px 0 2px}
+.mks polyline{fill:none;stroke:var(--navy);stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.mkd{font-size:.78rem;color:var(--muted);margin-top:auto}
+.mkd.st{color:#6E5420}
+.mkblock + .mkblock{margin-top:72px}
+.mkblock h3{font-size:clamp(1.5rem,2.2vw,2rem)}
+.mkweek{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:56px;margin-top:48px;align-items:start}
+.mkidx{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.mkidx div{background:var(--stone);display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 22px}
+.mkidx span{font:600 .8rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--navy)}
+.mkidx b{font-family:var(--serif);font-weight:300;font-size:1.8rem;color:var(--navy);font-variant-numeric:tabular-nums}
+.mkbul{margin:0;padding:0;list-style:none;counter-reset:b}
+.mkbul li{counter-increment:b;position:relative;padding:0 0 22px 52px;margin-bottom:22px;border-bottom:1px solid var(--rule)}
+.mkbul li:last-child{border-bottom:0;margin-bottom:0}
+.mkbul li::before{content:counter(b,upper-roman) ".";position:absolute;left:0;top:-2px;font-family:var(--serif);font-size:1.35rem;color:var(--gold)}
+.mkby{display:block;margin-top:26px;font-size:.85rem;color:var(--muted)}
+.mknote{font-size:.95rem;color:var(--muted);max-width:72ch}
+.mknote + .mknote{margin-top:12px}
+.mksrc{margin:22px 0 0;padding:0;list-style:none;font-size:.92rem}
+.mksrc li{padding:10px 0;border-bottom:1px solid var(--rule)}
+.mksrc a{color:var(--navy)}
+.mkwait{padding:40px 0;color:var(--muted)}
+@media (max-width:1100px){.mkgrid.home{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:700px){.mkgrid,.mkgrid.home{grid-template-columns:repeat(2,1fr)}.mkt{padding:16px 14px 14px}.mkv{font-size:1.6rem}.mkl{font-size:.68rem;letter-spacing:.08em}.mkc{font-size:.82rem}.mkweek{grid-template-columns:1fr;gap:36px}.mkbul li{padding-left:40px}}
 </style>
 
 <header class="top" id="top">
@@ -4419,7 +4455,7 @@ window.AFPlanner={markup,mount};
 (function(){
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const ext = 'target="_blank" rel="noopener"';
-  const VIEWS = ["home","about","events","partners","join","desks","planner"];
+  const VIEWS = ["home","about","events","partners","join","desks","planner","markets"];
   const TOPICS = [["Speak at an event","Speaker enquiry"],["Host a company visit","Company visit enquiry"],["Sponsor the Society","Sponsorship enquiry"],["Recruit our members","Recruitment enquiry"],["Something else","Enquiry"]];
   const ROMAN = ["I","II","III","IV","V","VI"];
   let D=null, year=0, etype="All", topic=0, cardName="";
@@ -4460,6 +4496,78 @@ window.AFPlanner={markup,mount};
     io.observe(box);
   }
 
+
+  /* Markets panel: figures from data/markets.json (written each weekday by tools/markets.py) */
+  let MK=null, mkState="wait";
+  const MKSRC={ecbfx:"ECB",fred:"FRED",ecb:"ECB"};
+  const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const mkDate=(d,monthly)=>{const [y,m,dd]=d.split("-").map(Number);return monthly?`${MON[m-1]} ${y}`:`${dd} ${MON[m-1]} ${y}`};
+  const mkNum=(v,dp)=>Number(v).toLocaleString("en-GB",{minimumFractionDigits:dp,maximumFractionDigits:dp});
+  function mkVal(i){const v=mkNum(i.value,i.dp);return i.unit==="pct"?v+"%":i.unit==="usd"?"$"+v:i.unit==="bp"?v+" bp":v}
+  function mkChg(i){
+    if(i.change==null) return "";
+    const c=+i.change, u={pct:"%",bp:" bp",pp:" pp"}[i.changeUnit]||"", dp=i.changeUnit==="bp"?0:2;
+    const a=mkNum(Math.abs(c),i.changeUnit==="pp"?1:dp), dir=Math.abs(c)<1e-9?"":c>0?"up":"down";
+    return `<span class="mkc">${dir?`<b aria-hidden="true">${dir==="up"?"▲":"▼"}</b> `:""}<span class="vh">${dir?dir+" ":"unchanged "}</span>${dir?a+u:"No change"} <i>on the ${esc(i.over)}</i></span>`;
+  }
+  function mkSpark(p){
+    if(!p||p.length<2) return "";
+    const v=p.map(x=>x[1]), lo=Math.min(...v), hi=Math.max(...v), r=(hi-lo)||1, W=100, H=30;
+    const pts=v.map((y,k)=>[(k/(v.length-1))*W, H-2-((y-lo)/r)*(H-4)]);
+    return `<svg class="mks" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts.map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" ")}"/></svg>`;
+  }
+  function mkTile(i,short){
+    const m=i.freq==="monthly";
+    return `<div class="mkt" title="${esc(i.note)}"><span class="mkl">${esc(short?i.short:i.label)}</span><span class="mkv">${mkVal(i)}</span>${mkChg(i)}${mkSpark(i.spark)}
+      <span class="mkd${i.stale?" st":""}">${mkDate(i.asOf,m)} · ${esc(MKSRC[i.source]||i.source)}${i.stale?" · latest available":""}</span></div>`;
+  }
+  const mkItems=()=>Object.fromEntries((MK.blocks||[]).flatMap(b=>b.items).map(i=>[i.id,i]));
+  function mkHome(){
+    if(mkState!=="ok") return `<div id="mkHome"></div>`;
+    const it=mkItems(), list=(MK.home||[]).map(k=>it[k]).filter(Boolean); if(!list.length) return `<div id="mkHome"></div>`;
+    return `<div id="mkHome"><section class="stone s"><div class="wrap">
+      <div class="toprow"><div>${label("Markets")}<h2>Markets at a glance</h2></div><a class="more" href="#markets">Full markets panel</a></div>
+      <div class="mkgrid home">${list.map(i=>mkTile(i,true)).join("")}</div>
+    </div></section></div>`;
+  }
+  function mkWeek(){
+    const w=MK.week; if(!w||!w.bullets||!w.bullets.length) return "";
+    if((Date.now()-new Date(w.ending+"T12:00:00Z"))/864e5>15) return "";
+    const sg=v=>(v>0?"+":v<0?"−":"")+mkNum(Math.abs(v),1)+"%";
+    return `<section><div class="wrap">
+      ${label("The week in markets")}<h2>Week ending ${esc(mkDate(w.ending))}</h2>
+      <div class="mkweek">
+        ${w.indices&&w.indices.length?`<div class="mkidx">${w.indices.map(x=>`<div><span>${esc(x.name)}</span><b>${sg(x.pct)}</b></div>`).join("")}</div>`:"<div></div>"}
+        <div><ol class="mkbul">${w.bullets.map(b=>`<li>${esc(b)}</li>`).join("")}</ol><span class="mkby">Written by the A&amp;F Research Desk. Index changes are weekly, in local currency.</span></div>
+      </div></div></section>`;
+  }
+  function mkFull(){
+    if(mkState==="wait") return `<div id="mkFull"><div class="wrap mkwait">Loading the latest figures…</div></div>`;
+    if(mkState!=="ok") return `<div id="mkFull"><div class="wrap mkwait">The markets panel is being set up. Check back soon.</div></div>`;
+    const up=new Date(MK.updated.replace("Z",":00Z"));
+    let when=""; try{when=up.toLocaleString("en-GB",{timeZone:"Europe/Athens",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})+" Athens time"}catch(e){}
+    return `<div id="mkFull">${mkWeek()}
+      <section class="stone"><div class="wrap">
+        ${MK.blocks.map(b=>`<div class="mkblock"><h3>${esc(b.title)}</h3><div class="mkgrid">${b.items.map(i=>mkTile(i,false)).join("")}</div></div>`).join("")}
+      </div></section>
+      <section class="s"><div class="wrap">
+        ${label("About these figures")}
+        <p class="mknote">Every figure comes from an official public source and updates automatically each weekday morning. Daily figures show the change on the week and the last 30 days; monthly figures (bonds and inflation) show the change on the month and the last 12 months, and update when the source publishes them. Bond yields are monthly averages.</p>
+        <p class="mknote">For education only, not investment advice.${when?` Last checked ${esc(when)}.`:""}</p>
+        <ul class="mksrc">${(MK.sources||[]).map(x=>`<li><a href="${esc(x.url)}" ${ext}>${esc(x.name)} ↗</a></li>`).join("")}</ul>
+      </div></section></div>`;
+  }
+  function markets(){
+    return `${phead("Markets","Markets at a glance","Currencies, interest rates, Greek and German bonds, inflation and oil, from official sources and updated every weekday.","assets/events/athex25.jpg")}${mkFull()}`;
+  }
+  function mkLoad(){
+    fetch("data/markets.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{MK=d;mkState=(d.blocks&&d.blocks.length)?"ok":"none"})
+      .catch(()=>{mkState="none"}).then(()=>{
+        const h=document.getElementById("mkHome"); if(h) h.outerHTML=mkHome();
+        const f=document.getElementById("mkFull"); if(f) f.outerHTML=mkFull();
+      });
+  }
+
   function home(){
     const s=D.society, h=D.home, sl=h.slides;
     const latest = allEvents().filter(e=>e.photo).slice(0,3);
@@ -4497,6 +4605,8 @@ window.AFPlanner={markup,mount};
     ${alumni()}
 
     <section class="heritage"><div class="wrap"><img class="m" src="assets/logo-white.png" alt=""><h2>${esc(h.heritage)}</h2><p>${esc(s.college)}</p></div></section>
+
+    ${mkHome()}
 
     <section><div class="wrap">
       <div class="toprow"><div>${label("Latest")}<h2>Recent events</h2></div><a class="more" href="#events">All events</a></div>
@@ -4805,7 +4915,7 @@ window.AFPlanner={markup,mount};
   }
 
   const planner=()=>window.AFPlanner?window.AFPlanner.markup():`<div class="wrap err">The Degree Planner could not load. Refresh the page.</div>`;
-  const R={home,about,events,partners,join,desks,planner};
+  const R={home,about,events,partners,join,desks,planner,markets};
   function show(){
     const h=location.hash.slice(1).split("/")[0];const v=VIEWS.includes(h)?h:"home";
     document.getElementById("app").innerHTML=`<div class="view">${R[v]()}</div>`;
@@ -4844,7 +4954,7 @@ window.AFPlanner={markup,mount};
   document.getElementById("menuBtn").addEventListener("click",e=>{const d=document.getElementById("drawer");d.hidden=!d.hidden;e.currentTarget.setAttribute("aria-expanded",String(!d.hidden));hdr();});
   window.addEventListener("hashchange",show);
   window.addEventListener("scroll",hdr,{passive:true});
-  fetch("data/site.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;document.getElementById("foot").innerHTML=footer();show();})
+  fetch("data/site.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;document.getElementById("foot").innerHTML=footer();show();mkLoad();})
     .catch(()=>{document.getElementById("app").innerHTML='<div class="wrap err">The page content could not load. Refresh the page, or email dc.afsoc@acg.edu.</div>'});
 })();
 </script>
