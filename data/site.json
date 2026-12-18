@@ -104,40 +104,7 @@
    "text": "Members have represented Deree at the CFA Institute Research Challenge and Nestlé's Finance Skills Day."
   }
  ],
- "upcoming": [
-  {
-   "start": "2026-11-18",
-   "date": "18 Nov 2026",
-   "type": "Talks",
-   "host": "Department of Accounting, Economics and Finance",
-   "title": "Value Investing: Who, What and Why?",
-   "short": "Value Investing: Who, What and Why?",
-   "speaker": "Prof. George Athanassakos, Ben Graham Chair in Value Investing, Ivey Business School, Western University",
-   "text": "A presentation of FN 4548 – Value Investing, a new course starting in Spring 2027. A rare chance to hear from one of the leading academics in the field before registration opens, and especially useful for Finance majors planning their Spring 2027 courses.",
-   "time": "14:30–15:30",
-   "place": "Simulated Trading Room (STR)",
-   "audience": "All students",
-   "link": "https://forms.cloud.microsoft/e/Zq4KXxkwB7",
-   "linkLabel": "Register",
-   "photo": ""
-  },
-  {
-   "start": "2026-11-25",
-   "date": "25 Nov 2026",
-   "type": "Society",
-   "host": "",
-   "title": "General Assembly 2026–27",
-   "short": "General Assembly 2026–27",
-   "speaker": "",
-   "text": "Meet the new Governing Body, hear the Society's plans for the year, see how to use our Degree Planner and find out how to join a Desk. Pizza will be served. All members are encouraged to attend.",
-   "time": "14:30–15:30",
-   "place": "Simulated Trading Room (STR)",
-   "audience": "All members",
-   "link": "https://forms.cloud.microsoft/e/DXk5Y4U6Yt",
-   "linkLabel": "Register",
-   "photo": ""
-  }
- ],
+ "upcoming": [],
  "years": [
   {
    "year": "2026–27",
@@ -161,6 +128,23 @@
     },
     {
      "date": "Nov 2026",
+     "title": "General Assembly 2026–27",
+     "text": "Members met the new Governing Body, heard the Society's plans for the year, saw how to use the Degree Planner and found out how to join a Desk.",
+     "photo": "assets/events/ga26/01-group.jpg",
+     "highlight": false,
+     "type": "Society",
+     "gallery": [
+      "assets/events/ga26/01-group.jpg",
+      "assets/events/ga26/02-website.jpg",
+      "assets/events/ga26/03-planner.jpg",
+      "assets/events/ga26/04-board.jpg",
+      "assets/events/ga26/05-planner-demo.jpg",
+      "assets/events/ga26/06-questions.jpg",
+      "assets/events/ga26/07-pizza.jpg"
+     ]
+    },
+    {
+     "date": "Nov 2026",
      "title": "An Introduction to Venture Capital",
      "text": "Mr. Konstantinos Karakostas of igrow on how venture capital helps brilliant ideas become successful businesses: how investors find and assess startups, how funding rounds work and how a VC management company runs, in the Simulated Trading Room.",
      "photo": "assets/events/vc26/01-group.jpg",
@@ -173,6 +157,19 @@
      ],
      "highlight": true,
      "type": "Talks"
+    },
+    {
+     "date": "Nov 2026",
+     "title": "Value Investing: Who, What and Why?",
+     "text": "Prof. George Athanassakos, Ben Graham Chair in Value Investing at Ivey Business School, Western University, presented FN 4548 – Value Investing, a new course starting in Spring 2027, in the Simulated Trading Room. Hosted with the Department of Accounting, Economics and Finance.",
+     "photo": "assets/events/vi26/01-room.jpg",
+     "highlight": false,
+     "type": "Talks",
+     "gallery": [
+      "assets/events/vi26/01-room.jpg",
+      "assets/events/vi26/02-speaker.jpg",
+      "assets/events/vi26/03-whiteboard.jpg"
+     ]
     },
     {
      "date": "Nov 2026",
@@ -444,6 +441,10 @@
     "duration": 11000
    },
    {
+    "photo": "assets/events/cfa26/05-presentation.jpg",
+    "caption": "CFA Society Greece at Deree · 2026"
+   },
+   {
     "photo": "assets/events/bw26.jpg",
     "caption": "Business Week · 2026"
    },
@@ -471,13 +472,13 @@
    {
     "title": "Senior professionals on campus",
     "text": "Recruitment sessions with professionals from National Bank of Greece, Grant Thornton and iGrow, and the Society's speakers at Deree's Business Week.",
-    "photo": "assets/events/bw26.jpg",
+    "photo": "assets/events/vc26/02-speaker.jpg",
     "link": "events"
    },
    {
     "title": "Qualifications and competition",
     "text": "Information sessions on the CFA® Program and ACCA led by qualified professionals, and Deree teams at the CFA Institute Research Challenge and Nestlé's Finance Skills Day.",
-    "photo": "assets/events/nestle.jpg",
+    "photo": "assets/events/cfa26/03-speakers.jpg",
     "link": "events"
    }
   ]
@@ -602,7 +603,7 @@
   "opensText": "Monday 16 November 2026",
   "form": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=QGqjbKQAc0a9uFDvBV2IpWPVhpcyDORJoN4xhe69-GZUQ0VXSUZBOFFJQVIwUFcxT1IxSERLVTNNTC4u",
   "photo": "assets/events/athex25.jpg",
-  "intro": "The Society is building its first student team, organised into three Desks. Twelve roles for students who want real experience: research that gets published, events with industry speakers, and content that reaches hundreds of students.",
+  "intro": "The Society is building its first student team, organised into two Desks. Twelve roles for students who want real experience: research that gets published and events with industry speakers.",
   "list": [
    {
     "name": "Research Desk",
@@ -631,7 +632,7 @@
     "roles": [
      [
       "Events Associates",
-      3
+      6
      ]
     ],
     "lead": "Run the Society's events from start to finish, including our part in Deree's Business Week.",
@@ -639,30 +640,10 @@
      "Venues, bookings and approvals",
      "Registration, tickets and check-in at the door",
      "Looking after speakers on the day",
+     "Photos and short recaps at every event",
      "Attendance, feedback and follow-up after each event"
     ],
     "credit": "Credited at every event you run."
-   },
-   {
-    "name": "Media Desk",
-    "roles": [
-     [
-      "Social Media Associates",
-      2
-     ],
-     [
-      "Content Producer",
-      1
-     ]
-    ],
-    "lead": "Run the Society's Instagram and LinkedIn, and make our video content.",
-    "tasks": [
-     "Weekly posts and stories: quizzes, Market Snapshot and event announcements",
-     "Finance in 60 Seconds Reels, filmed and edited",
-     "Photos and video at every event, and recaps within 48 hours",
-     "Member spotlights, polls and replies to our community"
-    ],
-    "credit": "Your work seen by hundreds of students every week."
    }
   ],
   "benefits": [
