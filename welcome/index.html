@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Welcome to the Desks · A&amp;F Society</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Your welcome pack for the Accounting &amp; Finance Society Desks, Spring 2027.">
+<meta property="og:title" content="Welcome to the Desks · A&amp;F Society">
+<meta property="og:description" content="Your welcome pack for Spring 2027: your team, how the Desks work and your first steps.">
+<meta property="og:image" content="https://dereeafsociety.com/assets/og-card.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" href="../assets/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--stone:#F6F5F2;--white:#FFFFFF;--navy:#1E3644;--navy-deep:#13232D;--text:#4A4B4A;--muted:#7A7A76;--rule:#E2DFD8;--gold:#A57F35;--gold-l:#D5BA80;--focus:#2C78B0;
+--serif:"Newsreader",Georgia,serif;--sans:"Source Sans 3",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--text);font:400 17px/1.6 var(--sans)}
+img{max-width:100%;display:block}
+a{color:var(--navy)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.eyebrow{font:600 .74rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 18px}
+h1,h2,h3{font-family:var(--serif);font-weight:300;color:var(--navy);margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,4.4vw,3rem);line-height:1.08;margin-bottom:18px}
+h3{font-size:1.45rem;line-height:1.2}
+p{margin:0 0 14px}
+.lead{font-size:1.12rem;max-width:680px}
+section{padding:96px 0}
+section.stone{background:var(--stone)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;font:600 .8rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.btn:hover{background:transparent;color:var(--navy)}
+.btn.ghost{background:transparent;color:var(--navy)}.btn.ghost:hover{background:var(--navy);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold)}.btn.gold:hover{background:transparent;color:var(--gold-l);border-color:var(--gold-l)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:18px}
+.bar img{height:40px;width:auto}
+.bar nav{display:flex;gap:22px;font:600 .74rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.bar nav a{text-decoration:none;color:var(--text)}.bar nav a:hover{color:var(--gold)}
+.ready{display:flex;align-items:center;gap:10px;font:600 .72rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--navy);white-space:nowrap}
+.ready i{display:block;width:84px;height:4px;background:var(--rule);position:relative;overflow:hidden}
+.ready i b{position:absolute;inset:0 auto 0 0;width:0;background:var(--gold);transition:width .6s cubic-bezier(.2,.7,.2,1)}
+/* hero */
+.hero{background:var(--navy-deep);color:#fff;position:relative;overflow:hidden;padding:112px 0 96px}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(1100px 520px at 88% 0%,rgba(165,127,53,.22),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(44,120,176,.12),transparent 60%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.35fr .9fr;gap:64px;align-items:end}
+.hero .eyebrow{color:var(--gold-l)}
+.hero h1{color:#fff;font-size:clamp(2.7rem,6.6vw,5.2rem);line-height:1}
+.hero h1 em{font-style:italic;color:var(--gold-l)}
+.hero .sub{margin-top:26px;font-size:1.15rem;color:rgba(255,255,255,.82);max-width:560px}
+.chip{display:inline-flex;align-items:center;gap:10px;margin-top:30px;padding:11px 18px;border:1px solid rgba(213,186,128,.55);font:600 .78rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-l)}
+.chip:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold-l)}
+.count{border-left:1px solid rgba(255,255,255,.18);padding-left:36px}
+.count .n{font:300 clamp(5rem,11vw,8.5rem)/.9 var(--serif);color:#fff;font-variant-numeric:tabular-nums}
+.count p{color:rgba(255,255,255,.72);margin-top:12px;max-width:260px}
+.count .tiny{font:600 .72rem/1.5 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-l);margin-top:22px}
+/* letter */
+.letter{display:grid;grid-template-columns:.8fr 1.4fr;gap:72px;align-items:start}
+.letter .photo{position:relative}
+.letter .photo img{aspect-ratio:4/5;object-fit:cover;width:100%;filter:saturate(.92)}
+.letter .photo span{position:absolute;left:-14px;bottom:-14px;background:var(--gold);color:#fff;font:600 .7rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:12px 16px}
+.letter .body p{font:300 1.22rem/1.65 var(--serif);color:#2f3a40}
+.letter .body p.eyebrow{font:600 .74rem/1 var(--sans);letter-spacing:.2em;color:var(--gold)}
+.letter .body p.hi{font-size:1.5rem;color:var(--navy)}
+.sig{margin-top:28px;display:flex;flex-direction:column;gap:2px}
+.sig b{font:italic 300 1.9rem/1 var(--serif);color:var(--navy)}
+.sig small{font:600 .72rem/1.6 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+/* poll */
+.poll-head{display:flex;justify-content:space-between;gap:40px;align-items:end;margin-bottom:40px;flex-wrap:wrap}
+.meets{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.meet{background:#fff;border:1px solid var(--rule);padding:32px;display:flex;flex-direction:column}
+.meet .tag{font:600 .7rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.meet h3{margin-bottom:10px}
+.meet .info{font-size:.95rem;color:var(--muted);margin-bottom:22px}
+.step{font:600 .72rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin:6px 0 12px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.day{border:1px solid var(--rule);background:#fff;padding:10px 6px 9px;text-align:center;cursor:pointer;font:inherit;color:var(--text);transition:border-color .2s,background .2s,color .2s,transform .15s}
+.day:hover{border-color:var(--navy)}
+.day b{display:block;font:300 1.7rem/1 var(--serif);color:var(--navy)}
+.day span{display:block;font:600 .66rem/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
+.day[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.day[aria-pressed=true] b{color:var(--gold-l)}
+.day:active{transform:scale(.97)}
+.times{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.trow{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;animation:in .35s ease both}
+.trow .lbl{font:600 .78rem/1.2 var(--sans);color:var(--navy)}
+.trow .lbl small{display:block;font-weight:400;color:var(--muted)}
+.slots{display:flex;flex-wrap:wrap;gap:6px}
+.slot{border:1px solid var(--rule);background:var(--stone);padding:8px 12px;font:600 .8rem/1 var(--sans);color:var(--text);cursor:pointer;transition:all .2s}
+.slot:hover{border-color:var(--gold)}
+.slot[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fff}
+.hint{font-size:.86rem;color:var(--muted);margin-top:14px}
+.none{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:.9rem;color:var(--text);cursor:pointer}
+.none input{margin-top:4px;accent-color:var(--navy)}
+.submit{margin-top:36px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.submit textarea{flex:1 1 100%;min-height:80px;border:1px solid var(--rule);padding:14px;font:inherit;font-size:.95rem;resize:vertical;background:#fff}
+.status{font-size:.95rem}
+.status.ok{color:#2f6b3c}.status.err{color:#9b3b2a}
+.done{background:var(--navy);color:#fff;padding:36px;display:none;animation:in .5s ease both}
+.done h3{color:#fff}.done p{color:rgba(255,255,255,.8);margin:10px 0 0}
+.done.on{display:block}
+/* people */
+.desk-intro{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-bottom:46px;align-items:end}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}
+.person{background:#fff;border:1px solid var(--rule);padding:22px 20px;position:relative;transition:transform .25s,box-shadow .25s}
+.person:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(19,35,45,.35)}
+.av{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:400 1.3rem/1 var(--serif);color:#fff;background:var(--navy);margin-bottom:14px;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.person b{display:block;font:600 1rem/1.25 var(--sans);color:var(--navy)}
+.person span{display:block;font-size:.86rem;color:var(--muted);margin-top:4px}
+.person.head{border-color:var(--gold)}
+.person.head .av{background:var(--gold)}
+.person.you{background:var(--navy);border-color:var(--navy)}
+.person.you b{color:#fff}.person.you span{color:rgba(255,255,255,.7)}
+.person.you .av{background:var(--gold-l);color:var(--navy-deep)}
+.person .flag{position:absolute;top:14px;right:14px;font:600 .62rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.person.you .flag{color:var(--gold-l)}
+.family{margin-top:64px}
+.family h3{margin-bottom:6px}
+.family>p{color:var(--muted);font-size:.95rem;margin-bottom:22px}
+.mini{display:flex;flex-wrap:wrap;gap:10px}
+.mini div{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;background:#fff;border:1px solid var(--rule);font-size:.9rem}
+.mini .av{width:32px;height:32px;font-size:.8rem;margin:0}
+.mini small{color:var(--muted)}
+/* strip */
+.strip{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px;margin-top:56px}
+.strip figure{margin:0;position:relative;overflow:hidden}
+.strip img{width:100%;height:280px;object-fit:cover;transition:transform 1.2s ease}
+.strip figure:hover img{transform:scale(1.04)}
+.strip figcaption{position:absolute;left:0;bottom:0;right:0;padding:24px 16px 12px;background:linear-gradient(transparent,rgba(19,35,45,.85));color:#fff;font:600 .7rem/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+/* how */
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.how>div{padding:30px 26px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);background:#fff}
+.how .big{font:300 2.7rem/1 var(--serif);color:var(--navy);margin-bottom:12px}
+.how b{display:block;color:var(--navy);margin-bottom:6px}
+.how p{font-size:.93rem;margin:0}
+.ask{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ask div{padding:24px;background:var(--stone);border-left:3px solid var(--gold)}
+.ask b{display:block;color:var(--navy);font-size:1.02rem}
+.ask small{display:block;font:600 .68rem/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.ask p{font-size:.93rem;margin:6px 0 0}
+/* timeline */
+.tl{position:relative;margin-top:28px}
+.tl:before{content:"";position:absolute;left:118px;top:6px;bottom:6px;width:1px;background:var(--rule)}
+.ev{display:grid;grid-template-columns:118px 1fr;gap:34px;padding:16px 0;position:relative}
+.ev:after{content:"";position:absolute;left:113px;top:24px;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid var(--navy)}
+.ev.key:after{background:var(--gold);border-color:var(--gold)}
+.ev.pause:after{border-color:var(--muted);border-style:dashed}
+.ev .when{font:600 .78rem/1.5 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--navy);text-align:right;padding-top:4px}
+.ev .what b{display:block;font:400 1.25rem/1.3 var(--serif);color:var(--navy)}
+.ev .what p{font-size:.93rem;color:var(--muted);margin:4px 0 0}
+.ev.pause .what b{color:var(--muted)}
+/* role */
+.role{display:grid;grid-template-columns:1fr 1.15fr;gap:64px}
+.role ul{list-style:none;padding:0;margin:0}
+.role li{padding:14px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:28px 1fr;gap:12px}
+.role li:before{content:"→";color:var(--gold);font-weight:700}
+.firsts{background:var(--navy-deep);color:#fff;padding:36px}
+.firsts h3{color:#fff;margin-bottom:6px}
+.firsts>p{color:rgba(255,255,255,.65);font-size:.93rem}
+.chk{display:flex;flex-direction:column;gap:2px;margin-top:18px}
+.chk label{display:grid;grid-template-columns:26px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.1);cursor:pointer;align-items:start}
+.chk input{appearance:none;-webkit-appearance:none;width:20px;height:20px;border:1.5px solid var(--gold-l);margin:2px 0 0;cursor:pointer;display:grid;place-items:center;transition:background .2s}
+.chk input:checked{background:var(--gold-l)}
+.chk input:checked:after{content:"✓";color:var(--navy-deep);font-weight:700;font-size:.8rem}
+.chk span{color:rgba(255,255,255,.9);font-size:.97rem}
+.chk label.on span{color:rgba(255,255,255,.45);text-decoration:line-through;text-decoration-color:var(--gold-l)}
+.chk a{color:var(--gold-l)}
+/* toolkit */
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tool{background:#fff;border:1px solid var(--rule);padding:28px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:border-color .2s,transform .25s}
+a.tool:hover{border-color:var(--gold);transform:translateY(-3px)}
+.tool small{font:600 .68rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.tool b{font:400 1.3rem/1.2 var(--serif);color:var(--navy)}
+.tool p{font-size:.92rem;margin:0}
+.tool .go{margin-top:auto;padding-top:10px;font:600 .72rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--navy)}
+/* perks */
+.perks{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:56px}
+.perk{padding:26px;border-top:2px solid var(--gold);background:#fff}
+.perk b{display:block;font:400 1.25rem/1.25 var(--serif);color:var(--navy);margin-bottom:8px}
+.perk p{font-size:.92rem;margin:0}
+.share{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.card{background:#fff;border:1px solid var(--rule);padding:32px}
+.card h3{margin-bottom:10px}
+.li{display:flex;align-items:center;gap:0;margin:16px 0 12px;border:1px solid var(--navy)}
+.li code{flex:1;padding:14px 16px;font:600 .95rem/1.3 var(--sans);color:var(--navy);background:var(--stone)}
+.li button{border:0;background:var(--navy);color:#fff;font:600 .72rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:0 18px;align-self:stretch;cursor:pointer}
+.card ol{padding-left:20px;margin:10px 0 0;font-size:.93rem}
+.card ol li{margin:4px 0}
+.field{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.field label{font:600 .72rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--navy)}
+.field input,.field textarea,.field select{border:1px solid var(--rule);padding:12px 14px;font:inherit;font-size:.95rem;background:#fff;color:var(--text)}
+.field textarea{min-height:90px;resize:vertical}
+/* values */
+.values{background:var(--navy);color:#fff}
+.values h2{color:#fff}
+.values .eyebrow{color:var(--gold-l)}
+.vgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:40px;border-top:1px solid rgba(255,255,255,.15)}
+.vgrid>div{padding:28px 22px 6px 0}
+.vgrid .num{font:300 1rem/1 var(--serif);color:var(--gold-l)}
+.vgrid b{display:block;font:300 1.45rem/1.2 var(--serif);margin:14px 0 10px}
+.vgrid p{font-size:.92rem;color:rgba(255,255,255,.7)}
+footer{background:var(--navy-deep);color:rgba(255,255,255,.6);padding:56px 0 40px;font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
+footer img{height:44px;width:auto}
+footer a{color:var(--gold-l);text-decoration:none}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;background:var(--navy-deep);color:#fff;padding:14px 22px;font-size:.92rem;transition:all .35s;z-index:50;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.nolink{background:var(--stone);border-left:3px solid var(--gold);padding:18px 22px;margin-top:28px;color:var(--navy);font-size:.95rem}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media (max-width:900px){
+ section{padding:72px 0}
+ .hero{padding:72px 0 64px}
+ .hero .wrap,.letter,.desk-intro,.role,.share,.meets{grid-template-columns:1fr;gap:36px}
+ .count{border-left:0;border-top:1px solid rgba(255,255,255,.18);padding:28px 0 0}
+ .letter .photo{max-width:320px}
+ .how{grid-template-columns:1fr 1fr}
+ .ask,.tools{grid-template-columns:1fr}
+ .perks{grid-template-columns:1fr 1fr}
+ .vgrid{grid-template-columns:1fr 1fr}
+ .strip{grid-template-columns:1fr 1fr}.strip figure:first-child{grid-column:1/-1}
+ .bar nav{display:none}
+}
+@media (max-width:560px){
+ .wrap{padding:0 20px}
+ body{font-size:16px}
+ .meet{padding:22px 18px}
+ .how,.perks,.vgrid{grid-template-columns:1fr}
+ .people{grid-template-columns:1fr 1fr;gap:10px}.person{padding:18px 14px}.person b{font-size:.92rem}.av{width:44px;height:44px;font-size:1.05rem}
+ .trow{grid-template-columns:1fr;gap:6px}
+ .tl:before{left:84px}.ev{grid-template-columns:84px 1fr;gap:26px}.ev:after{left:79px}
+ .strip img{height:200px}
+ .ready i{width:54px}
+ .bar img{height:34px}
+}
+@media print{.bar,.toast{display:none}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="bar"><div class="wrap">
+  <a href="https://dereeafsociety.com/?src=welcome-pack" aria-label="A&amp;F Society home"><img src="../assets/logo-navy.png" alt="Accounting &amp; Finance Society"></a>
+  <nav aria-label="Sections"><a href="#dates">Dates</a><a href="#team">Your Desk</a><a href="#how">How it works</a><a href="#role">Your role</a><a href="#wins">Wins</a></nav>
+  <div class="ready" title="Your first steps, ticked off"><span id="readyTxt">Ready 0/6</span><i><b id="readyBar"></b></i></div>
+</div></header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Spring 2027 · Welcome pack</p>
+      <h1 id="heroTitle">Welcome to the <em>family</em>.</h1>
+      <p class="sub" id="heroSub">You're part of the first student team in the Society's history. Here's everything you need before we start in January.</p>
+      <div class="chip" id="roleChip" hidden></div>
+      <div class="nolink" id="noLink" hidden>This page is personal. Open it from the link in your welcome email, so it shows your Desk and your team.</div>
+    </div>
+    <div class="count" aria-label="People on the Desks">
+      <div class="n" id="countN">0</div>
+      <p id="countTxt">students on the Desks this spring, and you're one of them.</p>
+      <div class="tiny">Accounting &amp; Finance Society · Deree · since 2009</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap letter">
+    <div class="photo reveal"><img src="../assets/board/faidon.jpg" alt="Faidon Papathanasiou, President of the Accounting &amp; Finance Society" loading="lazy"><span>From the President</span></div>
+    <div class="body reveal">
+      <p class="eyebrow">A note before we start</p>
+      <p class="hi" id="dear">Dear new teammate,</p>
+      <p>Welcome to the Accounting &amp; Finance Society. This spring, for the first time, the Society has a real student team behind it: two Desks, two Heads and a group of people who chose to give their time to build something.</p>
+      <p>I want this to feel like more than a line on your CV. I want it to feel like a team you're proud of: people who know each other, help each other, and celebrate each other's wins, in class, at work and at our events.</p>
+      <p>This page has everything you need before January: the people you'll work with, how the Desks run, what you'll do first, and two dates we need to find together. Start with the dates. It takes a minute.</p>
+      <p>I'm really glad you're here.</p>
+      <div class="sig"><b>Faidon Papathanasiou</b><small>President · Accounting &amp; Finance Society</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="stone" id="dates">
+  <div class="wrap">
+    <div class="poll-head">
+      <div><p class="eyebrow">Your first move · one minute</p><h2>Two dates to find together</h2>
+      <p class="lead">Tap the days you could make, then the times. Pick as many as work for you: the more you tick, the easier it is to find a time for everyone.</p></div>
+    </div>
+    <div id="pollWrap">
+      <div class="meets">
+        <div class="meet">
+          <div class="tag">1 · Online · before classes start</div>
+          <h3 id="m1Title">Desk kick-off on Teams</h3>
+          <p class="info" id="m1Info">About 45 minutes with your Desk and your Head: meet each other, plan the semester and split the first work.</p>
+          <div class="step">Which days?</div>
+          <div class="days" id="days1"></div>
+          <div class="times" id="times1"></div>
+          <label class="none"><input type="checkbox" id="none1"> None of these days work for me</label>
+        </div>
+        <div class="meet">
+          <div class="tag">2 · On campus · first two weeks of classes</div>
+          <h3>All-Desks meet-up</h3>
+          <p class="info">Both Desks, the Heads and the board, together for the first time. Activity hour (14:30–15:30) is free for everyone, so it's the easiest slot to find.</p>
+          <div class="step">Which days?</div>
+          <div class="days" id="days2"></div>
+          <div class="times" id="times2"></div>
+          <label class="none"><input type="checkbox" id="none2"> None of these days work for me</label>
+        </div>
+      </div>
+      <div class="submit">
+        <textarea id="pollNote" placeholder="Anything we should know? (optional, e.g. 'I'm abroad until 10 Jan' or 'Fridays are best')"></textarea>
+        <button class="btn" id="pollSend" type="button">Send my availability</button>
+        <span class="status" id="pollStatus" role="status"></span>
+      </div>
+    </div>
+    <div class="done" id="pollDone"><h3>Thank you. You're in.</h3><p>We'll pick the times that work for the most people and send both dates to everyone by email. Changed your mind? <a href="#dates" id="pollAgain" style="color:var(--gold-l)">Send it again</a>: we'll use your latest answer.</p></div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <div class="desk-intro">
+      <div><p class="eyebrow" id="deskEyebrow">Your Desk</p><h2 id="deskTitle">Meet your team</h2></div>
+      <p class="lead" id="deskLead"></p>
+    </div>
+    <div class="people" id="myDesk"></div>
+    <div class="family" id="otherWrap">
+      <h3 id="otherTitle">The rest of the family</h3>
+      <p id="otherLead"></p>
+      <div class="mini" id="otherDesk"></div>
+    </div>
+    <div class="family">
+      <h3>The Governing Body</h3>
+      <p>The five people who run the Society, with Prof. George Sainis as Faculty Advisor. Say hi at any event.</p>
+      <div class="mini" id="board"></div>
+    </div>
+    <div class="strip">
+      <figure class="reveal"><img src="../assets/events/ga26/01-group.jpg" alt="Members at the General Assembly, November 2026" loading="lazy"><figcaption>General Assembly · Nov 2026</figcaption></figure>
+      <figure class="reveal"><img src="../assets/events/cfa26/05-presentation.jpg" alt="CFA Society Greece presentation at Deree" loading="lazy"><figcaption>CFA® Charter talk · Dec 2026</figcaption></figure>
+      <figure class="reveal"><img src="../assets/events/vc26/02-speaker.jpg" alt="Intro to Venture Capital session" loading="lazy"><figcaption>Intro to VC · Nov 2026</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="stone" id="how">
+  <div class="wrap">
+    <p class="eyebrow">How the Desks work</p>
+    <h2>Light on time, serious about quality</h2>
+    <p class="lead" style="margin-bottom:40px">The Desks are built to fit around your classes and your job. Here's the rhythm.</p>
+    <div class="how">
+      <div><div class="big">2–3</div><b>hours a week</b><p>For one semester, renewable. Some weeks are busier than others, and your Head plans around you.</p></div>
+      <div><div class="big">14</div><b>days between meetings</b><p>Each Desk meets every two weeks, at a time the team agrees on together.</p></div>
+      <div><div class="big">0</div><b>work during exams</b><p>Weekly work pauses during midterm and final exam weeks. Exams come first, always.</p></div>
+      <div><div class="big">1</div><b>certificate</b><p>Signed and verifiable online, at the end of the semester, for the work you've done.</p></div>
+    </div>
+    <h3 style="margin-top:64px">Who to ask</h3>
+    <div class="ask" id="ask"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Your semester</p>
+    <h2>Spring 2027 at a glance</h2>
+    <p class="lead">The dates that shape the Desks. Gold marks the moments we work towards; dashed marks the pauses.</p>
+    <div class="tl" id="timeline"></div>
+  </div>
+</section>
+
+<section class="stone" id="role">
+  <div class="wrap role">
+    <div>
+      <p class="eyebrow" id="roleEyebrow">Your role</p>
+      <h2 id="roleTitle">What you'll do</h2>
+      <p class="lead" id="roleLead"></p>
+      <ul id="roleList"></ul>
+    </div>
+    <div class="firsts">
+      <h3>Your first steps</h3>
+      <p>Tick them off as you go. They're saved in this browser only.</p>
+      <div class="chk" id="firsts"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Your toolkit</p>
+    <h2>Things to bookmark</h2>
+    <p class="lead" style="margin-bottom:36px" id="toolsLead">Built by the Society, for you to use from day one.</p>
+    <div class="tools" id="tools"></div>
+  </div>
+</section>
+
+<section class="stone" id="wins">
+  <div class="wrap">
+    <p class="eyebrow">What you get, and what we celebrate</p>
+    <h2>Your work, with your name on it</h2>
+    <p class="lead" style="margin-bottom:40px">Everything you do on a Desk is credited to you. And when you do something great outside the Society, we want to hear about it too.</p>
+    <div class="perks">
+      <div class="perk"><b>A real title</b><p>For your CV and LinkedIn, from your first day.</p></div>
+      <div class="perk"><b>Published work</b><p>Reports, posts and events with your name on them.</p></div>
+      <div class="perk"><b>A Society certificate</b><p>Signed and verifiable online, at the end of the semester.</p></div>
+      <div class="perk"><b>Priority access</b><p>First places on trips, company visits and limited events.</p></div>
+    </div>
+    <div class="share">
+      <div class="card">
+        <h3>Add it to LinkedIn today</h3>
+        <p>Add the Society to your Experience section, so your role shows from day one.</p>
+        <div class="li"><code id="liTitle">Desk member</code><button type="button" id="liCopy">Copy</button></div>
+        <ol>
+          <li>On LinkedIn, go to your profile → <b>Add profile section</b> → <b>Position</b>.</li>
+          <li>Paste the title above. As the company, choose <a href="https://www.linkedin.com/company/accounting-finance-society" target="_blank" rel="noopener">Accounting &amp; Finance Society</a>.</li>
+          <li>Start date: January 2027. Then follow our page, so you see the Society's posts.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Share a win with us</h3>
+        <p>Won a competition? Landed an internship? Passed a CFA® exam? Tell us, and we'll celebrate it on our Instagram or the website (only with your OK).</p>
+        <div id="winForm">
+          <div class="field"><label for="winWhat">What happened?</label><textarea id="winWhat" placeholder="e.g. Our team won the AEON × Deree Deal Room"></textarea></div>
+          <div class="field"><label for="winLink">A link or photo, if you have one (optional)</label><input id="winLink" type="url" placeholder="https://"></div>
+          <div class="field"><label for="winOk">Can we share it publicly?</label><select id="winOk"><option>Yes, share it</option><option>Ask me first</option><option>Just for the team</option></select></div>
+          <div class="submit" style="margin-top:18px"><button class="btn" id="winSend" type="button">Send my win</button><span class="status" id="winStatus" role="status"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="values">
+  <div class="wrap">
+    <p class="eyebrow">How we work together</p>
+    <h2>Five house rules</h2>
+    <div class="vgrid">
+      <div><div class="num">I</div><b>Show up for each other</b><p>Come to the meetings, answer the group, cover for a teammate in exam week.</p></div>
+      <div><div class="num">II</div><b>Credit out loud</b><p>Every piece carries the names of the people who made it.</p></div>
+      <div><div class="num">III</div><b>Ask early</b><p>Stuck or busy? Say so on day one, not the night before.</p></div>
+      <div><div class="num">IV</div><b>Check twice</b><p>Everything we publish is checked by a second person. Our name is on it.</p></div>
+      <div><div class="num">V</div><b>Leave it better</b><p>You're the first team. What you build is what the next one starts from.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <img src="../assets/logo-white.png" alt="Accounting &amp; Finance Society">
+  <nav><a href="mailto:dc.afsoc@acg.edu">dc.afsoc@acg.edu</a><a href="https://www.instagram.com/deree_afsociety" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/accounting-finance-society" target="_blank" rel="noopener">LinkedIn</a><a href="https://dereeafsociety.com/?src=welcome-pack">dereeafsociety.com</a></nav>
+  <div style="flex-basis:100%;font-size:.8rem">© 2027 Accounting &amp; Finance Society, Deree – The American College of Greece. This page is for Desk members only: please don't share your link.</div>
+</div></footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- personal data from the link (#p=...) : nothing personal is stored on the website ---------- */
+function decode(s){try{s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";const bin=atob(s);const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return JSON.parse(new TextDecoder().decode(bytes))}catch(e){return null}}
+const hashP=(location.hash.match(/[#&]p=([^&]+)/)||[])[1];
+let P=hashP?decode(hashP):null;
+if(P){try{localStorage.setItem("afWelcomeP",hashP)}catch(e){}}
+else{try{const s=localStorage.getItem("afWelcomeP");if(s)P=decode(s)}catch(e){}}
+/* P = {f: full name, r: role, d: "r"|"e", h: 1 if Head, t: {r:[[name,role],...], e:[[name,role],...]}} */
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const first=P?(P.n||(P.f||"").split(/\s+/)[0]):"";
+const desk=P&&P.d==="e"?"e":"r";
+const DESK={r:{name:"Research Desk",head:"Georgios Martinos",short:"Research"},e:{name:"Events Desk",head:"Anastasiia Smahina",short:"Events"}};
+const D=DESK[desk],O=DESK[desk==="r"?"e":"r"];
+const isHead=!!(P&&P.h);
+const team=(P&&P.t)||{r:[],e:[]};
+const total=(team.r||[]).length+(team.e||[]).length;
+
+/* ---------- hero ---------- */
+if(P){
+  $("heroTitle").innerHTML=`Welcome to the <em>family</em>, ${esc(first)}.`;
+  $("heroSub").textContent=isHead
+    ?`You're leading the ${D.name} this spring. This page is your welcome, and a look at the team you'll build with.`
+    :`You're joining the ${D.name} this spring, in the first student team in the Society's history. Here's everything you need before we start in January.`;
+  const chip=$("roleChip");chip.textContent=`${P.r} · ${D.name}`;chip.hidden=false;
+  $("dear").textContent=`Dear ${first},`;
+}else{$("noLink").hidden=false}
+const N=total||18;
+$("countTxt").textContent=P?`students on the Desks this spring, and you're one of them.`:`students on the Desks this spring.`;
+(function count(){const el=$("countN"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;if(reduce){el.textContent=N;return}
+  let t0=null;const step=t=>{if(!t0)t0=t;const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);el.textContent=Math.round(N*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})();
+
+/* ---------- people ---------- */
+const initials=n=>n.split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join("").toUpperCase();
+const isMe=n=>P&&n===P.f;
+const mine=(team[desk]||[]);
+const heads=mine.filter(x=>/^Head/.test(x[1])),rest=mine.filter(x=>!/^Head/.test(x[1]));
+$("deskEyebrow").textContent=P?`Your Desk · ${mine.length} people`:"The Desks";
+$("deskTitle").textContent=P?`Meet the ${D.name}`:"Meet the team";
+$("deskLead").textContent=desk==="r"
+  ?"The people you'll research, write and fact-check with. Introduce yourself in the kick-off: you'll be working closely together."
+  :"The people you'll run every event with, from the first email to a speaker to the last photo of the night.";
+$("myDesk").innerHTML=[...heads,...rest].map(([n,r])=>{const h=/^Head/.test(r),me=isMe(n);
+  return `<div class="person${h?" head":""}${me?" you":""}"><div class="av">${esc(initials(n))}</div>${me?'<span class="flag">You</span>':h?'<span class="flag">Head</span>':""}<b>${esc(n)}</b><span>${esc(r)}</span></div>`}).join("")||`<p class="muted">Open your personal link to see your team.</p>`;
+const other=team[desk==="r"?"e":"r"]||[];
+if(other.length){$("otherTitle").textContent=`The ${O.name}`;
+  $("otherLead").textContent=desk==="r"?"They run our events: you'll meet them at every one, and you'll brief the speakers they host.":"They write our research and prepare the briefs for the speakers you'll host.";
+  $("otherDesk").innerHTML=other.map(([n,r])=>`<div><span class="av" style="${/^Head/.test(r)?"background:var(--gold)":""}">${esc(initials(n))}</span><span>${esc(n)} <small>· ${esc(r)}</small></span></div>`).join("")}
+else $("otherWrap").hidden=true;
+const BOARD=[["Faidon Papathanasiou","President","faidon"],["Joud Zakout","Vice President","joud"],["Zoi Takketzi","Treasurer","zoi"],["Shahd Ismail","Secretary","shahd"],["Sandeep Kaur","PR Officer","sandeep"]];
+$("board").innerHTML=BOARD.map(([n,r,p])=>`<div><span class="av"><img src="../assets/board/${p}.jpg" alt="" loading="lazy"></span><span>${esc(n)} <small>· ${esc(r)}</small></span></div>`).join("");
+
+/* ---------- who to ask ---------- */
+const ASK=desk==="r"
+ ?[["Day-to-day work",isHead?"You, as Head":"Georgios Martinos","Head of the Research Desk: what to write, deadlines, feedback on drafts."],["The Desk overall","Faidon & Joud","The President and Vice President oversee Research. Ask about anything bigger than one piece."],["Anything at all","dc.afsoc@acg.edu","The Society's inbox. Every email is read by the board."]]
+ :[["Day-to-day work",isHead?"You, as Head":"Anastasiia Smahina","Head of the Events Desk: who does what at each event, and when."],["The Desk overall","Faidon Papathanasiou","The President oversees Events and the speaker relationships."],["Anything at all","dc.afsoc@acg.edu","The Society's inbox. Every email is read by the board."]];
+$("ask").innerHTML=ASK.map(([s,b,p])=>`<div><small>${esc(s)}</small><b>${esc(b)}</b><p>${esc(p)}</p></div>`).join("");
+
+/* ---------- timeline ---------- */
+const TL=[
+ ["4–13 Jan","Desk kick-off on Teams","Online, one per Desk. The date comes from your answers above.","key"],
+ ["13 Jan","Spring registration closes","Plan your courses with our Degree Planner and timetable builder before then.",""],
+ ["14 Jan","Classes start","The Desks start working with the first week of classes.",""],
+ ["14–22 Jan","All-Desks meet-up on campus","Both Desks, the Heads and the board, together for the first time.","key"],
+ ["February","Shipping Finance Forum",desk==="e"?"Our spring flagship, and your first big event: you'll help run it from registration to the reception.":"Our spring flagship on the money behind shipping. Research prepares the background for it.","key"],
+ ["22 Feb – 12 Mar","Midterms","Weekly Desk work pauses.","pause"],
+ ["Late March","Business Week","The Society's part in Deree's Business Week, with three major speakers.","key"],
+ ["14 Apr","Last day of classes","Wrap up your pieces and events.",""],
+ ["16–23 Apr","Finals","Weekly Desk work pauses.","pause"],
+ ["End of semester","Certificates","Your signed, verifiable Society certificate, for the work you've done.","key"]];
+$("timeline").innerHTML=TL.map(([w,b,p,c])=>`<div class="ev ${c} reveal"><div class="when">${esc(w)}</div><div class="what"><b>${esc(b)}</b><p>${esc(p)}</p></div></div>`).join("");
+
+/* ---------- role ---------- */
+const R=P?P.r:"";
+let roleLead="",roleItems=[];
+if(desk==="r"){
+  if(isHead){roleLead="You edit the Desk's work and lead the team: the market report, the Society's educational content, and the fact-checking behind everything we publish.";
+    roleItems=["Edit the market report on Greece and the US, from the opening argument to the last chart","Split the Desk into the Greece and US teams, and pair people up to fact-check each other","Run the Desk meeting every two weeks and keep the work moving","Sign off every piece before it's published, with the authors' names on it","Prepare briefs and audience questions before our speaker events"];}
+  else if(/Accounting/.test(R)){roleLead="You bring the accounting view: the numbers behind the companies we cover, and the checks that keep our work right.";
+    roleItems=["Read company accounts for the market report's company in focus, in Greece or the US","Cover accounting and reporting news that matters to investors","Check the figures in every piece before it goes out","Help write the quizzes and explainers we share with members","Prepare questions for speakers when the topic is yours"];}
+  else{roleLead="You research and write: markets, the economy and companies, for the market report and the Society's educational content.";
+    roleItems=["Write a section of the market report: economy and policy, bonds, stocks or a company in focus, for Greece or the US","Prepare the numbers behind our weekly Market Snapshot","Fact-check a teammate's section, while they check yours","Write the facts and questions for our quizzes and explainers","Prepare briefs and audience questions before speaker events"];}
+}else{
+  if(isHead){roleLead="You lead every Society event from start to finish, and the team that runs them with you.";
+    roleItems=["Plan each event with the President: venue, date, approvals and running order","Give every Events Associate a clear job at each event","Run our part of the Shipping Finance Forum and Business Week","Make sure every event ends with photos, a short recap and feedback","Keep the Desk meeting every two weeks"];}
+  else{roleLead="You help run the Society's events, from the first booking to the follow-up email the next day.";
+    roleItems=["Venues, bookings and approvals with the Head","Registration, tickets and check-in at the door","Looking after speakers on the day","Photos and short recaps at every event","Attendance, feedback and follow-up after each event"];}
+}
+$("roleEyebrow").textContent=P?`Your role · ${R}`:"Your role";
+$("roleTitle").textContent=isHead?"Leading the Desk":"What you'll do";
+$("roleLead").textContent=P?roleLead:"Open your personal link to see your role.";
+$("roleList").innerHTML=P?roleItems.map(x=>`<li><span>${esc(x)}</span></li>`).join(""):"";
+
+const FIRSTS=[
+ ["poll",`Send your availability for the two meetings <a href="#dates">above</a>`],
+ ["li",`Add your role to LinkedIn (<a href="#wins">copy your title</a>)`],
+ ["hub",`Join the members' WhatsApp group, the A&amp;F Members Hub: <a href="https://chat.whatsapp.com/E3syHI8lJII8wjSPaaE7LC" target="_blank" rel="noopener">join here</a>`],
+ ["ig",`Follow us on <a href="https://www.instagram.com/deree_afsociety" target="_blank" rel="noopener">Instagram</a> and <a href="https://www.linkedin.com/company/accounting-finance-society" target="_blank" rel="noopener">LinkedIn</a>`],
+ desk==="r"
+  ?["prep",isHead?"Think about how you'd split the Greece and US teams for the first issue":"Pick a side you'd like to cover first, Greece or the US, and one company you'd like to follow"]
+  :["prep",isHead?"List the three things you want every event to get right this spring":"Think of one speaker or company you'd love to see at Deree, and bring it to the kick-off"],
+ ["mkts",desk==="r"?`Look at our <a href="https://dereeafsociety.com/?src=welcome-pack#markets" target="_blank" rel="noopener">Markets panel</a>: it's where the Desk's numbers start`:`Look at our <a href="https://dereeafsociety.com/?src=welcome-pack#events" target="_blank" rel="noopener">past events</a>, to see what we've run before`]];
+const KEY="afWelcomeChecks";
+let checks={};try{checks=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+function saveChecks(){try{localStorage.setItem(KEY,JSON.stringify(checks))}catch(e){}updateReady()}
+$("firsts").innerHTML=FIRSTS.map(([k,t])=>`<label class="${checks[k]?"on":""}"><input type="checkbox" data-k="${k}" ${checks[k]?"checked":""}><span>${t}</span></label>`).join("");
+$("firsts").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;checks[k]=e.target.checked;e.target.closest("label").classList.toggle("on",e.target.checked);saveChecks();if(e.target.checked&&Object.values(checks).filter(Boolean).length===FIRSTS.length)toast("All six done. You're ready for January.")});
+function setCheck(k){if(checks[k])return;checks[k]=true;const i=document.querySelector(`#firsts input[data-k="${k}"]`);if(i){i.checked=true;i.closest("label").classList.add("on")}saveChecks()}
+function updateReady(){const n=FIRSTS.filter(([k])=>checks[k]).length;$("readyTxt").textContent=`Ready ${n}/${FIRSTS.length}`;$("readyBar").style.width=(n/FIRSTS.length*100)+"%"}
+updateReady();
+
+/* ---------- toolkit ---------- */
+const TOOLS_R=[
+ ["Markets","Markets panel","Rates, FX, inflation, the Greek spread and oil, updated every weekday from official sources.","https://dereeafsociety.com/?src=welcome-pack#markets","Open"],
+ ["Research","Our first published piece","Notes from Athens' first Corporate Finance Forum: the standard we're aiming for. Not public yet, so keep it in the team.","https://dereeafsociety.com/research/corporate-finance-forum-2026/?src=welcome-pack","Read it"],
+ ["Handbook",isHead?"Desk handbook, board and Publisher":"The Research Desk handbook","How we write, check and publish, with templates for every piece. "+(isHead?"Faidon will share these with you before the kick-off.":"Your Head will share it at the kick-off."),"",""]];
+const TOOLS_E=[
+ ["Events","Our events so far","Fifteen-plus events last year, from forums to company visits. See what we've run and how.","https://dereeafsociety.com/?src=welcome-pack#events","Open"],
+ ["Tickets","Ticket Maker and door check-in","Tickets with QR codes and check-in at the door, plus a record of every event. "+(isHead?"Faidon will walk you through them before the kick-off.":"Anastasiia will show you how they work."),"",""],
+ ["Certificates","Signed certificates","Every attendee gets a certificate anyone can verify online. Your name will be on the events you run.","https://af-deree.github.io/verify/","See the check page"]];
+const TOOLS_ALL=["Planner","Degree Planner","Every Deree major and minor, with a timetable builder for spring. Registration closes 13 January.","https://dereeafsociety.com/?src=welcome-pack#planner","Plan your semester"];
+const tools=[...(desk==="r"?TOOLS_R:TOOLS_E).slice(0,2),TOOLS_ALL,(desk==="r"?TOOLS_R:TOOLS_E)[2]];
+$("tools").style.gridTemplateColumns="";
+$("tools").innerHTML=tools.map(([s,b,p,h,g])=>h?`<a class="tool" href="${h}" target="_blank" rel="noopener"><small>${esc(s)}</small><b>${esc(b)}</b><p>${esc(p)}</p><span class="go">${esc(g)} →</span></a>`:`<div class="tool"><small>${esc(s)}</small><b>${esc(b)}</b><p>${esc(p)}</p><span class="go" style="color:var(--muted)">Shared with you soon</span></div>`).join("");
+$("tools").style.gridTemplateColumns="repeat(auto-fit,minmax(240px,1fr))";
+
+/* ---------- LinkedIn ---------- */
+const liTitle=P?`${R}, ${isHead?D.name.replace(/^/,""):D.name}`:"Desk member";
+$("liTitle").textContent=P?(isHead?`${R}`:`${R}, ${D.name}`):"Your role, Research or Events Desk";
+$("liCopy").addEventListener("click",()=>{const t=$("liTitle").textContent;const done=()=>{toast("Title copied. Paste it into LinkedIn.");setCheck("li")};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(done,()=>fallbackCopy(t,done));else fallbackCopy(t,done)});
+function fallbackCopy(t,cb){const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");cb()}catch(e){toast("Select the title and copy it by hand.")}a.remove()}
+
+/* ---------- availability poll ---------- */
+const M1=[["Mon","4 Jan"],["Tue","5 Jan"],["Thu","7 Jan"],["Fri","8 Jan"],["Sat","9 Jan"],["Mon","11 Jan"],["Tue","12 Jan"],["Wed","13 Jan"]];
+const T1=["11:00","13:00","16:00","18:00","20:00"];
+const M2=[["Thu","14 Jan"],["Fri","15 Jan"],["Mon","18 Jan"],["Tue","19 Jan"],["Wed","20 Jan"],["Thu","21 Jan"],["Fri","22 Jan"]];
+const T2=["14:30 activity hour","16:00","17:30"];
+const sel={1:{},2:{}};
+function buildDays(n,days,times){
+  const box=$("days"+n);
+  box.innerHTML=days.map(([w,d],i)=>`<button type="button" class="day" aria-pressed="false" data-n="${n}" data-i="${i}"><span>${w}</span><b>${d.split(" ")[0]}</b><span>${d.split(" ")[1]}</span></button>`).join("");
+  box.addEventListener("click",e=>{const b=e.target.closest(".day");if(!b)return;const i=b.dataset.i,on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);
+    if(on)sel[n][i]=sel[n][i]||[];else delete sel[n][i];if(on)$("none"+n).checked=false;renderTimes(n,days,times)});
+  $("times"+n).addEventListener("click",e=>{const s=e.target.closest(".slot");if(!s)return;const i=s.dataset.i,t=s.dataset.t,arr=sel[n][i];const k=arr.indexOf(t);if(k<0)arr.push(t);else arr.splice(k,1);s.setAttribute("aria-pressed",k<0)});
+  $("none"+n).addEventListener("change",e=>{if(e.target.checked){sel[n]={};box.querySelectorAll(".day").forEach(b=>b.setAttribute("aria-pressed","false"));renderTimes(n,days,times)}});
+}
+function renderTimes(n,days,times){
+  const ids=Object.keys(sel[n]).map(Number).sort((a,b)=>a-b);
+  $("times"+n).innerHTML=ids.length?`<div class="step" style="margin-top:6px">What times on those days?</div>`+ids.map(i=>`<div class="trow"><div class="lbl">${days[i][0]} ${days[i][1]}</div><div class="slots">${times.map(t=>`<button type="button" class="slot" data-i="${i}" data-t="${t}" aria-pressed="${sel[n][i].includes(t)}">${t}</button>`).join("")}</div></div>`).join(""):"";
+}
+buildDays(1,M1,T1);buildDays(2,M2,T2);
+if(desk==="e"){$("m1Info").textContent="About 45 minutes with your Desk and Anastasiia: meet each other, plan the semester's events and who does what."}
+if(isHead){$("m1Info").textContent="About 45 minutes with your whole Desk. You'll lead it: we'll prepare the agenda together before."}
+
+function summarise(n,days){const ids=Object.keys(sel[n]).map(Number).sort((a,b)=>a-b);
+  if($("none"+n).checked)return "None of these days";
+  if(!ids.length)return "";
+  return ids.map(i=>`${days[i][0]} ${days[i][1]}: ${sel[n][i].length?sel[n][i].join(", "):"any time"}`).join(" | ")}
+function liveHost(){return /(^|\.)dereeafsociety\.(com|gr)$/.test(location.hostname)||/(^|\.)af-deree\.github\.io$/.test(location.hostname)}
+let KEYP=null;
+function getKey(){return KEYP||(KEYP=fetch("../data/site.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>d.society&&d.society.contactFormKey))}
+async function send(payload){
+  if(!liveHost())throw new Error("preview");
+  const key=await getKey();if(!key)throw new Error("nokey");
+  const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(Object.assign({access_key:key,from_name:"A&F Desk welcome pack"},payload))});
+  const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)throw new Error("send");return j;
+}
+const who=()=>P?{name:P.f,role:P.r,desk:D.name}:{name:"(no personal link)",role:"",desk:""};
+$("pollSend").addEventListener("click",async()=>{
+  const a=summarise(1,M1),b=summarise(2,M2),st=$("pollStatus");
+  if(!a||!b){st.className="status err";st.textContent=!a&&!b?"Tick at least one day for each meeting, or 'None of these days'.":!a?"Tick at least one day for the Teams kick-off (or 'None of these days').":"Tick at least one day for the meet-up (or 'None of these days').";return}
+  const btn=$("pollSend");btn.disabled=true;st.className="status";st.textContent="Sending…";
+  const w=who();
+  try{
+    await send({subject:`Desk meetings: availability · ${w.name} (${w.desk})`,Name:w.name,Role:w.role,Desk:w.desk,"1. Teams kick-off (4–13 Jan)":a,"2. All-Desks meet-up (14–22 Jan)":b,Note:$("pollNote").value.trim()||"-",Data:JSON.stringify({n:w.name,d:desk,k:sel[1],m:sel[2],x1:$("none1").checked,x2:$("none2").checked})});
+    try{localStorage.setItem("afWelcomePollSent","1")}catch(e){}
+    setCheck("poll");$("pollWrap").hidden=true;$("pollDone").classList.add("on");toast("Sent. Thank you!");
+  }catch(e){
+    btn.disabled=false;st.className="status err";
+    const body=encodeURIComponent(`Name: ${w.name}\nDesk: ${w.desk}\n\n1. Teams kick-off: ${a}\n2. All-Desks meet-up: ${b}\nNote: ${$("pollNote").value.trim()}`);
+    st.innerHTML=e.message==="preview"?"This is a preview copy: answers are only sent from dereeafsociety.com.":`It didn't go through. <a href="mailto:dc.afsoc@acg.edu?subject=${encodeURIComponent("Desk meetings: availability · "+w.name)}&body=${body}">Email your answers instead</a>.`;
+  }
+});
+$("pollAgain").addEventListener("click",e=>{e.preventDefault();$("pollDone").classList.remove("on");$("pollWrap").hidden=false;$("pollSend").disabled=false;$("pollStatus").textContent="";$("dates").scrollIntoView()});
+try{if(localStorage.getItem("afWelcomePollSent")){$("pollWrap").hidden=true;$("pollDone").classList.add("on")}}catch(e){}
+
+/* ---------- share a win ---------- */
+$("winSend").addEventListener("click",async()=>{
+  const what=$("winWhat").value.trim(),st=$("winStatus");
+  if(what.length<5){st.className="status err";st.textContent="Tell us what happened first.";$("winWhat").focus();return}
+  const btn=$("winSend");btn.disabled=true;st.className="status";st.textContent="Sending…";const w=who();
+  try{await send({subject:`A win to celebrate · ${w.name}`,Name:w.name,Role:w.role,Desk:w.desk,"What happened":what,Link:$("winLink").value.trim()||"-","Can we share it?":$("winOk").value});
+    st.className="status ok";st.textContent="Sent! We'll be in touch before we share anything.";$("winWhat").value="";$("winLink").value="";btn.disabled=false;toast("Congratulations, and thank you for telling us.")}
+  catch(e){btn.disabled=false;st.className="status err";
+    st.innerHTML=e.message==="preview"?"This is a preview copy: wins are only sent from dereeafsociety.com.":`It didn't go through. <a href="mailto:dc.afsoc@acg.edu?subject=${encodeURIComponent("A win to celebrate · "+w.name)}&body=${encodeURIComponent(what)}">Email it instead</a>.`}
+});
+
+/* ---------- small things ---------- */
+let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2600)}
+const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"}):null;
+document.querySelectorAll(".reveal").forEach(el=>io?io.observe(el):el.classList.add("in"));
+if(P&&history.replaceState){/* keep the link in the address bar so it can be bookmarked */}
+})();
+</script>
+<script data-goatcounter="https://dereeafsociety.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
