@@ -101,6 +101,21 @@ section.stone{background:var(--stone)}
 .submit textarea{flex:1 1 100%;min-height:80px;border:1px solid var(--rule);padding:14px;font:inherit;font-size:.95rem;resize:vertical;background:#fff}
 .status{font-size:.95rem}
 .status.ok{color:#2f6b3c}.status.err{color:#9b3b2a}
+.profile{margin-top:28px;background:#fff;border:1px solid var(--rule);padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.profile .tag{font:600 .7rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.profile h3{margin-bottom:10px}
+.profile .info{font-size:.95rem;color:var(--muted);margin-bottom:16px}
+.profile input[type=url]{width:100%;border:1px solid var(--rule);padding:13px 14px;font:inherit;font-size:.95rem;background:#fff;color:var(--text)}
+.profile input[type=url].bad{border-color:#9b3b2a}
+.tips{list-style:none;padding:0;margin:0 0 18px;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:.9rem}
+.tips li{display:flex;gap:8px}.tips li:before{content:"✓";color:var(--gold);font-weight:700}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:.9rem;cursor:pointer}
+.consent input{margin-top:4px;accent-color:var(--navy)}
+.photo-demo{display:flex;gap:18px;align-items:center;margin-bottom:18px}
+.photo-demo .frame{width:72px;height:90px;flex:none;background:linear-gradient(180deg,#e9e6df,#d9d4c9);position:relative;overflow:hidden;border:1px solid var(--rule)}
+.photo-demo .frame:before{content:"";position:absolute;left:50%;top:16px;width:30px;height:34px;border-radius:50%;background:#b9b2a4;transform:translateX(-50%)}
+.photo-demo .frame:after{content:"";position:absolute;left:50%;bottom:-18px;width:62px;height:44px;border-radius:50%;background:#b9b2a4;transform:translateX(-50%)}
+.photo-demo p{font-size:.9rem;margin:0}
 .done{background:var(--navy);color:#fff;padding:36px;display:none;animation:in .5s ease both}
 .done h3{color:#fff}.done p{color:rgba(255,255,255,.8);margin:10px 0 0}
 .done.on{display:block}
@@ -220,7 +235,7 @@ footer nav{display:flex;gap:20px;flex-wrap:wrap}
 @media (max-width:900px){
  section{padding:72px 0}
  .hero{padding:72px 0 64px}
- .hero .wrap,.letter,.desk-intro,.role,.share,.meets{grid-template-columns:1fr;gap:36px}
+ .hero .wrap,.letter,.desk-intro,.role,.share,.meets,.profile{grid-template-columns:1fr;gap:36px}
  .count{border-left:0;border-top:1px solid rgba(255,255,255,.18);padding:28px 0 0}
  .letter .photo{max-width:320px}
  .how{grid-template-columns:1fr 1fr}
@@ -233,7 +248,8 @@ footer nav{display:flex;gap:20px;flex-wrap:wrap}
 @media (max-width:560px){
  .wrap{padding:0 20px}
  body{font-size:16px}
- .meet{padding:22px 18px}
+ .meet,.profile{padding:22px 18px}
+ .tips{grid-template-columns:1fr}
  .how,.perks,.vgrid{grid-template-columns:1fr}
  .people{grid-template-columns:1fr 1fr;gap:10px}.person{padding:18px 14px}.person b{font-size:.92rem}.av{width:44px;height:44px;font-size:1.05rem}
  .trow{grid-template-columns:1fr;gap:6px}
@@ -289,8 +305,8 @@ footer nav{display:flex;gap:20px;flex-wrap:wrap}
 <section class="stone" id="dates">
   <div class="wrap">
     <div class="poll-head">
-      <div><p class="eyebrow">Your first move · one minute</p><h2>Two dates to find together</h2>
-      <p class="lead">Tap the days you could make, then the times. Pick as many as work for you: the more you tick, the easier it is to find a time for everyone.</p></div>
+      <div><p class="eyebrow">Your first move · two minutes</p><h2>Two dates, and you on our website</h2>
+      <p class="lead">Tap the days you could make, then the times: the more you tick, the easier it is to find a time for everyone. Then add your LinkedIn and send us a photo, so we can add you to the Desks page.</p></div>
     </div>
     <div id="pollWrap">
       <div class="meets">
@@ -313,13 +329,30 @@ footer nav{display:flex;gap:20px;flex-wrap:wrap}
           <label class="none"><input type="checkbox" id="none2"> None of these days work for me</label>
         </div>
       </div>
+      <div class="profile">
+        <div>
+          <div class="tag">3 · Your profile on dereeafsociety.com</div>
+          <h3>Your LinkedIn</h3>
+          <p class="info">We'll link your name on the Desks page to your profile, and tag you when we post about your work.</p>
+          <input type="url" id="liUrl" inputmode="url" autocomplete="url" placeholder="https://www.linkedin.com/in/your-name">
+          <p class="hint">On LinkedIn: open your profile → <b>Share</b>, or copy the address from the browser bar.</p>
+          <label class="consent"><input type="checkbox" id="consent"> <span>Show my name, role, photo and LinkedIn on the Society's website and social media.</span></label>
+        </div>
+        <div>
+          <h3>Your photo</h3>
+          <div class="photo-demo"><div class="frame" aria-hidden="true"></div><p>A close-up, professional photo: head and shoulders, portrait (taller than wide). It goes on the Desks page next to your name, in the same style as the board's photos.</p></div>
+          <ul class="tips"><li>Face and shoulders fill the frame</li><li>Plain or blurred background</li><li>Good light on your face</li><li>Smart or smart-casual</li><li>No sunglasses, no group shots</li><li>The original file, not a screenshot</li></ul>
+          <a class="btn ghost" id="photoMail" href="mailto:dc.afsoc@acg.edu">Email us your photo</a>
+          <p class="hint">Opens an email to dc.afsoc@acg.edu with the subject filled in: attach your photo and send. From a phone, attach it at "Actual size".</p>
+        </div>
+      </div>
       <div class="submit">
         <textarea id="pollNote" placeholder="Anything we should know? (optional, e.g. 'I'm abroad until 10 Jan' or 'Fridays are best')"></textarea>
-        <button class="btn" id="pollSend" type="button">Send my availability</button>
+        <button class="btn" id="pollSend" type="button">Send my dates and LinkedIn</button>
         <span class="status" id="pollStatus" role="status"></span>
       </div>
     </div>
-    <div class="done" id="pollDone"><h3>Thank you. You're in.</h3><p>We'll pick the times that work for the most people and send both dates to everyone by email. Changed your mind? <a href="#dates" id="pollAgain" style="color:var(--gold-l)">Send it again</a>: we'll use your latest answer.</p></div>
+    <div class="done" id="pollDone"><h3>Thank you. You're in.</h3><p>We'll pick the times that work for the most people and send both dates to everyone by email. Haven't sent your photo yet? <a href="#" id="photoMail2" style="color:var(--gold-l)">Email it to us</a>. Changed your mind? <a href="#dates" id="pollAgain" style="color:var(--gold-l)">Send it again</a>: we'll use your latest answer.</p></div>
   </div>
 </section>
 
@@ -563,7 +596,8 @@ $("roleLead").textContent=P?roleLead:"Open your personal link to see your role."
 $("roleList").innerHTML=P?roleItems.map(x=>`<li><span>${esc(x)}</span></li>`).join(""):"";
 
 const FIRSTS=[
- ["poll",`Send your availability for the two meetings <a href="#dates">above</a>`],
+ ["poll",`Send your dates and your LinkedIn <a href="#dates">above</a>`],
+ ["photo",`Email us a close-up photo for the website (<a href="#dates">how</a>)`],
  ["li",`Add your role to LinkedIn (<a href="#wins">copy your title</a>)`],
  ["hub",`Join the members' WhatsApp group, the A&amp;F Members Hub: <a href="https://chat.whatsapp.com/E3syHI8lJII8wjSPaaE7LC" target="_blank" rel="noopener">join here</a>`],
  ["ig",`Follow us on <a href="https://www.instagram.com/deree_afsociety" target="_blank" rel="noopener">Instagram</a> and <a href="https://www.linkedin.com/company/accounting-finance-society" target="_blank" rel="noopener">LinkedIn</a>`],
@@ -575,7 +609,7 @@ const KEY="afWelcomeChecks";
 let checks={};try{checks=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
 function saveChecks(){try{localStorage.setItem(KEY,JSON.stringify(checks))}catch(e){}updateReady()}
 $("firsts").innerHTML=FIRSTS.map(([k,t])=>`<label class="${checks[k]?"on":""}"><input type="checkbox" data-k="${k}" ${checks[k]?"checked":""}><span>${t}</span></label>`).join("");
-$("firsts").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;checks[k]=e.target.checked;e.target.closest("label").classList.toggle("on",e.target.checked);saveChecks();if(e.target.checked&&Object.values(checks).filter(Boolean).length===FIRSTS.length)toast("All six done. You're ready for January.")});
+$("firsts").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;checks[k]=e.target.checked;e.target.closest("label").classList.toggle("on",e.target.checked);saveChecks();if(e.target.checked&&FIRSTS.every(([k])=>checks[k]))toast("All done. You're ready for January.")});
 function setCheck(k){if(checks[k])return;checks[k]=true;const i=document.querySelector(`#firsts input[data-k="${k}"]`);if(i){i.checked=true;i.closest("label").classList.add("on")}saveChecks()}
 function updateReady(){const n=FIRSTS.filter(([k])=>checks[k]).length;$("readyTxt").textContent=`Ready ${n}/${FIRSTS.length}`;$("readyBar").style.width=(n/FIRSTS.length*100)+"%"}
 updateReady();
@@ -641,18 +675,25 @@ const who=()=>P?{name:P.f,role:P.r,desk:D.name}:{name:"(no personal link)",role:
 $("pollSend").addEventListener("click",async()=>{
   const a=summarise(1,M1),b=summarise(2,M2),st=$("pollStatus");
   if(!a||!b){st.className="status err";st.textContent=!a&&!b?"Tick at least one day for each meeting, or 'None of these days'.":!a?"Tick at least one day for the Teams kick-off (or 'None of these days').":"Tick at least one day for the meet-up (or 'None of these days').";return}
+  let li=$("liUrl").value.trim();
+  if(li&&!/^https?:\/\//i.test(li))li="https://"+li;
+  if(!/linkedin\.com\/(in|pub)\/[^\s\/]+/i.test(li)){st.className="status err";st.textContent="Add the link to your LinkedIn profile (it looks like linkedin.com/in/your-name).";$("liUrl").classList.add("bad");$("liUrl").focus();return}
+  $("liUrl").classList.remove("bad");
+  if(!$("consent").checked){st.className="status err";st.textContent="Tick the box to let us show your profile on the website.";$("consent").focus();return}
   const btn=$("pollSend");btn.disabled=true;st.className="status";st.textContent="Sending…";
   const w=who();
   try{
-    await send({subject:`Desk meetings: availability · ${w.name} (${w.desk})`,Name:w.name,Role:w.role,Desk:w.desk,"1. Teams kick-off (4–13 Jan)":a,"2. All-Desks meet-up (14–22 Jan)":b,Note:$("pollNote").value.trim()||"-",Data:JSON.stringify({n:w.name,d:desk,k:sel[1],m:sel[2],x1:$("none1").checked,x2:$("none2").checked})});
+    await send({subject:`Desk meetings: availability · ${w.name} (${w.desk})`,Name:w.name,Role:w.role,Desk:w.desk,"1. Teams kick-off (4–13 Jan)":a,"2. All-Desks meet-up (14–22 Jan)":b,LinkedIn:li,"OK to show on website":"Yes",Note:$("pollNote").value.trim()||"-",Data:JSON.stringify({n:w.name,d:desk,k:sel[1],m:sel[2],x1:$("none1").checked,x2:$("none2").checked,li})});
     try{localStorage.setItem("afWelcomePollSent","1")}catch(e){}
     setCheck("poll");$("pollWrap").hidden=true;$("pollDone").classList.add("on");toast("Sent. Thank you!");
   }catch(e){
     btn.disabled=false;st.className="status err";
-    const body=encodeURIComponent(`Name: ${w.name}\nDesk: ${w.desk}\n\n1. Teams kick-off: ${a}\n2. All-Desks meet-up: ${b}\nNote: ${$("pollNote").value.trim()}`);
+    const body=encodeURIComponent(`Name: ${w.name}\nDesk: ${w.desk}\n\n1. Teams kick-off: ${a}\n2. All-Desks meet-up: ${b}\nLinkedIn: ${li}\nNote: ${$("pollNote").value.trim()}`);
     st.innerHTML=e.message==="preview"?"This is a preview copy: answers are only sent from dereeafsociety.com.":`It didn't go through. <a href="mailto:dc.afsoc@acg.edu?subject=${encodeURIComponent("Desk meetings: availability · "+w.name)}&body=${body}">Email your answers instead</a>.`;
   }
 });
+(function(){const w=who();const href=`mailto:dc.afsoc@acg.edu?subject=${encodeURIComponent("Desk photo · "+w.name+(w.desk?" ("+w.desk+")":""))}&body=${encodeURIComponent("Hi,\n\nHere is my photo for the Desks page (attached).\n\n"+w.name+(w.role?"\n"+w.role+", "+w.desk:""))}`;
+  ["photoMail","photoMail2"].forEach(id=>{const a=$(id);if(!a)return;a.href=href;a.addEventListener("click",()=>setCheck("photo"))})})();
 $("pollAgain").addEventListener("click",e=>{e.preventDefault();$("pollDone").classList.remove("on");$("pollWrap").hidden=false;$("pollSend").disabled=false;$("pollStatus").textContent="";$("dates").scrollIntoView()});
 try{if(localStorage.getItem("afWelcomePollSent")){$("pollWrap").hidden=true;$("pollDone").classList.add("on")}}catch(e){}
 
