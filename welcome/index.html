@@ -458,14 +458,24 @@ footer nav{display:flex;gap:20px;flex-wrap:wrap}
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-(function(){
+(async function(){
 "use strict";
-/* ---------- personal data from the link (#p=...) : nothing personal is stored on the website ---------- */
+/* ---------- personal data: #k=CODE opens an encrypted entry in p.json (names are never stored in plain text on the site); #p=... is the older long-link format ---------- */
 function decode(s){try{s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";const bin=atob(s);const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return JSON.parse(new TextDecoder().decode(bytes))}catch(e){return null}}
+function b64bytes(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";const bin=atob(s);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u}
+async function openCode(code){try{
+  const enc=new TextEncoder(),hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+  const id=hex(await crypto.subtle.digest("SHA-256",enc.encode("id:"+code))).slice(0,16);
+  const data=await (await fetch("p.json",{cache:"no-cache"})).json();if(!data[id])return null;
+  const raw=b64bytes(data[id]),key=await crypto.subtle.importKey("raw",await crypto.subtle.digest("SHA-256",enc.encode("key:"+code)),"AES-GCM",false,["decrypt"]);
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:raw.slice(0,12)},key,raw.slice(12));
+  return JSON.parse(new TextDecoder().decode(pt))}catch(e){return null}}
+const hashK=(location.hash.match(/[#&]k=([A-Za-z0-9]+)/)||[])[1];
 const hashP=(location.hash.match(/[#&]p=([^&]+)/)||[])[1];
-let P=hashP?decode(hashP):null;
-if(P){try{localStorage.setItem("afWelcomeP",hashP)}catch(e){}}
-else{try{const s=localStorage.getItem("afWelcomeP");if(s)P=decode(s)}catch(e){}}
+let P=null;
+if(hashK){P=await openCode(hashK);if(P){try{localStorage.setItem("afWelcomeK",hashK)}catch(e){}}}
+if(!P&&hashP){P=decode(hashP);if(P){try{localStorage.setItem("afWelcomeP",hashP)}catch(e){}}}
+if(!P){try{const k=localStorage.getItem("afWelcomeK");if(k)P=await openCode(k);if(!P){const s=localStorage.getItem("afWelcomeP");if(s)P=decode(s)}}catch(e){}}
 /* P = {f: full name, r: role, d: "r"|"e", h: 1 if Head, t: {r:[[name,role],...], e:[[name,role],...]}} */
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
