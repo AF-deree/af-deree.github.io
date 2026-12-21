@@ -4480,7 +4480,7 @@ window.AFPlanner={markup,mount};
 (function(){
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const ext = 'target="_blank" rel="noopener"';
-  const VIEWS = ["home","about","events","partners","join","desks","planner","markets","research"];
+  const VIEWS = ["home","about","events","partners","join","desks","planner","markets","research","play"];
   const TOPICS = [["Speak at an event","Speaker enquiry"],["Host a company visit","Company visit enquiry"],["Sponsor the Society","Sponsorship enquiry"],["Recruit our members","Recruitment enquiry"],["Something else","Enquiry"]];
   const ROMAN = ["I","II","III","IV","V","VI"];
   let D=null, year=0, etype="All", topic=0, cardName="";
@@ -4996,7 +4996,18 @@ window.AFPlanner={markup,mount};
   }
 
   const planner=()=>window.AFPlanner?window.AFPlanner.markup():`<div class="wrap err">The Degree Planner could not load. Refresh the page.</div>`;
-  const R={home,about,events,partners,join,desks,planner,markets,research};
+  /* #play (unlisted): its code and styles live in play/ and load only when the page opens */
+  const play=()=>`<div id="playBox" class="wrap err" style="min-height:70vh">Loading…</div>`;
+  let playJs=null;
+  function playLoad(){
+    if(!playJs) playJs=new Promise((ok,no)=>{
+      const c=document.createElement("link"),j=document.createElement("script"); c.rel="stylesheet"; c.href="play/play.css?v=1"; j.src="play/play.js?v=1";
+      let n=0; const one=()=>{if(++n===2)ok()}; c.onload=one; j.onload=one; c.onerror=j.onerror=no; document.head.append(c,j);
+    });
+    playJs.then(()=>{const b=document.getElementById("playBox"); if(!b) return; b.outerHTML=window.AFPlay.markup(); window.AFPlay.mount(D.society);})
+      .catch(()=>{playJs=null;const b=document.getElementById("playBox"); if(b) b.textContent="This page could not load. Refresh to try again.";});
+  }
+  const R={home,about,events,partners,join,desks,planner,markets,research,play};
   function show(){
     const h=location.hash.slice(1).split("/")[0];const v=VIEWS.includes(h)?h:"home";
     document.getElementById("app").innerHTML=`<div class="view">${R[v]()}</div>`;
@@ -5005,6 +5016,7 @@ window.AFPlanner={markup,mount};
     window.scrollTo(0,0); wire(); startFilm(); hdr();
     if(v==="planner"&&window.AFPlanner) window.AFPlanner.mount();
     if(v==="research"){rsLoad();rsWire();}
+    if(v==="play") playLoad();
   }
   function wire(){
     roll();
