@@ -94,8 +94,8 @@ const MIN=()=>$("#small").checked?5:1;
 const fmt=n=>n>0&&n<MIN()?"<"+MIN():(n||0).toLocaleString("en-GB");
 const pct=(a,b)=>b?Math.round(100*a/b)+"%":"–";
 const cname=c=>IDX.courses[c]||"";
-const ccode=c=>c.replace(/^([A-Z]+)(\d+)$/,"$1 $2");
-const pname=p=>IDX.progs[p]||({minfin:"Finance (minor)",minafm:"Accounting & Financial Management (minor)",fin:"Finance",af:"Accounting & Finance"}[p])||p||"Unknown";
+const ccode=c=>String(c??"").replace(/^([A-Z]+)(\d+)$/,"$1 $2");
+const pname=p=>String(IDX.progs[p]||({minfin:"Finance (minor)",minafm:"Accounting & Financial Management (minor)",fin:"Finance",af:"Accounting & Finance"}[p])||p||"Unknown");
 const TERMS=["Spring","Summer I","Summer II","Fall"];
 const tname=k=>{const m=/^(\d{4})-(\d)$/.exec(k||"");if(!m)return k==="unclear"?"Can't tell yet":k;const y=+m[1],q=+m[2];return `${TERMS[q]} ${y}`};
 const sortE=o=>Object.entries(o||{}).sort((a,b)=>b[1]-a[1]);
@@ -104,11 +104,11 @@ function mergeAgg(a,b){const o={n:a.n+b.n};for(const k of Object.keys(a)){if(k==
 function add(a,b){const o={...a};for(const [k,v] of Object.entries(b||{}))o[k]=(o[k]||0)+v;return o}
 const agg=()=>{const ds=$("#ds").value;return ds==="both"?mergeAgg(DATA.students,DATA.anonymous):DATA[ds]};
 
-function barTable(rows,{cols,max,id,lite}){ // rows: [[cells...], value]
+function barTable(rows,{cols,max,id,lite}){ // rows: [[cells...], value]. Cells are plain text: they are escaped here, never pass HTML
   if(!rows.length)return `<p class="empty">No data yet.</p>`;
   const m=max||Math.max(...rows.map(r=>r[1]));
   return `<div class="scroll"><table data-csv="${id}"><thead><tr>${cols.map((c,i)=>`<th${i===cols.length-1?' class="num"':''}>${c}</th>`).join("")}<th class="barcell" aria-hidden="true"></th></tr></thead><tbody>${
-    rows.map(([cells,v])=>`<tr title="${esc(cells.map(c=>String(c).replace(/<[^>]+>/g,"")).join(" · "))}: ${v}">${cells.map((c,i)=>`<td${i===0&&/^[A-Z]+ \d/.test(c)?' class="code"':''}>${c}</td>`).join("")}<td class="num">${fmt(v)}</td><td class="barcell"><div class="bar${lite?" lite":""}" style="width:${v<MIN()||!v?0:Math.max(1,100*v/m)}%"></div></td></tr>`).join("")}</tbody></table></div>`}
+    rows.map(([cells,v])=>`<tr title="${esc(cells.join(" · "))}: ${esc(v)}">${cells.map((c,i)=>`<td${i===0&&/^[A-Z]+ \d/.test(c)?' class="code"':''}>${esc(c)}</td>`).join("")}<td class="num">${fmt(v)}</td><td class="barcell"><div class="bar${lite?" lite":""}" style="width:${v<MIN()||!v?0:Math.max(1,100*v/m)}%"></div></td></tr>`).join("")}</tbody></table></div>`}
 const keep=e=>e[1]>=MIN();
 function card(id,title,sub,body,extra=""){return `<section class="card" id="${id}"><div class="head"><div><h2>${title}</h2>${sub?`<p class="sub">${sub}</p>`:""}</div><div class="tools">${extra}<button type="button" data-csv-btn="${id}">CSV</button></div></div>${body}</section>`}
 
@@ -123,8 +123,8 @@ function render(){
     <div class="tile"><div class="k">Built a plan</div><div class="v">${pct(F.plan,F.visits)}</div><div class="s">${pct(F.output,F.visits)} exported, saved or shared</div></div></div>`;
   // daily
   const dd=Object.keys(D.daily).sort();const dm=Math.max(1,...Object.values(D.daily));
-  h+=card("daily","Visits per day","Each bar is one day. Hover for the count.",dd.length?`<div class="cols" role="img" aria-label="Visits per day">${dd.map(k=>`<div style="height:${100*D.daily[k]/dm}%" title="${k}: ${D.daily[k]} visits"></div>`).join("")}</div><div class="axis"><span>${dd[0]}</span><span>${dd[dd.length-1]}</span></div>
-    <table data-csv="daily" hidden><thead><tr><th>Day</th><th>Visits</th></tr></thead><tbody>${dd.map(k=>`<tr><td>${k}</td><td>${D.daily[k]}</td></tr>`).join("")}</tbody></table>`:`<p class="empty">No data yet.</p>`);
+  h+=card("daily","Visits per day","Each bar is one day. Hover for the count.",dd.length?`<div class="cols" role="img" aria-label="Visits per day">${dd.map(k=>`<div style="height:${100*D.daily[k]/dm}%" title="${esc(k)}: ${D.daily[k]} visits"></div>`).join("")}</div><div class="axis"><span>${esc(dd[0])}</span><span>${esc(dd[dd.length-1])}</span></div>
+    <table data-csv="daily" hidden><thead><tr><th>Day</th><th>Visits</th></tr></thead><tbody>${dd.map(k=>`<tr><td>${esc(k)}</td><td>${D.daily[k]}</td></tr>`).join("")}</tbody></table>`:`<p class="empty">No data yet.</p>`);
   // funnel + channels
   const fr=[["Opened the planner",F.visits],["Ticked a course",F.ticked],["Opened My plan",F.plan],["Exported, saved or shared",F.output],["Signed up",F.signup]].map(([a,v])=>[[a],v]);
   const ch=sortE(D.channels).map(([k,c])=>`<tr><td>${esc(k)}</td><td class="num">${fmt(c.visits)}</td><td class="num">${pct(c.ticked,c.visits)}</td><td class="num">${pct(c.plan,c.visits)}</td><td class="num">${pct(c.output,c.visits)}</td><td class="num">${pct(c.timetable,c.visits)}</td><td class="num">${fmt(c.signup)}</td></tr>`).join("");
@@ -132,8 +132,8 @@ function render(){
     ${card("channels","Where visits come from","Add <b>?src=instagram-story</b> (or any name) to links you share to tell them apart. Shares from other sites show as ref:site.",
       ch?`<div class="scroll"><table data-csv="channels"><thead><tr><th>Source</th><th class="num">Visits</th><th class="num">Ticked</th><th class="num">Plan</th><th class="num">Output</th><th class="num">Timetable</th><th class="num">Sign-ups</th></tr></thead><tbody>${ch}</tbody></table></div>`:`<p class="empty">No data yet.</p>`)}</div>`;
   // schools & programmes
-  const sch=sortE(D.schoolVisits).filter(keep).map(([k,v])=>[[esc(k||"Not chosen yet")],v]);
-  const pv=sortE(D.progVisits).filter(e=>e[0]).filter(keep).map(([k,v])=>[[esc(pname(k)),esc(IDX.school[k]||"")],v]);
+  const sch=sortE(D.schoolVisits).filter(keep).map(([k,v])=>[[k||"Not chosen yet"],v]);
+  const pv=sortE(D.progVisits).filter(e=>e[0]).filter(keep).map(([k,v])=>[[pname(k),IDX.school[k]||""],v]);
   h+=`<div class="grid2">${card("schools","Visits by school","Is the Arts and Science push working?",barTable(sch,{cols:["School","Visits"],id:"schools"}))}
     ${card("progs","Visits by programme","The programme each visit ended on.",barTable(pv,{cols:["Programme","School","Visits"],id:"progs"}))}</div>`;
   // demand
@@ -142,33 +142,33 @@ function render(){
   const nextTerms=[...new Set(Object.keys(A.next).map(k=>k.split("|")[0]))].sort();
   const allTerms=[...new Set(Object.keys(A.terms).map(k=>k.split("|")[0]))].sort();
   const curT=ui.term&&allTerms.includes(ui.term)?ui.term:(nextTerms[0]||allTerms[0]||"");
-  const termRows=sortE(A.terms).filter(([k])=>k.startsWith(curT+"|")).filter(keep).map(([k,v])=>{const c=k.split("|")[1];return[[ccode(c),esc(cname(c))],v]});
-  const needRows=sortE(A.need).filter(keep).slice(0,80).map(([c,v])=>[[ccode(c),esc(cname(c))],v]);
+  const termRows=sortE(A.terms).filter(([k])=>k.startsWith(curT+"|")).filter(keep).map(([k,v])=>{const c=k.split("|")[1];return[[ccode(c),cname(c)],v]});
+  const needRows=sortE(A.need).filter(keep).slice(0,80).map(([c,v])=>[[ccode(c),cname(c)],v]);
   h+=`<div class="grid2">${card("term","Planned for a term","How many plans put each course in that term: a seat forecast.",barTable(termRows,{cols:["Course","Title","Plans"],id:"term"}),
-      allTerms.length?`<select id="termSel" aria-label="Term">${allTerms.map(t=>`<option value="${t}" ${t===curT?"selected":""}>${tname(t)}</option>`).join("")}</select>`:"")}
+      allTerms.length?`<select id="termSel" aria-label="Term">${allTerms.map(t=>`<option value="${esc(t)}" ${t===curT?"selected":""}>${esc(tname(t))}</option>`).join("")}</select>`:"")}
     ${card("need","Still needed","Required courses not yet done, across all plans.",barTable(needRows,{cols:["Course","Title","Plans"],id:"need",lite:1}))}</div>`;
-  const lk=sortE(A.blockers||A.locked).filter(keep).slice(0,40).map(([c,v])=>[[ccode(c),esc(cname(c))],v]);
+  const lk=sortE(A.blockers||A.locked).filter(keep).slice(0,40).map(([c,v])=>[[ccode(c),cname(c)],v]);
   const fin={};Object.entries(A.finish).forEach(([k,v])=>{const [p,t]=k.split("|");(fin[p]=fin[p]||{})[t]=v});
   const finRows=Object.entries(fin).filter(([,o])=>Object.values(o).reduce((a,b)=>a+b,0)>=MIN()).sort((a,b)=>pname(a[0]).localeCompare(pname(b[0])))
-    .map(([p,o])=>`<tr><td>${esc(pname(p))}</td><td>${Object.entries(o).sort().map(([t,v])=>`${tname(t)}: ${fmt(v)}`).join(" · ")}</td></tr>`).join("");
+    .map(([p,o])=>`<tr><td>${esc(pname(p))}</td><td>${Object.entries(o).sort().map(([t,v])=>`${esc(tname(t))}: ${fmt(v)}`).join(" · ")}</td></tr>`).join("");
   h+=`<div class="grid2">${card("locked","Bottlenecks","Prerequisites that are holding students back: how many plans have at least one required course waiting on each one. Offering these more often unblocks the most students.",barTable(lk,{cols:["Prerequisite","Title","Plans held back"],id:"locked",lite:1}))}
     ${card("finish","Projected finish","When each programme's plans end, at the load students chose.",finRows?`<div class="scroll"><table data-csv="finish"><thead><tr><th>Programme</th><th>Projected last term</th></tr></thead><tbody>${finRows}</tbody></table></div>`:`<p class="empty">No data yet.</p>`)}</div>`;
   // choices
   const progsWithPicks=[...new Set(Object.keys(A.picks).map(k=>k.split("|")[0]))].sort((a,b)=>pname(a).localeCompare(pname(b)));
   const curP=ui.pp&&progsWithPicks.includes(ui.pp)?ui.pp:progsWithPicks[0]||"";
-  const pk=sortE(A.picks).filter(([k])=>k.startsWith(curP+"|")).filter(keep).map(([k,v])=>{const c=k.split("|")[1];return[[ccode(c),esc(cname(c))],v]});
-  const pairs=sortE(A.pairs).filter(keep).slice(0,40).map(([k,v])=>{const [a,b]=k.split("|");return[[esc(pname(a)),esc(pname(b))],v]});
+  const pk=sortE(A.picks).filter(([k])=>k.startsWith(curP+"|")).filter(keep).map(([k,v])=>{const c=k.split("|")[1];return[[ccode(c),cname(c)],v]});
+  const pairs=sortE(A.pairs).filter(keep).slice(0,40).map(([k,v])=>{const [a,b]=k.split("|");return[[pname(a),pname(b)],v]});
   h+=`<div class="grid2">${card("picks","Most chosen options","Courses students ticked inside option groups.",barTable(pk,{cols:["Course","Title","Students"],id:"picks"}),
-      progsWithPicks.length?`<select id="ppSel" aria-label="Programme">${progsWithPicks.map(p=>`<option value="${p}" ${p===curP?"selected":""}>${esc(pname(p))}</option>`).join("")}</select>`:"")}
+      progsWithPicks.length?`<select id="ppSel" aria-label="Programme">${progsWithPicks.map(p=>`<option value="${esc(p)}" ${p===curP?"selected":""}>${esc(pname(p))}</option>`).join("")}</select>`:"")}
     ${card("pairs","Majors and minors together","Students with courses ticked in both.",barTable(pairs,{cols:["Major","Minor","Students"],id:"pairs"}))}</div>`;
-  const wi=sortE(add(D.whatif,{})).filter(keep).slice(0,40).map(([k,v])=>{const [a,b]=k.split("→");return[[esc(pname(a)),esc(pname(b)),D.adopt[k]?fmt(D.adopt[k]):"0"],v]});
-  const ft=sortE(D.features).map(([k,v])=>[[esc(FEAT[k]||k)],v]);
+  const wi=sortE(add(D.whatif,{})).filter(keep).slice(0,40).map(([k,v])=>{const [a,b]=k.split("→");return[[pname(a),pname(b),D.adopt[k]?fmt(D.adopt[k]):"0"],v]});
+  const ft=sortE(D.features).map(([k,v])=>[[FEAT[k]||k],v]);
   h+=`<div class="grid2">${card("whatif","What-if switches","Students checking how their credits would count in another programme: an early sign of interest in switching.",barTable(wi,{cols:["From","To","Switched","Checks"],id:"whatif"}))}
     ${card("features","Features used","Visits that used each feature at least once.",barTable(ft,{cols:["Feature","Visits"],id:"features",lite:1}))}</div>`;
   // timetable
   const tt=A.tt,dayN={M:"Mon",T:"Tue",W:"Wed",R:"Thu",F:"Fri"};
   const days=Object.entries(tt.days).filter(([k])=>/2$/.test(k)).map(([k,v])=>[[`${dayN[k[0]]} off`],v]).sort((a,b)=>b[1]-a[1]);
-  const prof=sortE(tt.prof).filter(keep).slice(0,40).map(([k,v])=>{const [c,p]=k.split("|");return[[ccode(c),esc(p)],v]});
+  const prof=sortE(tt.prof).filter(keep).slice(0,40).map(([k,v])=>{const [c,p]=k.split("|");return[[ccode(c),p],v]});
   h+=`<div class="grid2">${card("ttprefs","Timetable preferences",`${tt.n} timetables. ${tt.n?pct(tt.gaps,tt.n)+" asked for no long gaps.":""} Start and end times: ${topList(tt.from)} / ${topList(tt.to)}.`,barTable(days.filter(r=>r[1]>=MIN()),{cols:["Day","Timetables"],id:"ttprefs"}))}
     ${card("prof","Professor requests","For you only: don't publish professor-level numbers.",barTable(prof,{cols:["Course","Professor","Requests"],id:"prof",lite:1}))}</div>`;
   h+=`<p class="note">Generated ${new Date(D.generated).toLocaleString("en-GB")}. Visits are counted without cookies; opted-in students carry a random id with no name or email. Groups under 5 are hidden while the box at the top is ticked: keep it ticked for anything you share outside the board.</p>`;
@@ -177,13 +177,15 @@ function render(){
 const FEAT={export_pdf:"Downloaded the plan (PDF)",export_png:"Downloaded the plan (image)",export_backup:"Saved a backup",export_txt:"Downloaded the plan (text)",plan_save:"Saved a plan",plan_edit:"Edited the plan",plan_settings:"Changed load or summers",
   share:"Opened sharing",share_send:"Shared a link",share_import:"Copied a shared plan",copy_summary:"Copied the advisor summary",signup:"Signed up",tt_build:"Built a timetable",tt_add:"Added a course to the timetable",
   tt_from_plan:"Filled the timetable from the plan",tt_prof:"Chose a professor",tt_calendar:"Added the timetable to a calendar",tt_copy:"Copied section codes"};
-function topList(o){const e=sortE(o).filter(x=>x[0]!=="-").slice(0,3);return e.length?e.map(([k,v])=>`${k} (${fmt(v)})`).join(", "):"none set"}
+function topList(o){const e=sortE(o).filter(x=>x[0]!=="-").slice(0,3);return e.length?e.map(([k,v])=>`${esc(k)} (${fmt(v)})`).join(", "):"none set"}
 const ui={};
+// The statistics address is public, so treat what it returns as untrusted: every value must be a number (names are escaped where shown)
+const clean=(o,k)=>o&&typeof o==="object"?(Object.keys(o).forEach(x=>{o[x]=clean(o[x],x)}),o):typeof o==="string"&&k!=="generated"?(Number(o)||0):o;
 async function load(fresh){
   const url=$("#url")?.value.trim()||ss("ins-url"),key=$("#key")?.value.trim()||ss("ins-key");
   if(!url||!key){return}
   try{const r=await fetch(`${url}?key=${encodeURIComponent(key)}&days=${$("#days").value}${fresh?"&fresh=1":""}`);const d=await r.json();
-    if(d.error){throw new Error("key")}DATA=d;ss("ins-url",url);ss("ins-key",key);$("#ctl").hidden=false;render()}
+    if(d.error){throw new Error("key")}DATA=clean(d);ss("ins-url",url);ss("ins-key",key);$("#ctl").hidden=false;render()}
   catch(e){const g=$("#gerr");if(g)g.textContent=e.message==="key"?"That key doesn't match.":"Couldn't reach the statistics address.";else alert("Couldn't refresh. Check your connection.")}
 }
 document.addEventListener("click",e=>{
@@ -191,7 +193,7 @@ document.addEventListener("click",e=>{
   if(e.target.id==="refresh")load(true);
   if(e.target.id==="lock"){ss("ins-key",null);location.reload()}
   const b=e.target.closest("[data-csv-btn]");if(b){const t=document.querySelector(`#${b.dataset.csvBtn} table[data-csv]`);if(!t)return;
-    const rows=[...t.querySelectorAll("tr")].map(r=>[...r.children].filter(c=>!c.classList.contains("barcell")).map(c=>`"${c.textContent.replace(/"/g,'""')}"`).join(","));
+    const rows=[...t.querySelectorAll("tr")].map(r=>[...r.children].filter(c=>!c.classList.contains("barcell")).map(c=>`"${c.textContent.replace(/^(?=[=+\-@\t\r])/,"'").replace(/"/g,'""')}"`).join(","));
     const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.join("\n")],{type:"text/csv"}));a.download=`planner-${b.dataset.csvBtn}-${new Date().toISOString().slice(0,10)}.csv`;a.click()}
 });
 document.addEventListener("change",e=>{const id=e.target.id;
