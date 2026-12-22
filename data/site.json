@@ -461,7 +461,7 @@
     "caption": "Deloitte Greece · 2025"
    }
   ],
-  "heritage": "Society of the Year, Deree School of Business & Economics, 2023 and 2024.",
+  "heritage": "Society of the Year 2018, 2023 and 2024.",
   "pillars": [
    {
     "title": "Inside the institutions",
@@ -590,7 +590,7 @@
   ]
  ],
  "pages": {
-  "about": "assets/events/bw26.jpg",
+  "about": "assets/events/deloitte24.jpg",
   "events": "assets/events/forum26-wide.jpg",
   "partners": "assets/events/deloitte24.jpg",
   "join": "assets/events/forum24.jpg"
@@ -653,7 +653,7 @@
    ],
    [
     "Published work",
-    "Reports, posts and videos with your name on them."
+    "Reports, posts and events with your name on them."
    ],
    [
     "A Society certificate",
@@ -713,6 +713,98 @@
     "What happens after I apply?",
     "We contact shortlisted applicants for a short chat between 2 and 4 December. The Governing Body decides, and everyone hears back by 8 December."
    ]
+  ],
+  "closed": {
+   "over": "Applications closed",
+   "lead": "Two student teams do the Society's work: one researches, one runs the events.",
+   "next": "Applications for Fall 2027 open in April.",
+   "note": "Every place for Spring 2027 is filled. We'll announce the dates here and on Instagram.",
+   "desks": [
+    [
+     "Research Desk",
+     "Writes the Society's market report on Greece and the US, along with explainers and quizzes on accounting and finance, and checks the numbers behind everything we publish. Roles: Financial Analyst, Accounting Analyst."
+    ],
+    [
+     "Events Desk",
+     "Runs the Society's events from start to finish: speakers, venues, registration, photos and follow-up, including our part in Deree's Business Week. Role: Events Associate."
+    ]
+   ],
+   "faq": [
+    [
+     "Do I need experience?",
+     "For the Events Desk, no. Research roles need some background in accounting or finance, and the form includes a short task."
+    ],
+    [
+     "Who can apply?",
+     "Any current Deree student. Accounting and Finance majors and minors are members automatically, and students from every other major are welcome as associate members."
+    ],
+    [
+     "What happens after I apply?",
+     "We invite shortlisted applicants to a short chat. The Governing Body decides, and everyone hears back by email."
+    ]
+   ]
+  }
+ },
+ "team": {
+  "listed": false,
+  "term": "Spring 2027",
+  "complete": false,
+  "groupPhoto": null,
+  "desks": [
+   {
+    "name": "Research Desk",
+    "does": "Writes the Society's market report on Greece and the US, along with explainers and quizzes on accounting and finance, and checks the numbers behind everything we publish.",
+    "head": null,
+    "members": []
+   },
+   {
+    "name": "Events Desk",
+    "does": "Runs the Society's events from start to finish: speakers, venues, registration, photos and follow-up, including our part in Deree's Business Week.",
+    "head": null,
+    "members": []
+   }
   ]
+ },
+ "about": {
+  "title": "Accounting and finance, seen from the inside",
+  "lead": "Greece's first student accounting and finance society, founded at Deree in 2009.",
+  "photoPos": "50% 70%",
+  "intro": "The Society is run by an elected Governing Body of students, with a Faculty Advisor beside them. Accounting and Finance majors and minors are members automatically, and every other major is welcome.",
+  "chapters": [
+   {
+    "label": "Events",
+    "title": "Close to the profession",
+    "text": [
+     "Members have visited the Athens Stock Exchange, the Bank of Greece and, in 2024, Morgan Stanley in London. Senior professionals come to campus through the year."
+    ],
+    "photo": "assets/events/athex25.jpg",
+    "alt": "Society members at the Athens Stock Exchange",
+    "link": "events",
+    "linkLabel": "See the events"
+   },
+   {
+    "label": "What we build",
+    "title": "Work that students use",
+    "text": [
+     "The Degree Planner covers every Deree major and minor, and builds a semester timetable around your week.",
+     "In January 2027 our Research Desk starts writing about accounting, companies and markets in Greece and the US."
+    ],
+    "photo": "assets/about-planner.jpg",
+    "pos": "50% 0",
+    "alt": "The Degree Planner's course checklist",
+    "link": "planner",
+    "linkLabel": "Open the Degree Planner"
+   }
+  ],
+  "awards": {
+   "label": "Recognition",
+   "title": "Three times Society of the Year",
+   "years": [
+    "2018",
+    "2023",
+    "2024"
+   ]
+  },
+  "advisor": "Associate Professor in the Department of Accounting, Economics & Finance. Advisor to the Society since 2025."
  }
 }
