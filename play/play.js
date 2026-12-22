@@ -1,261 +1,210 @@
 /* The Daily Dividend: the Society's games page (dereeafsociety.com/#play).
-   index.html loads this file only when #play opens. Routes: #play · #play/<game> · #play/<game>/<number> · #play/<game>/archive
+   index.html loads this file only when #play opens. Routes:
+     #play · #play/guess · /connections · /grid · /higher · /termle · /call · /bell · /past
+     #play/<date> and #play/<date>/<game>   a past day, for practice: never saved, never counted
 
-   Safety: every string that comes from a data file goes through esc() before it joins HTML, or through textContent.
-   Privacy: results live in this browser's localStorage ("af-play"). No cookies, no accounts, nothing sent but GoatCounter event names.
-
-   To add a game: add an object to GAMES with the same fields as the two below, publish data/games/p/<id>/<n>.json
-   and list it in data/games/today.json. The hub, archive, streaks, share card, reports and events then work by themselves. */
+   Each day is one file, data/games/p/<date>.json, written by tools/games.py. Nothing here needs editing from day to day.
+   Safety: text from data files only ever goes in as text (h() uses append), never as HTML.
+   Privacy: results live in this browser's localStorage ("af-play"). No cookies, no accounts.
+   Every move is saved in D.g, so a server can replay a day and work out the score itself. */
 (function(){
 "use strict";
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const $=(q,r)=>(r||document).querySelector(q), $$=(q,r)=>[...(r||document).querySelectorAll(q)];
-const SITE="https://dereeafsociety.com/", DIR="data/games/";
-let S=null, T=null, CO=null, cur=null, tick=null, token=0;   // society, today.json, companies, the open game
+const SITE="https://dereeafsociety.com/", DIR="data/games/", $=s=>document.querySelector(s);
+const NAMES=["Guess the Company","Connections","Finance Grid","Higher or Lower","Termle"], CODE=["GTC","CNX","GRD","HLO","TRM"], SLUG=["guess","connections","grid","higher","termle"], MAX=[10,16,12,10,10], EMO=["🟨","🟥","🟦","🟩","🟪"], HEX=["#FFD21F","#E5352B","#1454C8","#12A150","#6E44E6"];
+const DO=["Eight guesses · 1 point less per extra guess","Four groups of four · 4 points less per mistake","Nine cells · 1 point each, 3 more for all nine","1 point per right call, up to 10","Six tries · 2 points less per extra try"];
+const CC={US:"USA",CH:"Switzerland",GB:"UK",IT:"Italy",IE:"Ireland",BE:"Belgium",CY:"Cyprus",FR:"France",FI:"Finland",NL:"Netherlands",GR:"Greece",DE:"Germany",ES:"Spain",LU:"Luxembourg"};
+const SEC={Financials:["Financials","Banks, insurers, funds"],"Technology and media":["Tech","Software, chips, media"],Healthcare:["Health","Pharma, devices"],Consumer:["Consumer","Food, retail, luxury, travel"],Industry:["Industry","Cars, planes, building"],Energy:["Energy","Oil, gas, utilities"]};
+let S=null,T=null,CO=null,BY=null,GRP={},WL=null,P=null,D=null,COLS=null,cur=null,past=null,fx=null,tick=null,token=0,mounted="";
 
-/* ---------- small helpers ---------- */
-const get=u=>fetch(DIR+u,{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(u);return r.json()});
+/* ---------- helpers ---------- */
+const get=(u,t)=>fetch(u,{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(u);return t?r.text():r.json()});
 const unveil=d=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(d),c=>c.charCodeAt(0))));
-const norm=s=>String(s).normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]/g,"");
-const day=d=>{const [y,m,x]=String(d).split("-").map(Number);return new Date(Date.UTC(y,m-1,x)).toLocaleDateString("en-GB",{timeZone:"UTC",day:"numeric",month:"long",year:"numeric"})};
-const plural=(n,w)=>n+" "+w+(n===1?"":"s");
 const athens=()=>new Date().toLocaleDateString("en-CA",{timeZone:"Europe/Athens"});
-const count=(k,ev)=>{if(!T||T.preview)return;try{window.afCount&&window.afCount("games: "+k+" "+ev,true)}catch(e){}};
-function toast(t){$$(".dd-toast").forEach(x=>x.remove());const e=document.createElement("div");e.className="dd-toast";e.setAttribute("role","status");e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2200)}
-function shuffle(list,seed){const a=list.slice();let x=seed*2654435761>>>0||1;const r=()=>{x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;return x/4294967296};for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const isDate=s=>/^\d{4}-\d\d-\d\d$/.test(s||""), addDays=(d,k)=>{const x=new Date(d+"T12:00:00Z");x.setUTCDate(x.getUTCDate()+k);return x.toISOString().slice(0,10)};
+const nice=(d,o)=>new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{timeZone:"UTC",...(o||{weekday:"long",day:"numeric",month:"long"})});
+const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.floor(Math.random()*i--);[a[i],a[j]]=[a[j],a[i]]}return a};
+const sg=n=>(n<0?"−":"+")+Math.abs(n), still=matchMedia("(prefers-reduced-motion:reduce)").matches, cc=c=>CO.cities[c.h][0];
+const say=t=>{const e=$("#ddSay");if(e)e.textContent=t};
+const count=ev=>{if(!T||T.preview||past)return;try{window.afCount&&window.afCount("games: "+ev,true)}catch(e){}};
+/* h("div.box",{id:"x",on:clickHandler},"text",child): classes get the d- prefix, text always goes in as text */
+function h(tag,at,...kids){const [t,...c]=tag.split("."), svg=/^(svg|polyline|line|circle)$/.test(t), e=svg?document.createElementNS("http://www.w3.org/2000/svg",t):document.createElement(t||"div");
+  if(c.length)e.setAttribute("class",c.map(x=>"d-"+x).join(" "));for(const k in at||{}){if(k==="on")e.addEventListener("click",at.on);else if(at[k]!=null&&at[k]!==false)e.setAttribute(k,at[k]===true?"":at[k])}
+  e.append(...kids.flat(9).filter(k=>k!=null&&k!==false));return e}
+const toast=t=>{document.querySelectorAll(".d-toast").forEach(x=>x.remove());const e=h("div.toast",null,t);($(".d-wrap")||document.body).append(e);say(t);setTimeout(()=>e.remove(),1800)};
 
 /* ---------- saved on this phone ---------- */
-let mem={v:1};
-function read(){try{const s=JSON.parse(localStorage.getItem("af-play")||"null");if(s&&s.v===1)mem=s}catch(e){}return mem}
+let mem={v:2,days:{}};
+function read(){try{const s=JSON.parse(localStorage.getItem("af-play")||"null");if(s&&s.v===2&&s.days)mem=s}catch(e){}}
 function write(){try{localStorage.setItem("af-play",JSON.stringify(mem))}catch(e){}}
-const box=id=>{const b=mem[id]=mem[id]||{};b.res=b.res||{};b.prog=b.prog||{};return b};
-/* a result: w won, s score (guesses used, or mistakes made), t played on its own day or week, g the emoji grid */
-const result=(id,n)=>n?box(id).res[n]:null;
-function stats(g){
-  const r=box(g.id).res, all=Object.values(r), last=T.games[g.id].n; let best=0,run=0,now=0;
-  for(let n=1;n<=last;n++){const x=r[n];if(x&&x.w&&x.t){run++;best=Math.max(best,run)}else if(n<last||x)run=0}
-  now=run; return {played:all.length,won:all.filter(x=>x.w).length,now,best,all};
-}
+const blank=()=>({call:null,draft:35,pts:{},order:[],land:null,fin:[],g:[{q:[]},{t:null,on:[],tries:[],done:[],miss:0},{c:Array(9).fill(null),sel:0},{i:0,ok:0,log:[]},{q:[],cur:""}]});
+function save(){if(past||!cur||T.preview)return;mem.days[cur]=D;write()}
+/* days that are over keep only their score, so the store stays small */
+function tidy(){for(const d in mem.days){const x=mem.days[d];if(d<T.date&&x.g){if(x.order&&x.order.length)mem.days[d]={call:x.call,pts:x.pts,order:x.order};else delete mem.days[d]}}}
+const played=d=>{const x=mem.days[d];return !!(x&&x.order&&x.order.length)};
+function streak(){if(!T||T.preview)return 0;let d=T.date,n=0;if(!played(d))d=addDays(d,-1);while(played(d)){n++;d=addDays(d,-1)}return n}
 
-/* ---------- the games ---------- */
-const GAMES=[
-{ id:"guess", name:"Guess the Company", short:"Guess the Company", every:"Daily", unit:"day", next:"tomorrow",
-  one:"Name the mystery company in eight guesses. Every guess tells you how close you are.",
-  how:`<ul><li>Type any company in the list and choose it. You have <b>eight guesses</b>.</li><li>Each guess is compared with the answer on seven facts.</li>
-    <li><b>Green</b> is a match.</li><li><b>Yellow</b> is close: same continent, headquarters within 100 km, same part of the economy, a related index (the S&amp;P 100 sits inside the S&amp;P 500), founded within 10 years, or the next size band.</li>
-    <li>An <b>arrow</b> says whether the answer is higher or lower: ↑ means later, larger or more people.</li></ul>`,
-  hist:[["1",1],["2",2],["3",3],["4",4],["5",5],["6",6],["7",7],["8",8],["Missed","x"]], histKey:x=>x.w?x.s:"x",
-  score:x=>x.w?x.s+"/8":"X/8", said:x=>x.w?`Solved in ${x.s}`:"Not this time",
-  mini:x=>{const g=x?[...x.g.replace(/\n/g,"")]:[];return Array.from({length:49},(_,i)=>`<i style="background:${{"🟩":"var(--g)","🟨":"var(--y)"}[g[i]]||""}"></i>`).join("")},
-  need:()=>CO?Promise.resolve():get("companies.json").then(d=>{CO=d;CO.by=Object.fromEntries(d.companies.map(c=>[c.id,c]));CO.fam={};d.groups.forEach(([g,l])=>l.forEach(s=>CO.fam[s]=g));
-    CO.find=d.companies.map(c=>({c,k:[c.n,...(c.a||[])].map(norm)}))}),
-  start:startGuess },
-{ id:"connections", name:"Finance Connections", short:"Connections", every:"Weekly", unit:"week", next:"on Monday",
-  one:"Sort sixteen tiles into four hidden groups of four. You can make four mistakes.",
-  how:`<ul><li>Find <b>four groups of four</b> tiles that share something.</li><li>Tap four tiles, then <b>Submit</b>.</li><li>You can make <b>four mistakes</b>. “One away” means three of your four belong together.</li>
-    <li>Some tiles look right in more than one group. Only one arrangement uses all sixteen.</li></ul><p>The colours run from easiest to hardest:</p>
-    <div class="dd-key"><span><i class="dd-l1"></i>easiest</span><span><i class="dd-l2"></i>easy</span><span><i class="dd-l3"></i>tricky</span><span><i class="dd-l4"></i>hardest</span></div><p>Written and checked by the Society's Research Desk.</p>`,
-  hist:[["No mistakes",0],["1 mistake",1],["2 mistakes",2],["3 mistakes",3],["Missed","x"]], histKey:x=>x.w?x.s:"x",
-  score:()=>"", said:x=>x.w?(x.s?`Solved with ${plural(x.s,"mistake")}`:"Solved with no mistakes"):"Not this time",
-  mini:x=>{const g=x?[...x.g.replace(/\n/g,"")]:[];return Array.from({length:16},(_,i)=>`<i style="background:${{"🟨":"var(--c1)","🟩":"var(--c2)","🟦":"var(--c3)","🟪":"var(--c4)"}[g[i]]||""}"></i>`).join("")},
-  need:()=>Promise.resolve(), start:startConnections }
-];
+/* ---------- sound (made in the browser, no files) ---------- */
+let AC,OUT;
+function ac(){if(mem.mute)return null;try{if(!AC){try{navigator.audioSession.type="playback"}catch{}AC=new (window.AudioContext||window.webkitAudioContext)();OUT=AC.createDynamicsCompressor();const g=AC.createGain();g.gain.value=1.5;OUT.connect(g).connect(AC.destination)}if(AC.state!=="running")AC.resume();return AC}catch{return null}}
+function tone(f,t=0,d=.15,v=.35,type="triangle",to){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),s=a.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,s);if(to)o.frequency.exponentialRampToValueAtTime(to,s+d);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(OUT);o.start(s);o.stop(s+d)}
+function noise(t=0,d=.04,v=.3,f=2500){const a=ac();if(!a)return;const n=a.sampleRate*d|0,b=a.createBuffer(1,n,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*(1-i/n);const s=a.createBufferSource(),l=a.createBiquadFilter(),g=a.createGain();l.type="bandpass";l.frequency.value=f;g.gain.value=v;s.buffer=b;s.connect(l).connect(g).connect(OUT);s.start(a.currentTime+t)}
+const SND={tap(){noise(0,.03,.5,1800)},print(){for(let i=0;i<9;i++)noise(i*.075,.035,.7,3200)},good(){tone(660,0,.12);tone(990,.09,.2)},bad(){tone(220,0,.25,.4,"square",120)},string(n){tone(300+n*90,0,.22,.35)},land(){tone(150,.46,.28,.9,"sine",45);noise(.46,.07,.9,500)},win(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.28))},bell(){for(let k=0;k<3;k++)[880,1320,2217,2960].forEach((f,i)=>tone(f,k*.42,.9,.28/(i+1),"sine"))},stamp(){noise(.95,.09,1,300);tone(110,.95,.15,.8,"sine",50)}};
 
-/* ---------- pages ---------- */
-function markup(){return `<div class="dd" id="dd"><div class="dd-w dd-game"><p>Loading…</p></div></div>`}
-function mount(society){
-  S=society; read(); const my=++token;   // read once per page view: everything after works on the same copy
-  clearInterval(tick); cur=null;
-  const [,id,arg]=location.hash.slice(1).split("/"), g=GAMES.find(x=>x.id===id);
-  get("today.json").then(t=>{if(my!==token)return;T=t;
-    if(!g||!T.games[g.id])return hub();
-    if(arg==="archive")return archive(g);
-    const last=T.games[g.id].n, n=/^\d+$/.test(arg||"")?+arg:last;
-    if(n>last||(n<1&&last>0))return play(g,last,my);
-    play(g,n,my);
+/* ---------- state ---------- */
+const total=()=>D.order.reduce((s,g)=>s+D.pts[g],0);
+const base=()=>"#play"+(past?"/"+past:"");
+function go(s){const u=base()+(s==="home"?"":"/"+(typeof s==="number"?SLUG[s]:s));if(location.hash===u)show();else location.hash=u}
+function finish(g,p){document.querySelectorAll(".d-toast").forEach(x=>x.remove());D.pts[g]=p;D.order.push(g);D.fin[g]=true;p>0?SND.win():SND.bad();say(`${NAMES[g]} finished, ${p} points`);count(SLUG[g]+(p>0?" won":" lost"));if(D.order.length===5)count("all five played")}
+/* ---------- candle ---------- */
+function candle(u,o={}){const pos=D.order.filter(g=>D.pts[g]>0), neg=D.order.filter(g=>D.pts[g]<=0), P=pos.reduce((s,g)=>s+D.pts[g],0), N=-neg.reduce((s,g)=>s+D.pts[g],0);
+  const left=[0,1,2,3,4].filter(g=>!D.order.includes(g));
+  return h("div.candle"+(o.mid?".mid":""),{role:"img","aria-label":`Today's candle, ${total()} points`},h("div.wick"),
+    o.ghosts&&left.map(()=>h("div.ghost")),
+    h("div",{style:"position:relative"},[...pos].reverse().map(g=>h("div.blk"+(o.land===g?".drop":""),{style:`height:${D.pts[g]*u}px;background:var(--p${g})`})),
+    N>0&&h("div.cut"+(neg.includes(o.land)?".drop":""),{style:P?`height:${Math.min(N,P)*u}px`:`position:relative;height:${N*u}px`})))}
+function hero(){const u=3.6,base=18,t=total(),land=D.land;D.land=null;
+  let y=base,last=-99;const tags=[];D.order.filter(g=>D.pts[g]>0).forEach(g=>{const H=D.pts[g]*u;let m=y+H/2-10;m=Math.max(m,last+22);last=m;tags.push(h("span.tg",{style:`bottom:${m}px`},`${CODE[g]} ${sg(D.pts[g])}`));y+=H});
+  D.order.filter(g=>D.pts[g]<=0).forEach(g=>{last=Math.max(last+22,base);tags.push(h("span.tg.neg",{style:`bottom:${last}px`},`${CODE[g]} ${sg(D.pts[g])}`))});
+  const num=h("div.num.x",{style:`color:${t<0?"var(--rd)":"var(--gn)"}`},sg(t));
+  if(land!=null){SND.land();if(!still){const from=t-D.pts[land],t0=performance.now()+460;num.textContent=sg(from);const tick=k=>{if(!num.isConnected)return;const q=Math.min(1,Math.max(0,(k-t0)/500));num.textContent=sg(Math.round(from+(t-from)*q));if(q<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);setTimeout(()=>{num.textContent=sg(t)},1100)}}
+  return h("section.hero.box"+(land!=null?".shake":""),null,h("div",{style:"position:absolute;left:16px;top:16px"},h("div.lab",null,past?"The candle for this day":"Today's candle"),num,h("div",{style:"font-size:14px;width:150px"},`${D.order.length} of 5 blocks in`)),
+    D.call!=null&&h("div.line",{style:`bottom:${base+D.call*u}px`},h("span.x",null,`CALL ${D.call}`)),candle(u,{ghosts:true,land}),tags)}
+
+const em=g=>h("span.em",{style:`background:var(--p${g})`,"aria-hidden":"true"},h("i",null,CODE[g]));
+/* the last 28 days, one spoke each, coloured by game */
+function ring(size){const C=size/2,R=size*.2,end=past?athens():T.date||athens(),days=[...Array(28)].map((_,i)=>{const d=addDays(end,i-27),x=!past&&d===cur?D:T.preview&&i===27?D:mem.days[d];return [0,1,2,3,4].map(g=>Math.max(0,x&&x.pts&&x.pts[g]||0))}),mx=Math.max(30,...days.map(d=>d.reduce((a,b)=>a+b,0))),k=(size*.48-R)/mx,o=[];
+  days.forEach((d,i)=>{const a=-Math.PI/2+i*2*Math.PI/28,x=Math.cos(a),y=Math.sin(a);let r=R;if(!d.some(Boolean))o.push(h("circle",{cx:C+(R+4)*x,cy:C+(R+4)*y,r:size*.012,fill:"#98A0A6"}));d.forEach((v,g)=>{if(v<=0)return;const z=r+v*k;o.push(h("line",{x1:C+r*x,y1:C+r*y,x2:C+z*x,y2:C+z*y,stroke:HEX[g],"stroke-width":i===27?size*.07:size*.045}));r=z})});
+  return h("svg",{width:size,height:size,viewBox:`0 0 ${size} ${size}`,role:"img","aria-label":"Your ring: one spoke for each of the last 28 days"},o,h("circle",{cx:C,cy:C,r:R-size*.02,fill:"#fff",stroke:"#0F151A","stroke-width":size*.018}))}
+const tomorrow=()=>{const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Athens",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()),v=k=>+p.find(x=>x.type===k).value,m=1440-v("hour")*60-v("minute");return T.date&&T.date!==athens()?"Today's games are on their way. Try again in a few minutes.":`New games at midnight, in ${Math.floor(m/60)} h ${m%60} min.`};
+
+/* ---------- screens ---------- */
+const V={};
+V.home=()=>{const left=[0,1,2,3,4].filter(g=>!D.order.includes(g)),all=!left.length,s=streak();
+  const btn=D.call==null?h("button.btn.yl",{on(){SND.tap();go("call")}},"Call your close"):all?h("button.btn.bl",{on(){go("bell")}},D.rung?"See today's close":"Ring the closing bell"):null;
+  return [h("header.top",null,h("b.x",null,"THE DAILY DIVIDEND"),h("span.pill.x",null,T.preview?"PREVIEW":past?"PAST DAY":s?s+(s===1?" DAY":" DAYS"):"DAY "+T.n)),
+    T.preview?h("p.note",null,"Preview with test puzzles. Nothing is saved or counted until launch."):past?h("p.note",null,nice(past)+". For practice: it doesn't count. ",h("a",{href:"#play"},"Play today")):null,hero(),
+    btn&&h("div.row",{style:"margin:20px 16px 8px"},btn),
+    D.call==null&&h("p.hint",{style:"padding-top:6px"},"Guess your score for today first. Then play the five games to hit it."),
+    all&&D.rung&&!past&&h("p.hint",{style:"padding-top:6px"},tomorrow()),
+    h("div",{style:"margin-top:10px;display:grid"},[...left,...D.order].map(g=>{const done=D.order.includes(g);return h("button.game",{on(){SND.tap();go(D.call==null?"call":g)}},em(g),h("span",{style:"flex:1"},h("b.x",null,NAMES[g]),h("small",null,done?"Played · tap to look back":DO[g])),done?h("b.x",null,sg(D.pts[g])):h("span.go.x",null,"PLAY"))})),
+    !past&&h("div.ringrow.box",null,ring(74),h("div",null,h("b.x",{style:"font-size:16px"},"Your ring"),h("p",{style:"font-size:13px"},"Your last 28 days. The more you score, the longer the spoke."))),
+    h("div.foot",null,!all&&D.order.length>0&&h("p",{style:"margin-bottom:12px"},h("button",{style:"width:100%",on(){go("bell")}},"Close the day now with "+D.order.length+(D.order.length>1?" blocks":" block"))),
+      h("div.row",null,h("button",{style:"flex:1","aria-pressed":String(!mem.mute),on(){mem.mute=!mem.mute;write();draw();SND.good()}},mem.mute?"Sound: off":"Sound: on"),h("button",{style:"flex:1","aria-pressed":String(!!mem.hc),on(){mem.hc=!mem.hc;write();draw()}},mem.hc?"High contrast: on":"High contrast: off")),
+      h("div.links",null,h("button",{on:howTo},"How scoring works"),T.days.length>1&&h("a",{href:"#play/past"},"Past days"),h("button",{on:report},"Report a mistake")),
+      h("p",{style:"margin-top:8px;font-weight:500"},"Your results stay on this phone: no account, no cookies. For learning, not investment advice. By the Accounting & Finance Society, Deree."))]};
+V.past=()=>[h("header.top",null,h("a.back.x",{href:"#play",style:"text-decoration:none;display:inline-flex;align-items:center"},"‹ Home"),h("b.x",null,"PAST DAYS")),h("p.hint",null,"Any day you missed, for practice. It doesn't change your streak or your ring."),
+  h("div.past",null,T.days.filter(x=>x[1]!==T.date).reverse().slice(0,120).map(([n,d])=>h("a",{href:"#play/"+d},h("span",null,nice(d)),h("b.x",null,played(d)?sg(mem.days[d].order.reduce((s,g)=>s+mem.days[d].pts[g],0)):"Play"))))];
+V.call=()=>{const set=v=>{D.draft=Math.max(0,Math.min(58,v));SND.tap();save();draw()};
+  return [h("header.top",null,h("button.back.x",{on(){go("home")}},"‹ Back"),h("b.x",null,"BEFORE THE BELL")),h("section.call",null,h("h1.x",{style:"font-size:38px"},"Call your close"),h("p",{style:"font-size:17px"},"How many points will you make today? Five games, 58 at most. Finish within 3 points of your call and you win 5 more."),
+    h("div.row",{style:"margin:auto 0"},h("button.btn.step",{"aria-label":"One less",on(){set(D.draft-1)}},"−"),h("div.n.x",{"aria-live":"polite"},String(D.draft)),h("button.btn.step",{"aria-label":"One more",on(){set(D.draft+1)}},"+")),
+    h("div.row",null,[["Careful",25],["Steady",35],["Bold",48]].map(([t,v])=>h("button.chip",{"aria-pressed":String(D.draft===v),on(){set(v)}},t+" "+v))),
+    h("button.btn.ink",{style:"flex:none",on(){D.call=D.draft;SND.stamp();SND.good();count("called their close");save();go("home")}},"Lock it in"))]};
+const head=(g,r,sub)=>[h("header.top",null,h("button.back.x",{on(){SND.tap();go("home")}},"‹ Home"),h("span.pill.x",null,r)),h("section.head",{style:`background:var(--p${g})`},h("div.box",null,em(g),h("span",{style:"flex:1"},h("h1.x",null,NAMES[g]),h("small",null,sub))))];
+const endDock=(g,t)=>{const seen=D.landed&&D.landed.includes(g);return h("div.dock.pop",null,h("div.end",null,em(g),h("div",{style:"flex:1"},h("b.x",{style:"font-size:18px"},t),h("div",{style:"font-size:14px"},seen?"In today's candle.":D.pts[g]>0?"Your block is ready.":"This one cuts your candle.")),h("div.pts.x",{style:`color:${D.pts[g]>0?"var(--gn)":"var(--rd)"}`},sg(D.pts[g]))),h("div.row",null,h("button.btn"+(seen?"":".yl"),{on(){if(!seen){D.land=g;D.landed=[...(D.landed||[]),g];save()}go("home")}},seen?"Back to the candle":D.pts[g]>0?"Drop it in the candle":"See the candle")))};
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+function chooser(cls,label,used,cb,max=3){const box=h("div.sug"),inp=h("input",{type:"text",id:"ddGuess",autocomplete:"off",autocapitalize:"words",spellcheck:"false",placeholder:"Type a company","aria-label":"Type a company"});let L=[];
+  const upd=()=>{const q=norm(inp.value);L=q?CO.companies.map(c=>{const k=[c.n,...c.a].map(norm);return [k.some(x=>x.startsWith(q))?0:k.some(x=>x.includes(q))?1:9,c]}).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||a[1].n.localeCompare(b[1].n)).slice(0,max).map(x=>x[1]):[];
+    box.replaceChildren(...(q&&!L.length?[h("p",{style:"font-size:14px"},`Not in our list of ${CO.companies.length} companies. Try another.`)]:L.map(c=>h("button",{type:"button",on(){send(c)}},c.n,h("small",null,used.includes(c.id)?"already used":`${CC[cc(c)]} · ${c.s}`)))))};
+  const send=c=>{if(!c)return toast("Pick a company from the list");if(used.includes(c.id))return toast("Already used");cb(c)};
+  inp.addEventListener("input",upd);inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();send(L[0])}});
+  return h("div.dock",null,box,h("div.inp.box",null,inp,h("button.x."+cls,{on(){send(L[0])}},label)))}
+/* Guess the Company */
+const km=(a,b)=>{const [,p,q]=CO.cities[a],[,r,s]=CO.cities[b],R=Math.PI/180;return 12742*Math.asin(Math.sqrt(Math.sin((r-p)*R/2)**2+Math.cos(p*R)*Math.cos(r*R)*Math.sin((s-q)*R/2)**2))};
+function facts(c,a){const eu=x=>cc(x)==="US",ar=(x,y)=>x===y?"":x<y?" ↑":" ↓",band=(x,y)=>x===y?"g":Math.abs(x-y)===1?"y":"";
+  return [["Country",CC[cc(c)],cc(c)===cc(a)?"g":eu(c)===eu(a)?"y":""],["HQ",c.h,c.h===a.h?"g":km(c.h,a.h)<100?"y":""],["Sector",c.s,c.s===a.s?"g":GRP[c.s]===GRP[a.s]?"y":""],["Index",c.x,c.x===a.x?"g":CO.indexFamilies.some(f=>f.includes(c.x)&&f.includes(a.x))?"y":""],["Founded",c.f+ar(c.f,a.f),c.f===a.f?"g":Math.abs(c.f-a.f)<=10?"y":""],["Revenue",CO.revBands[c.r]+ar(c.r,a.r),band(c.r,a.r)],["Staff",CO.empBands[c.e]+ar(c.e,a.e),band(c.e,a.e)]]}
+V[0]=()=>{const G=D.g[0],a=BY[P.g],won=G.q.includes(a.id);
+  return [...head(0,`${G.q.length} / 8`,"Every guess prints its facts"),!G.q.length&&h("p.hint",null,"Name the mystery company. Start with any company you know."),
+    h("p.hint",{style:"font-size:13px"},"✓ match · ~ close · ✕ no · ↑↓ answer is higher or lower"),
+    h("div",{style:"padding:14px 14px 20px"},G.q.map((id,i)=>[id,i]).reverse().map(([id,i])=>{const c=BY[id];return h("article.tape"+(fx==="print"&&i===G.q.length-1?".new":""),{style:`rotate:${[-.8,.6,-.4,.7][i%4]}deg`},h("header",null,h("b.x",null,c.n),h("b.x",null,"GUESS "+(i+1))),h("div.facts",null,facts(c,a).map(([l,t,k])=>h("div.f"+(k?"."+k:""),null,l,h("b",null,t),k==="g"?"✓":k==="y"?"~":"✕"))))})),
+    D.fin[0]?endDock(0,won?"It's "+a.n+"!":"It was "+a.n):chooser("ink","GUESS",G.q,c=>{G.q.push(c.id);SND.print();fx="print";const w=c.id===a.id;if(w)finish(0,11-G.q.length);else if(G.q.length>7)finish(0,-3);save();draw();scrollTo(0,0);if(!D.fin[0])$("#ddGuess").focus({preventScroll:true})})]};
+/* Connections */
+V[1]=()=>{const G=D.g[1],order=G.t||(G.t=shuf(P.c.flatMap(g=>g.tiles))),left=order.filter(t=>!G.done.some(i=>P.c[i].tiles.includes(t)));
+  const board=h("div.board",null,left.map((t,i)=>{const L=t.length;return h("button.tile"+(G.on.includes(t)?".on":""),{"data-t":t,"aria-pressed":String(G.on.includes(t)),style:`rotate:${[-1.4,.9,-.5,1.3][i%4]}deg;font-size:${L<6?15:13}px;font-stretch:${L<6?125:L<8?100:L<10?80:66}%`,on(){const k=G.on.indexOf(t);if(k>=0)G.on.splice(k,1);else if(G.on.length<4)G.on.push(t);else return;SND.string(G.on.length);save();draw()}},t)}));
+  const lines=()=>{if(!board.isConnected)return;board.querySelector("svg")?.remove();const B=board.getBoundingClientRect();const p=G.on.map(t=>{const r=[...board.children].find(x=>x.dataset.t===t).getBoundingClientRect();return `${r.left+r.width/2-B.left},${r.top-B.top+1}`});if(p.length>1)board.append(h("svg",{"aria-hidden":"true"},h("polyline.string",{points:p.join(" ")})))};requestAnimationFrame(lines);
+  const tie=()=>{const key=t=>[...t].sort().join("|");if(G.tries.some(t=>key(t)===key(G.on)))return toast("You've tried that one");G.tries.push([...G.on]);const i=P.c.findIndex(g=>G.on.every(t=>g.tiles.includes(t)));if(i>=0){G.done.push(i);G.on=[];SND.good();fx="g"+i;if(G.done.length===4)finish(1,16-4*G.miss);save();draw()}else{const near=P.c.some(g=>G.on.filter(t=>g.tiles.includes(t)).length===3);G.miss++;SND.bad();if(G.miss>3){G.lost=true;finish(1,-4);save();draw();return}save();draw();$(".d-board").classList.add("d-wob");toast(near?"One away":"Those don't tie together")}};
+  const show=G.lost?[...G.done,...[0,1,2,3].filter(i=>!G.done.includes(i))]:G.done;
+  return [...head(1,`${G.done.length} / 4`,"Tie the clues that belong together"),!G.done.length&&!G.lost&&h("p.hint",null,"Tap four tiles that share something, then tie them."),
+    show.map(i=>h("section.tied.box"+(fx==="g"+i?".pop":""),null,h("div",null,h("b.x",null,P.c[i].name),h("span",{style:"font-weight:800"},P.c[i].tiles.join(" · ")),h("br"),h("span",null,P.c[i].explain)))),!D.fin[1]&&board,
+    !D.fin[1]&&h("div.row",{style:"margin:18px 16px 20px;font-size:14px;font-weight:800;gap:6px","aria-label":`${G.miss} of 4 mistakes`},"Mistakes",[0,1,2,3].map(k=>h("i.dot"+(k<G.miss?".hit":"")))),
+    D.fin[1]?[h("div",{style:"height:20px"}),endDock(1,G.lost?"The string snapped":"All tied up")]:h("div.dock.bare.row",null,h("button.btn",{on(){SND.tap();G.t=shuf(G.t);draw()}},"Shuffle"),h("button.btn.rd",{disabled:G.on.length<4,on:tie},"Tie them"))]};
+/* Finance Grid */
+const col=k=>k.startsWith("s:")?[...SEC[k.slice(2)],c=>GRP[c.s]===k.slice(2),`Sector="${SEC[k.slice(2)][0]}"`]:{b1900:["Before 1900","Year founded",c=>c.f<1900,"Founded<1900"],b1950:["Before 1950","Year founded",c=>c.f<1950,"Founded<1950"],a1980:["1980 or later","Year founded",c=>c.f>=1980,"Founded>=1980"],a2000:["2000 or later","Year founded",c=>c.f>=2000,"Founded>=2000"]}[k];
+const fits=(c,i)=>cc(c)===P.r.rows[i/3|0]&&COLS[i%3][2](c), famous=i=>CO.companies.filter(c=>fits(c,i)).sort((a,b)=>b.r-a.r);
+V[2]=()=>{const G=D.g[2],s=G.sel,used=G.c.filter(Boolean).map(x=>x.id),ok=G.c.filter(x=>x&&x.ok).length,done=D.fin[2],ref=i=>"BCD"[i%3]+(2+(i/3|0));
+  const end=()=>{const o=G.c.filter(x=>x&&x.ok).length;finish(2,o?o+(o===9?3:0):-3)};
+  return [...head(2,`${G.c.filter(Boolean).length} / 9`,"One company per cell, one try each"),h("div.fx",null,h("b",null,ref(s)),h("span",null,`=AND(HQ="${CC[P.r.rows[s/3|0]]}", ${COLS[s%3][3]})`)),
+    h("div.sheet.box",null,h("div.r"),"ABCD".split("").map(x=>h("div.r",null,x)),h("div.r",null,"1"),h("div.c"),COLS.map(c=>h("div.c",null,c[0],h("small",{style:"font-weight:600;font-stretch:80%"},c[1]))),
+      P.r.rows.map((r,ri)=>[h("div.r",null,String(ri+2)),h("div.c",null,"HQ in "+(/^(US|GB|NL)$/.test(r)?"the ":"")+CC[r]),[0,1,2].map(ci=>{const i=ri*3+ci,x=G.c[i],c=x&&BY[x.id];return h("button.cell"+(x?(x.ok?".full":".bad"):"")+(s===i&&!done?".sel":"")+(fx===i?".pop":""),{"aria-label":`Cell ${ref(i)}, ${x?c.n+(x.ok?", right":", wrong"):"empty"}`,on(){if(!done){G.sel=i;SND.tap();draw();if(!x)$("#ddGuess")?.focus({preventScroll:true})}}},c&&c.n,x&&h("small",null,x.ok?"✓ +1":"✕"),done&&(!x||!x.ok)&&h("small",null,"e.g. "+famous(i).find(f=>!used.includes(f.id))?.n))})])),
+    h("p.hint",{style:"padding-bottom:18px;font-size:14px"},done?"Cells you missed show one answer that fits.":G.c[s]?"This cell is used. Tap an empty one.":"Name a company that fits both the row and the column."),
+    done?endDock(2,ok===9?"Full sheet!":`${ok} of 9 cells`):[G.c[s]?h("div.dock",null,h("div.row",null,h("button.btn",{on(){end();save();draw()}},"Hand in the sheet"))):chooser("bl","ENTER",used,c=>{const good=fits(c,s);G.c[s]={id:c.id,ok:good};fx=s;good?SND.good():SND.bad();say(good?"Right":"Doesn't fit");const nx=[1,2,3,4,5,6,7,8].map(k=>(s+k)%9).find(k=>!G.c[k]);if(nx==null)end();else G.sel=nx;save();draw();if(nx!=null)$("#ddGuess").focus({preventScroll:true});if(!good)toast(c.n+" doesn't fit")},2)]]};
+/* Higher or Lower */
+V[3]=()=>{const G=D.g[3],A=BY[P.h[G.i]],B=BY[P.h[G.i+1]],shown=G.r!=null;
+  const tap=x=>{if(shown||D.fin[3])return;const right=(x===0?A:B).r===Math.max(A.r,B.r);G.r=right;G.log.push(x);if(right)G.ok++;save();right?SND.good():SND.bad();say(right?"Right":"Wrong");const day=cur,over=!right||G.ok===10;if(over)setTimeout(()=>{if(!D.fin[3]){finish(3,G.ok||-3);save();if(cur===day&&D.scr===3)draw()}},still?0:900);else setTimeout(()=>{if(G.r==null)return;G.i++;G.r=null;save();if(cur===day&&D.scr===3)draw()},1100);draw()};
+  const half=(c,x)=>h("button.half",{on(){tap(x)}},h("span.box",null,h("b.x",null,c.n),`${CC[cc(c)]} · ${c.s}`,h("span.val.x",{style:x&&!shown?"color:#7A838A":""},x&&!shown?"€ ? ? ?":CO.revBands[c.r])),shown?h("span.go.x.pop."+(c.r===Math.max(A.r,B.r)?"win":"lose"),null,c.r===Math.max(A.r,B.r)?"▲ Higher":"▼ Lower"):h("span",null,"Tap if this one is bigger"));
+  return [...head(3,G.ok+" RIGHT","Which made more revenue?"),h("div.arrows",{"aria-label":G.ok+" right calls"},Array.from({length:10},(_,k)=>k<G.ok?h("i.g"+(shown&&k===G.ok-1?".pop":""),null,"▲"):k===G.ok&&G.r===false?h("i.rd.pop",null,"▼"):h("i.e"))),
+    h("div.halves",null,half(A,0),h("span.vs.x",{hidden:D.fin[3]},"VS"),half(B,1)),D.fin[3]&&endDock(3,G.ok===10?"Ten in a row!":`${G.ok} right ${G.ok===1?"call":"calls"}`)]};
+/* Termle */
+const mark=(q,w)=>{const r=Array(5).fill("n"),c={};[...w].forEach((x,i)=>{if(q[i]===x)r[i]="g";else c[x]=(c[x]||0)+1});[...q].forEach((x,i)=>{if(r[i]!=="g"&&c[x]>0){r[i]="y";c[x]--}});return r};
+function key(k){if(D.scr!==4||D.fin[4])return;const G=D.g[4],w=P.t[0];if(k==="⌫"){G.cur=G.cur.slice(0,-1);SND.tap()}else if(k==="ENTER"){if(G.cur.length<5)return toast("Five letters needed");if(WL&&!WL.has(G.cur)&&G.cur!==w){SND.bad();return toast("Not in the word list")}G.q.push(G.cur);const win=G.cur===w;G.cur="";fx="flip";win||SND.good();if(win)finish(4,Math.max(1,12-2*G.q.length));else if(G.q.length>5)finish(4,-3);else for(let i=0;i<5;i++)noise(i*.1,.03,.5,1500)}else if(G.cur.length<5){G.cur+=k;SND.tap()}save();draw()}
+V[4]=()=>{const G=D.g[4],[w,def]=P.t,done=D.fin[4],best={};G.q.forEach(q=>mark(q,w).forEach((m,i)=>{const o="nyg";if(best[q[i]]==null||o.indexOf(m)>o.indexOf(best[q[i]]))best[q[i]]=m}));
+  const rows=[...G.q,...(done?[]:[G.cur,...Array(Math.max(0,5-G.q.length)).fill("")])];
+  return [...head(4,`${G.q.length} / 6`,"An accounting or finance term"),h("div",{style:"width:min(300px,78%);margin:16px auto 0"},rows.map((q,r)=>{const m=r<G.q.length?mark(q,w):null;return h("div.word",null,[0,1,2,3,4].map(i=>h("div.lt.x"+(m?".s."+m[i]:"")+(m&&fx==="flip"&&r===G.q.length-1?".flip":""),{style:m?`animation-delay:${i*.1}s`:""},q[i]||"",m&&h("small",null,m[i]==="g"?"✓":m[i]==="y"?"~":"✕"))))})),
+    done?[h("section.card.box.pop",null,h("b.x",null,w),h("p",null,def),h("p",{style:"font-size:13px;color:#4A25B0;font-weight:800"},"The back of the card")),h("div",{style:"height:20px"}),endDock(4,G.q.at(-1)===w?`Solved in ${G.q.length}`:"It was "+w)]:
+    h("div.dock.bare",{style:"padding-inline:8px"},["QWERTYUIOP","ASDFGHJKL","ZXCVBNM"].map((L,i)=>h("div.kb",{style:i===1?"padding:0 5%":""},i===2&&h("button.w",{on(){key("ENTER")}},"ENTER"),[...L].map(k=>h("button"+(best[k]?"."+best[k]:""),{on(){key(k)}},k)),i===2&&h("button.w",{"aria-label":"Delete",on(){key("⌫")}},"⌫"))))]};
+addEventListener("keydown",e=>{if(!$("#ddApp")||$("dialog[open]")||D?.scr!==4||D.fin[4]||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==="Enter"){e.preventDefault();key("ENTER")}else if(e.key==="Backspace"){e.preventDefault();key("⌫")}else if(/^[a-z]$/i.test(e.key))key(e.key.toUpperCase())});
+/* Closing bell */
+function shareText(t,hit){return `The Daily Dividend, ${T.preview?"preview":nice(cur,{day:"numeric",month:"short"})}\nClosed at ${sg(t)}, called ${D.call}${hit?" 🔔 Called it!":""}\n${D.order.map(g=>(D.pts[g]>0?EMO[g]:"🔻")+sg(D.pts[g])).join(" ")}\n${SITE}?src=share-day#play`}
+async function share(text){SND.tap();if(matchMedia("(pointer:coarse)").matches&&navigator.share){try{await navigator.share({text});count("shared");return}catch(e){if(e&&e.name==="AbortError")return}}
+  try{await navigator.clipboard.writeText(text);toast("Result copied. Paste it anywhere.");count("shared")}catch(e){toast("Couldn't copy. Take a screenshot instead.")}}
+V.bell=()=>{const t=total(),d=Math.abs(t-D.call),hit=d<=3,Z=t+(hit?5:0),full=D.order.length===5;if(!D.rung||fx==="ring"){SND.bell();SND.stamp()}if(full&&!D.rung){D.rung=true;save()}
+  return [h("header.top",null,h("button.back.x",{on(){go("home")}},full?"‹ Home":"‹ Keep playing"),h("span.pill.x",null,"CLOSED")),h("section.close",null,h("h1.x",{style:"font-size:30px"},"Closing bell"),
+    h("div.row",{style:"justify-content:space-between;margin-top:10px"},h("div.x",{style:"font-size:min(76px,19vw);letter-spacing:-.05em;flex:none"},sg(Z)),h("div.stamp.x",{style:hit?"color:var(--yl)":""},hit?"CALLED IT!":d<=8?"SO CLOSE":t>D.call?"BEAT IT":"MISSED")),
+    h("div.sum.box",null,h("div",{style:"padding-left:10px"},candle(3,{mid:true})),!past&&h("div",{style:"text-align:center;font-size:13px"},ring(168),h("div",{style:"margin-top:8px"},"Today joins your 28-day ring"))),
+    h("div.bill",null,D.order.map(g=>[h("span",null,NAMES[g]),h("b",null,sg(D.pts[g]))]),h("span",null,`Your call: ${D.call}, ${d===0?"exactly right":d+(d===1?" point":" points")+" away"}`),h("b",null,hit?"+5":"0")),
+    h("div.row",null,h("button.btn.yl",{on(){share(shareText(Z,hit))}},"Share result"),h("button.btn",{on(){go("home")}},full?"Done":"Keep playing")),
+    h("p",{style:"margin-top:16px;font-size:14px"},past?"A past day, for practice.":T.preview?"Preview day.":full?tomorrow():"You can still play the other games until midnight."))]};
+
+/* ---------- windows: scoring, report ---------- */
+function dialog(...kids){const d=h("dialog",{"aria-label":"The Daily Dividend"},h("div.dlg",null,...kids));d.addEventListener("click",e=>{if(e.target===d)d.close()});d.addEventListener("close",()=>d.remove());$("#ddApp").after(d);d.showModal();return d}
+function howTo(){const d=dialog(h("h2.x",null,"How scoring works"),h("p",null,"Call how many points you'll make, then play. Each game adds a block to today's candle. Finish within 3 points of your call and you get 5 more."),
+  h("div.score",null,NAMES.map((n,g)=>[em(g),h("span",null,h("b",null,n),h("br"),DO[g].split(" · ").pop()),h("b.x",null,"up to "+MAX[g])])),h("p",null,"Lose a game and it cuts 3 points off your candle, or 4 in Connections. Everyone gets the same five games, and new ones arrive at midnight in Athens."),h("button.btn.yl",{on(){d.close()}},"Got it"))}
+function report(){const m=h("textarea",{id:"ddM",maxlength:1000,placeholder:"For example: this company was founded in 1911, not 1921, according to …","aria-label":"What's wrong?"}),e=h("input",{id:"ddE",type:"email",autocomplete:"email",maxlength:120,placeholder:"Your email, only if you'd like a reply","aria-label":"Your email, optional"}),o=h("p",{role:"status"}),b=h("button.btn.yl",{on:send},"Send report");
+  const d=dialog(h("h2.x",null,"Report a mistake"),h("p",null,"Tell us which game and what's wrong. We check every report."),m,e,o,h("div.row",null,h("button.btn",{on(){d.close()}},"Cancel"),b));
+  async function send(){const t=m.value.trim();if(t.length<8){o.textContent="Please add a few words about the mistake.";return}
+    const live=(S.liveHosts||[]).some(x=>location.hostname===x||location.hostname.endsWith("."+x));if(!S.contactFormKey||!live){o.textContent=`Reports only send from the live website. Please email ${S.email}.`;return}
+    b.disabled=true;o.textContent="Sending…";
+    try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:S.contactFormKey,subject:`Games: mistake reported · ${cur||"preview"}`,from_name:"The Daily Dividend",...(e.value.trim()?{email:e.value.trim()}:{}),day:cur||"preview",message:t})}),j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)throw 0;
+      d.firstChild.replaceChildren(h("h2.x",null,"Thank you"),h("p",null,"We'll check it and correct it if it's wrong."),h("button.btn.yl",{on(){d.close()}},"Close"))}
+    catch(_){o.textContent=`That didn't send. Try again, or email ${S.email}.`;b.disabled=false}}}
+
+/* ---------- running ---------- */
+function draw(){const a=$("#ddApp");if(!a)return;$(".d-wrap").classList.toggle("d-hc",!!mem.hc);a.replaceChildren(...V[D.scr]().flat(9).filter(x=>x));fx=null}
+const frame=on=>document.body.classList.toggle("dd-full",on);
+function markup(){return `<div class="d-wrap"><div class="d-app" id="ddApp"><p class="d-load">Loading today's games…</p></div><div id="ddSay" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div></div>`}
+function fail(){const a=$("#ddApp");if(a)a.replaceChildren(h("div.load",null,h("p",{style:"margin-bottom:16px"},"The games couldn't load. Check your connection."),h("button.btn.yl",{on(){T=null;mount(S)}},"Try again")))}
+/* open a day: today's comes from this phone's store if it was started, a past one starts empty and stays unsaved */
+const shelf={};
+function open(date){const f=date||"preview";return shelf[f]?Promise.resolve(shelf[f]):get(`${DIR}p/${f}.json`).then(j=>shelf[f]={P:unveil(j.d),D:null})}
+function heal(d){const G=d.g[3];if(G.r===true){G.i++;G.r=null;if(G.ok===10&&!d.fin[3]){d.pts[3]=10;d.order.push(3);d.fin[3]=true;G.i--}}else if(G.r===false&&!d.fin[3]){d.pts[3]=G.ok||-3;d.order.push(3);d.fin[3]=true}return d}
+function show(){
+  const my=++token, part=location.hash.slice(1).split("/").slice(1), old=isDate(part[0])&&part[0]!==T.date&&T.days.some(x=>x[1]===part[0]);
+  past=old?part.shift():isDate(part[0])?(part.shift(),null):null; cur=past||T.date||""; const want=part[0]||"home";
+  open(cur).then(s=>{if(my!==token||!$("#ddApp"))return;
+    P=s.P;COLS=P.r.cols.map(col);
+    if(!s.D){const m=!past&&!T.preview&&mem.days[cur];s.D=m&&m.g?heal(m):blank()} D=s.D;
+    const g=SLUG.indexOf(want); let v=g>=0?g:["call","bell","past"].includes(want)?want:"home";
+    if(v!=="call"&&v!=="past"&&v!=="home"&&D.call==null)v="call"; if(v==="call"&&D.call!=null)v="home"; if(v==="bell"&&!D.order.length)v="home";
+    if(v==="bell")fx="ring"; D.scr=v; if(g>=0&&v===g&&!D.fin[g]&&!(D.on||[]).includes(g)){D.on=[...(D.on||[]),g];save();count(SLUG[g]+" played")}
+    frame(v!=="home"&&v!=="past");draw();scrollTo(0,0);dispatchEvent(new Event("scroll"));
+    if(v===4&&!WL)get("play/words5.txt",1).then(t=>{t=t.trim();WL=new Set();for(let i=0;i<t.length;i+=5)WL.add(t.slice(i,i+5))}).catch(()=>{});
   }).catch(()=>{if(my===token)fail()});
 }
-function fail(){const d=$("#dd");if(d)d.innerHTML=`<div class="dd-w dd-game"><h1 style="font-size:2.2rem">The games couldn't load</h1><p style="margin:12px 0 18px">Check your connection and try again.</p><button class="dd-b p" type="button" id="ddRe">Try again</button></div>`,$("#ddRe").onclick=()=>mount(S)}
-const preview=()=>T.preview?`<div class="dd-pv"><div class="dd-w">Preview. These are test puzzles: nothing is counted and sharing is off until launch.</div></div>`:"";
-
-function hub(){
-  const G=GAMES.filter(g=>T.games[g.id]);
-  $("#dd").innerHTML=`<div class="dd-mast head"><div class="dd-w">
-      <h1>The Daily Dividend</h1><div class="dd-line"><span>${esc(day(T.date))}</span><span>A&amp;F Society, Deree</span></div>
-      <p>Short finance puzzles, the same for everyone. Keep your streak and send your result to a friend.</p></div></div>${preview()}
-    <div class="dd-w dd-hub"><div class="dd-cards">${G.map(g=>{const t=T.games[g.id],r=result(g.id,t.n),s=stats(g),on=!r&&t.n&&box(g.id).prog[t.n];
-      return `<a class="dd-card" href="#play/${g.id}"><div><span class="dd-when">${g.every}${t.n?`, no. ${t.n}`:""}</span><h2>${esc(g.name)}</h2><p>${esc(g.one)}</p>
-        ${r?`<span class="go done">${esc(g.said(r))}${s.now>1?` · ${s.now} in a row`:""}</span>`:`<span class="go">${on?"Continue":"Play"}</span>`}</div><div class="dd-mini ${g.id}" aria-hidden="true">${g.mini(r)}</div></a>`}).join("")}</div>
-      ${G.some(g=>T.games[g.id].list.length>1)?`<div class="dd-sec"><h2>Past puzzles</h2><div class="dd-cards">${G.filter(g=>T.games[g.id].list.length>1).map(g=>`<a class="dd-b" href="#play/${g.id}/archive">${esc(g.short)}: all ${T.games[g.id].list.length}</a>`).join("")}</div></div>`:""}
-      <div class="dd-sec"><p class="dd-note">Your streaks and results stay on this phone. No account and no cookies. Clearing your browser data clears them too.</p>
-      <p class="dd-note">For learning, not investment advice. Company facts come from annual reports and Wikidata.</p></div></div>`;
-  hdrFix();
-}
-const bar=g=>`<div class="dd-bar"><div class="dd-w"><a href="#play">‹ The Daily Dividend</a><div class="r"><button type="button" data-dd="stats">Stats</button><button type="button" data-dd="how">How to play</button></div></div></div>`;
-function archive(g){
-  const l=T.games[g.id].list.slice().reverse();
-  $("#dd").innerHTML=`${bar(g)}<div class="dd-w dd-game"><div class="dd-ttl"><h1>${esc(g.name)}</h1></div><p class="dd-lead">Every past puzzle. Playing one doesn't change your streak.</p>
-    ${l.length?`<ul class="dd-ar">${l.map(([n,d])=>{const r=result(g.id,n);return `<li><a href="#play/${g.id}/${+n}"><b>No. ${+n}</b><span>${esc(day(d))}</span><em class="${r&&r.w?"w":""}">${r?esc(r.w?g.said(r):"Missed"):"Play"}</em></a></li>`}).join("")}</ul>`:`<p>The first puzzles are on their way.</p>`}</div>`;
-  cur={g,n:0}; sheet(); hdrFix();
-}
-function play(g,n,my){
-  Promise.all([get(`p/${g.id}/${n}.json`),g.need()]).then(([f])=>{
-    if(my!==token)return;
-    const date=n?((T.games[g.id].list.find(x=>x[0]===n)||[])[1]||f.date):f.date;
-    cur={g,n,p:unveil(f.d),date,past:n!==T.games[g.id].n};
-    $("#dd").innerHTML=`${bar(g)}${preview()}<div class="dd-w dd-game"><div class="dd-ttl"><h1>${esc(g.name)}</h1><span>${n?`No. ${n}`:"Preview"}</span></div><div id="ddRes" aria-live="polite"></div><div id="ddG"></div>
-      <div class="dd-sec"><p class="dd-note">${cur.past?`From ${esc(day(date))}. Past puzzles don't change your streak. <a href="#play/${g.id}">Play the latest</a>`:T.games[g.id].list.length>1?`<a href="#play/${g.id}/archive">Past puzzles</a>`:""}</p>
-      <p class="dd-note">Something wrong? <a href="#" data-dd="report">Report a mistake</a></p></div></div>`;
-    sheet(); g.start(); const r=result(g.id,n); if(r)finish(r,false); hdrFix();
-    if(!localFlag("how-"+g.id)&&!r)open("how");
-  }).catch(e=>{if(my===token)fail()});
-}
-function localFlag(k){if(mem[k])return true;mem[k]=1;write();return false}
-/* the site header turns see-through only over a dark page head */
-function hdrFix(){window.dispatchEvent(new Event("scroll"))}
-
-/* ---------- progress and results ---------- */
-function progress(v){if(cur.n){const b=box(cur.g.id);if(v){if(!b.prog[cur.n])count(cur.g.id,"played");b.prog[cur.n]=v}else delete b.prog[cur.n];write()}else cur.tmp=v}
-const saved=()=>cur.n?box(cur.g.id).prog[cur.n]:cur.tmp;
-function done(won,score,grid){
-  const r={w:won?1:0,s:score,t:!cur.past?1:0,g:grid,d:athens()};
-  if(cur.n){box(cur.g.id).res[cur.n]=r;progress(null);if(won)count(cur.g.id,"won")}else cur.res=r;
-  finish(r,true);
-}
-function shareText(r){const g=cur.g,src=`share-${g.id}`;return `Daily Dividend · ${g.short} #${cur.n}${g.score(r)?" "+g.score(r):""}\n${r.g}\n${SITE}?src=${src}#play/${g.id}${cur.past?"/"+cur.n:""}`}
-function finish(r,fresh){
-  const g=cur.g, a=g.id==="guess"?CO.by[cur.p.id]:null;
-  const about=a?`${esc(a.s)}, ${esc(CO.cities[a.h]?countryName(CO.cities[a.h][0]):"")}. Founded ${esc(a.f)}, headquartered in ${esc(a.h)}. Revenue ${esc(low(CO.revBands[a.r]))}, employees ${esc(low(CO.empBands[a.e]))}. <a href="${esc(link(a.src))}" target="_blank" rel="noopener">Source ↗</a>`:"";
-  $("#ddRes").innerHTML=`<div class="dd-res"><h2>${a?(r.w?esc(a.n):`It was ${esc(a.n)}`):esc(g.said(r))}</h2><p>${a?`${esc(g.said(r))}. ${about}`:(r.w?"Every group is explained below.":"Here are the groups you missed. Each one is explained below.")}</p>
-    <div class="dd-pre" role="img" aria-label="Your result as coloured squares">${esc(r.g)}</div>
-    <div class="dd-r">${cur.n?`<button type="button" class="dd-b p" data-dd="share">Share result</button>`:""}<button type="button" class="dd-b" data-dd="stats">Stats</button></div>
-    <p class="dd-next" id="ddNext"></p></div>`;
-  if(!cur.past)clock(); else $("#ddNext").innerHTML=`<a href="#play/${g.id}">Play the latest one</a>`;
-  if(fresh)$("#ddRes").scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
-}
-const low=s=>String(s).replace(/^(Under|Over)/,m=>m.toLowerCase());
-const link=u=>/^https:\/\//.test(u||"")?u:"#";
-function clock(){
-  const f=()=>{const e=$("#ddNext");if(!e)return clearInterval(tick);
-    const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Athens",hour:"2-digit",minute:"2-digit",hourCycle:"h23",weekday:"short"}).formatToParts(new Date()),v=k=>(p.find(x=>x.type===k)||{}).value;
-    const m=1440-(+v("hour")*60+ +v("minute")), d=cur.g.id==="connections"?["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(v("weekday")):6;
-    const days=6-d; e.textContent=T.date!==athens()?"A new puzzle is on its way. Refresh the page in a few minutes.":days>0?`Next puzzle on Monday, in ${plural(days+(m>=720?1:0)||1,"day")}.`:`Next puzzle in ${Math.floor(m/60)} h ${m%60} min.`};
-  f();clearInterval(tick);tick=setInterval(f,30000);
-}
-
-/* ---------- sheets: how to play, stats, report ---------- */
-function sheet(){const d=document.createElement("dialog");d.id="ddS";d.setAttribute("aria-labelledby","ddSt");$("#dd").append(d);d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-x]"))d.close()})}
-function open(k){
-  const d=$("#ddS"),g=cur&&cur.g;if(!d||!g)return;
-  const shell=(t,b)=>`<div class="dd-dh"><h2 id="ddSt">${t}</h2><button type="button" data-x aria-label="Close">×</button></div><div class="dd-db">${b}</div>`;
-  if(k==="how")d.innerHTML=shell("How to play",g.how+`<button type="button" class="dd-b p" data-x>Play</button>`);
-  if(k==="stats"){const s=stats(g),me=cur.n?result(g.id,cur.n):null,c=g.hist.map(([l,v])=>[l,v,s.all.filter(x=>g.histKey(x)===v).length]),mx=Math.max(1,...c.map(x=>x[2]));
-    d.innerHTML=shell("Your stats",`<div class="dd-st"><div><b>${s.played}</b>played</div><div><b>${s.played?Math.round(100*s.won/s.played):0}%</b>won</div><div><b>${s.now}</b>${g.unit} streak</div><div><b>${s.best}</b>best streak</div></div>
-      <div class="dd-h">${c.map(([l,v,n])=>`<div><span>${l}</span><i class="${me&&g.histKey(me)===v?"me":""}" style="--w:${Math.round(100*n/mx)}%">${n}</i></div>`).join("")}</div>
-      <p class="dd-note">Streaks count puzzles solved on their own ${g.unit}. Stats are kept on this phone only.</p>`)}
-  if(k==="report"){d.innerHTML=shell("Report a mistake",`<form id="ddF" class="dd-db" style="padding:0"><p>Tell us what's wrong with ${esc(g.name)}${cur.n?` no. ${cur.n}`:""}. The Research Desk checks every report.</p>
-      <label>What's wrong?<textarea id="ddM" maxlength="1000" required placeholder="For example: the founding year of … should be …, according to …"></textarea></label>
-      <label>Your email, if you'd like a reply<input id="ddE" type="email" autocomplete="email" maxlength="120"></label><p class="dd-note" id="ddFm" role="status"></p><button class="dd-b p">Send report</button></form>`);
-    $("#ddF").onsubmit=report}
-  if(!d.open)d.showModal(); d.scrollTop=0;
-}
-async function report(e){
-  e.preventDefault();const m=$("#ddM").value.trim(),mail=$("#ddE").value.trim(),out=$("#ddFm"),b=$("#ddF button");
-  if(m.length<8){out.textContent="Please add a few words about the mistake.";return}
-  const live=(S.liveHosts||[]).some(h=>location.hostname===h||location.hostname.endsWith("."+h));
-  if(!S.contactFormKey||!live){out.textContent=`Reports only send from the live website. Please email ${S.email}.`;return}
-  b.disabled=true;out.textContent="Sending…";
-  try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:S.contactFormKey,subject:`Games: mistake reported · ${cur.g.name} ${cur.n?"#"+cur.n:"(preview)"}`,from_name:"The Daily Dividend",...(mail?{email:mail}:{}),game:cur.g.name,puzzle:cur.n,puzzle_id:cur.p.id||"",date:cur.date,message:m})});
-    const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)throw 0;
-    $("#ddF").innerHTML="<p>Thank you. We'll check it and correct the puzzle if it's wrong.</p>"}
-  catch(_){out.textContent=`That didn't send. Try again, or email ${S.email}.`;b.disabled=false}
-}
-async function share(){
-  const r=result(cur.g.id,cur.n);if(!r)return;const text=shareText(r),phone=matchMedia("(pointer:coarse)").matches;
-  if(phone&&navigator.share){try{await navigator.share({text});count(cur.g.id,"shared");return}catch(e){if(e&&e.name==="AbortError")return}}
-  try{await navigator.clipboard.writeText(text);toast("Result copied. Paste it anywhere.");count(cur.g.id,"shared")}catch(e){toast("Couldn't copy. Take a screenshot instead.")}
-}
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-dd]");if(!b||!cur)return;e.preventDefault();b.dataset.dd==="share"?share():open(b.dataset.dd)});
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&$("#dd")&&T&&T.date!==athens()){const was=T.date;get("today.json").then(t=>{if(t.date!==was&&!(cur&&cur.n&&saved()))mount(S)}).catch(()=>{})}});
-
-/* ---------- Guess the Company ---------- */
-const NAMES={US:"United States",GB:"United Kingdom",FR:"France",DE:"Germany",GR:"Greece",NL:"Netherlands",IT:"Italy",ES:"Spain",CH:"Switzerland",BE:"Belgium",IE:"Ireland",FI:"Finland",LU:"Luxembourg",CY:"Cyprus"};
-const SHORT={US:"USA",GB:"UK"};
-const countryName=c=>NAMES[c]||c;
-function km(a,b){const r=Math.PI/180,x=Math.sin((b[1]-a[1])*r/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin((b[2]-a[2])*r/2)**2;return 12742*Math.asin(Math.sqrt(x))}
-const cont=c=>c==="US"?"America":"Europe";
-/* compare a guess with the answer: [label, text, "g" | "y" | "", arrow] */
-function compare(c,a){
-  const hc=CO.cities[c.h],ha=CO.cities[a.h],arr=(x,y)=>x===y?"":x<y?"↑":"↓";
-  const num=(l,t,x,y,nearBy)=>[l,t,x===y?"g":Math.abs(x-y)<=nearBy?"y":"",arr(x,y)];
-  const band=s=>String(s).replace(/,000/g,"k").replace(/bn$/,"bn");
-  return [
-    ["Country",SHORT[hc[0]]||countryName(hc[0]),hc[0]===ha[0]?"g":cont(hc[0])===cont(ha[0])?"y":"",""],
-    ["HQ",c.h.replace(/ \(.*/,""),c.h===a.h?"g":km(hc,ha)<=100?"y":"",""],
-    ["Sector",c.s,c.s===a.s?"g":CO.fam[c.s]===CO.fam[a.s]?"y":"",""],
-    ["Index",c.x,c.x===a.x?"g":CO.indexFamilies.some(f=>f.includes(c.x)&&f.includes(a.x))?"y":"",""],
-    num("Founded",String(c.f),c.f,a.f,10),
-    num("Revenue",CO.revBands[c.r],c.r,a.r,1),
-    num("Employees",band(CO.empBands[c.e]),c.e,a.e,1)];
-}
-const SAY={g:"match",y:"close","":"no match"};
-function startGuess(){
-  const a=CO.by[cur.p.id], G=$("#ddG"), MAX=8; if(!a)throw new Error("missing company");
-  let list=(saved()||(result("guess",cur.n)||{}).l||[]).filter(i=>CO.by[i]).slice(0,MAX), over=!!result("guess",cur.n), at=-1, opts=[];
-  G.innerHTML=`<div class="dd-find" id="ddFind"><label for="ddI">Your guess <b id="ddLeft"></b></label><input id="ddI" type="text" role="combobox" aria-expanded="false" aria-controls="ddL" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" placeholder="Type a company name"><ul class="dd-list" id="ddL" role="listbox" aria-label="Companies" hidden></ul></div>
-    <div class="dd-key"><span><i style="background:var(--g)"></i>match</span><span><i style="background:var(--y)"></i>close</span><span><i style="background:var(--n)"></i>no</span><span>↑↓ answer is higher or lower</span></div><div class="dd-rows" id="ddR" aria-live="polite"></div>`;
-  const I=$("#ddI"),L=$("#ddL");
-  const row=(id,i,fresh)=>{const c=CO.by[id],t=compare(c,a);return `<div class="dd-row${fresh?" new":""}"><h3>${esc(c.n)}<span>${i+1} of ${MAX}</span></h3><div class="dd-ts">${t.map(([l,v,k,r],j)=>`<div class="dd-t ${k}" style="--i:${j}"><small>${l}</small><b${/[^\s-]{14}/.test(v)?` class="lg xl"`:/[^\s]{11}/.test(v)?` class="lg"`:""}>${esc(v)}${r?` <span aria-hidden="true">${r}</span>`:""}</b><span class="dd-vh">${SAY[k]}${r?`, the answer is ${r==="↑"?"higher":"lower"}`:""}</span></div>`).join("")}</div></div>`};
-  const draw=fresh=>{$("#ddR").innerHTML=list.map((id,i)=>[id,i]).reverse().map(([id,i])=>row(id,i,fresh&&i===list.length-1)).join("");$("#ddLeft").textContent=list.length?`${plural(MAX-list.length,"guess").replace("guesss","guesses")} left`:"8 guesses";$("#ddFind").hidden=over};
-  const shut=()=>{L.hidden=true;at=-1;I.setAttribute("aria-expanded","false");I.removeAttribute("aria-activedescendant")};
-  const paint=()=>{L.innerHTML=opts.length?opts.map((c,i)=>`<li role="option" id="ddo${i}" data-i="${i}" aria-selected="${i===at}">${esc(c.n)}<small>${esc(countryName(CO.cities[c.h][0]))}</small></li>`).join(""):`<li class="none">Not in our list. Try another company.</li>`;L.hidden=false;I.setAttribute("aria-expanded","true");at>=0?I.setAttribute("aria-activedescendant","ddo"+at):I.removeAttribute("aria-activedescendant")};
-  const look=()=>{const q=norm(I.value);if(!q)return shut();
-    const s=CO.find.filter(x=>!list.includes(x.c.id)).map(x=>[Math.min(...x.k.map(k=>k===q?0:k.startsWith(q)?1:q.length>1&&k.includes(q)?2:9)),x.c]).filter(x=>x[0]<9).sort((x,y)=>x[0]-y[0]||x[1].n.localeCompare(y[1].n));
-    opts=s.slice(0,7).map(x=>x[1]);at=opts.length?0:-1;paint()};
-  const pick=c=>{if(!c||over)return;I.value="";shut();list.push(c.id);const win=c.id===a.id;over=win||list.length>=MAX;progress(list.slice());draw(true);
-    if(over){const grid=list.map(i=>compare(CO.by[i],a).map(t=>({g:"🟩",y:"🟨"}[t[2]]||"⬜")).join("")).join("\n");I.blur();setTimeout(()=>{if(!cur||cur.p.id!==a.id)return;done(win,list.length,grid);const r=result("guess",cur.n);if(r){r.l=list;write()}},matchMedia("(prefers-reduced-motion: reduce)").matches?0:1000)}};
-  I.addEventListener("input",look);I.addEventListener("focus",()=>I.value&&look());I.addEventListener("blur",()=>setTimeout(shut,160));
-  I.addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){if(L.hidden||!opts.length)return;e.preventDefault();at=(at+(e.key==="ArrowDown"?1:-1)+opts.length)%opts.length;paint();$("#ddo"+at).scrollIntoView({block:"nearest"})}
-    else if(e.key==="Enter"){e.preventDefault();if(!L.hidden&&at>=0)pick(opts[at])}else if(e.key==="Escape")shut()});
-  L.addEventListener("pointerdown",e=>e.preventDefault());
-  L.addEventListener("click",e=>{const li=e.target.closest("[data-i]");if(li){pick(opts[+li.dataset.i]);if(!over)I.focus()}});
-  draw();
-}
-
-/* ---------- Finance Connections ---------- */
-const SQ=["🟨","🟩","🟦","🟪"];
-function startConnections(){
-  const gs=cur.p.groups, G=$("#ddG"), where=new Map(); gs.forEach((g,i)=>g.tiles.forEach(t=>where.set(t,i)));
-  if(gs.length!==4||where.size!==16)throw new Error("broken puzzle");
-  const was=result("connections",cur.n), st=saved()||{tries:was&&was.l||[]};
-  let tries=st.tries.filter(t=>t.length===4&&t.every(x=>where.has(x))), sel=[], order=shuffle([...where.keys()],(cur.n||99)*7+3), over=!!was, last=-1;
-  const right=t=>t.every(x=>where.get(x)===where.get(t[0])), solved=()=>tries.filter(right).map(t=>where.get(t[0])), miss=()=>tries.filter(t=>!right(t)).length;
-  const grp=(i,why)=>`<div class="dd-grp dd-l${i+1}${i===last?" new":""}"><b>${esc(gs[i].name)}</b><span>${gs[i].tiles.map(esc).join(", ")}</span>${why?`<p>${esc(gs[i].explain)}</p>`:""}</div>`;
-  const fs=t=>{const w=Math.max(...t.split(/[\s-]+/).map(x=>x.length));return w>11?".68rem":w>9?".78rem":w>7?".9rem":"1rem"};
-  function draw(){
-    const s=solved(),show=over?[...s,...[0,1,2,3].filter(i=>!s.includes(i))]:s, left=order.filter(t=>!show.includes(where.get(t)));
-    G.innerHTML=`${over?"":`<p class="dd-lead">Find four groups of four.</p>`}<div class="dd-solved" aria-live="polite">${show.map(i=>grp(i,over)).join("")}</div>
-      ${over?"":`<div class="dd-g" id="ddT" role="group" aria-label="Tiles">${left.map(t=>`<button type="button" aria-pressed="${sel.includes(t)}" style="--fs:${fs(t)}">${esc(t)}</button>`).join("")}</div>
-      <div class="dd-mis"><span>Mistakes left</span>${[0,1,2,3].map(i=>`<i class="${i<4-miss()?"":"u"}"></i>`).join("")}<span class="dd-vh">${4-miss()}</span></div>
-      <div class="dd-act"><button type="button" class="dd-b" id="ddSh">Shuffle</button><button type="button" class="dd-b" id="ddCl" ${sel.length?"":"disabled"}>Clear</button><button type="button" class="dd-b p" id="ddGo" ${sel.length===4?"":"disabled"}>Submit</button></div>`}`;
-    last=-1; if(over)return;
-    $$("#ddT button").forEach((b,i)=>b.onclick=()=>{const t=left[i];if(sel.includes(t))sel=sel.filter(x=>x!==t);else if(sel.length<4)sel.push(t);else return toast("Four tiles at most");
-      b.setAttribute("aria-pressed",sel.includes(t));$("#ddCl").disabled=!sel.length;$("#ddGo").disabled=sel.length!==4});
-    $("#ddSh").onclick=()=>{order=shuffle(order,Math.floor(Math.random()*1e9)+1);draw()};
-    $("#ddCl").onclick=()=>{sel=[];draw()};
-    $("#ddGo").onclick=go;
-  }
-  function go(){
-    if(sel.length!==4||over)return; const key=t=>t.slice().sort().join("|");
-    if(tries.some(t=>key(t)===key(sel)))return toast("You've tried that one");
-    const t=sel.slice(); tries.push(t); progress({tries});
-    if(right(t)){last=where.get(t[0]);sel=[]}
-    else{const c=[0,0,0,0];t.forEach(x=>c[where.get(x)]++);toast(Math.max(...c)===3?"One away":"Not a group")}
-    if(solved().length===4||miss()>=4){over=true;const w=solved().length===4;draw();done(w,miss(),tries.map(x=>x.map(y=>SQ[where.get(y)]).join("")).join("\n"));const r=result("connections",cur.n);if(r){r.l=tries;write()}return}
-    draw(); if(!right(t)&&$("#ddT"))$("#ddT").classList.add("no");
-  }
-  draw();
-}
-
+function mount(society){S=society;
+  if(T&&CO&&(T.preview||T.date===athens()))return show();
+  read();Promise.all([get(DIR+"today.json"),CO||get(DIR+"companies.json")]).then(([t,c])=>{if(!t||t.v!==2)throw 0;T=t;T.days=T.days||[];if(!CO){CO=c;BY=Object.fromEntries(c.companies.map(x=>[x.id,x]));c.groups.forEach(([g,l])=>l.forEach(s=>GRP[s]=g))}
+    if(!T.preview){tidy();write()}show()}).catch(fail)}
+addEventListener("hashchange",()=>{if(!/^#play(\/|$)/.test(location.hash))frame(false)});
+/* back on the page after midnight: fetch the new day, unless a game is open */
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&$("#ddApp")&&T&&!T.preview&&T.date!==athens()&&D&&(D.scr==="home"||D.scr==="bell")){T=null;mount(S)}});
 window.AFPlay={markup,mount};
 })();
