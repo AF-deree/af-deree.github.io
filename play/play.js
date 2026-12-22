@@ -1,11 +1,13 @@
 /* The Daily Dividend: the Society's games page (dereeafsociety.com/#play).
    index.html loads this file only when #play opens. Routes:
-     #play · #play/guess · /connections · /grid · /higher · /termle · /call · /bell · /past
+     #play · #play/guess · /connections · /grid · /higher · /termle · /call · /bell · /past · /board · /join · /rules
      #play/<date> and #play/<date>/<game>   a past day, for practice: never saved, never counted
 
    Each day is one file, data/games/p/<date>.json, written by tools/games.py. Nothing here needs editing from day to day.
    Safety: text from data files only ever goes in as text (h() uses append), never as HTML.
-   Privacy: results live in this browser's localStorage ("af-play"). No cookies, no accounts.
+   Privacy: results live in this browser's localStorage ("af-play"). No cookies. Only players who join the leaderboard send anything:
+   their moves go to the Society's Google Apps Script ("board" in data/games/config.json), which works out the score itself.
+   While "board" is empty, everything about the leaderboard is hidden.
    Every move is saved in D.g, so a server can replay a day and work out the score itself. */
 (function(){
 "use strict";
@@ -14,7 +16,7 @@ const NAMES=["Guess the Company","Connections","Finance Grid","Higher or Lower",
 const DO=["Eight guesses · 1 point less per extra guess","Four groups of four · 4 points less per mistake","Nine cells · 1 point each, 3 more for all nine","1 point per right call, up to 10","Six tries · 2 points less per extra try"];
 const CC={US:"USA",CH:"Switzerland",GB:"UK",IT:"Italy",IE:"Ireland",BE:"Belgium",CY:"Cyprus",FR:"France",FI:"Finland",NL:"Netherlands",GR:"Greece",DE:"Germany",ES:"Spain",LU:"Luxembourg"};
 const SEC={Financials:["Financials","Banks, insurers, funds"],"Technology and media":["Tech","Software, chips, media"],Healthcare:["Health","Pharma, devices"],Consumer:["Consumer","Food, retail, luxury, travel"],Industry:["Industry","Cars, planes, building"],Energy:["Energy","Oil, gas, utilities"]};
-let S=null,T=null,CO=null,BY=null,GRP={},WL=null,P=null,D=null,COLS=null,cur=null,past=null,fx=null,tick=null,token=0,mounted="";
+let S=null,T=null,CFG={},LB="",CO=null,BY=null,GRP={},WL=null,P=null,D=null,COLS=null,cur=null,past=null,fx=null,tick=null,token=0,mounted="";
 
 /* ---------- helpers ---------- */
 const get=(u,t)=>fetch(u,{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(u);return t?r.text():r.json()});
@@ -43,6 +45,18 @@ function tidy(){for(const d in mem.days){const x=mem.days[d];if(d<T.date&&x.g){i
 const played=d=>{const x=mem.days[d];return !!(x&&x.order&&x.order.length)};
 function streak(){if(!T||T.preview)return 0;let d=T.date,n=0;if(!played(d))d=addDays(d,-1);while(played(d)){n++;d=addDays(d,-1)}return n}
 
+/* ---------- leaderboard: sending moves ---------- */
+const lbOn=()=>!!LB&&!!T;   // joining opens before launch; scores are only sent once the games are live
+const moves=g=>{const x=D.g[g];return g===0?[...x.q]:g===1?x.tries.map(t=>[...t]):g===2?x.c.map(c=>c?c.id:null):g===3?[...x.log]:[...x.q]};
+/* plain text on purpose: the browser then sends it straight away, without asking Google for permission first */
+const ask=b=>fetch(LB,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(b)}).then(r=>r.json());
+/* moves wait in mem.q until they arrive, so a lost connection doesn't lose a score */
+function send(x){if(!lbOn()||T.preview||past||!mem.me)return;mem.q=[...(mem.q||[]),x].slice(-40);write();flush()}
+let busy=false;
+async function flush(){if(busy||!lbOn()||T.preview||!mem.me)return;busy=true;
+  try{while((mem.q||[]).length&&mem.me){const r=await ask({...mem.q[0],token:mem.me.token});if(r.ok||["late","bad","moves"].includes(r.e)){mem.q=mem.q.slice(1);boards={};write()}else{if(r.e==="login"){mem.me=null;write()}break}}}catch(e){}busy=false}
+let boards={},period="month";
+
 /* ---------- sound (made in the browser, no files) ---------- */
 let AC,OUT;
 function ac(){if(mem.mute)return null;try{if(!AC){try{navigator.audioSession.type="playback"}catch{}AC=new (window.AudioContext||window.webkitAudioContext)();OUT=AC.createDynamicsCompressor();const g=AC.createGain();g.gain.value=1.5;OUT.connect(g).connect(AC.destination)}if(AC.state!=="running")AC.resume();return AC}catch{return null}}
@@ -54,7 +68,7 @@ const SND={tap(){noise(0,.03,.5,1800)},print(){for(let i=0;i<9;i++)noise(i*.075,
 const total=()=>D.order.reduce((s,g)=>s+D.pts[g],0);
 const base=()=>"#play"+(past?"/"+past:"");
 function go(s){const u=base()+(s==="home"?"":"/"+(typeof s==="number"?SLUG[s]:s));if(location.hash===u)show();else location.hash=u}
-function finish(g,p){document.querySelectorAll(".d-toast").forEach(x=>x.remove());D.pts[g]=p;D.order.push(g);D.fin[g]=true;p>0?SND.win():SND.bad();say(`${NAMES[g]} finished, ${p} points`);count(SLUG[g]+(p>0?" won":" lost"));if(D.order.length===5)count("all five played")}
+function finish(g,p){document.querySelectorAll(".d-toast").forEach(x=>x.remove());D.pts[g]=p;D.order.push(g);D.fin[g]=true;p>0?SND.win():SND.bad();say(`${NAMES[g]} finished, ${p} points`);count(SLUG[g]+(p>0?" won":" lost"));if(D.order.length===5)count("all five played");send({a:"game",d:cur,g,m:moves(g)})}
 /* ---------- candle ---------- */
 function candle(u,o={}){const pos=D.order.filter(g=>D.pts[g]>0), neg=D.order.filter(g=>D.pts[g]<=0), P=pos.reduce((s,g)=>s+D.pts[g],0), N=-neg.reduce((s,g)=>s+D.pts[g],0);
   const left=[0,1,2,3,4].filter(g=>!D.order.includes(g));
@@ -72,9 +86,9 @@ function hero(){const u=3.6,base=18,t=total(),land=D.land;D.land=null;
 
 const em=g=>h("span.em",{style:`background:var(--p${g})`,"aria-hidden":"true"},h("i",null,CODE[g]));
 /* the last 28 days, one spoke each, coloured by game */
-function ring(size){const C=size/2,R=size*.2,end=past?athens():T.date||athens(),days=[...Array(28)].map((_,i)=>{const d=addDays(end,i-27),x=!past&&d===cur?D:T.preview&&i===27?D:mem.days[d];return [0,1,2,3,4].map(g=>Math.max(0,x&&x.pts&&x.pts[g]||0))}),mx=Math.max(30,...days.map(d=>d.reduce((a,b)=>a+b,0))),k=(size*.48-R)/mx,o=[];
+function ring(size,theirs){const C=size/2,R=size*.2,end=past?athens():T.date||athens(),days=[...Array(28)].map((_,i)=>{const d=addDays(end,i-27);if(theirs){const k=theirs.find(z=>z[0]===d);return k?k.slice(1,6).map(v=>Math.max(0,+v||0)):[0,0,0,0,0]}const x=!past&&d===cur?D:T.preview&&i===27?D:mem.days[d];return [0,1,2,3,4].map(g=>Math.max(0,x&&x.pts&&x.pts[g]||0))}),mx=Math.max(30,...days.map(d=>d.reduce((a,b)=>a+b,0))),k=(size*.48-R)/mx,o=[];
   days.forEach((d,i)=>{const a=-Math.PI/2+i*2*Math.PI/28,x=Math.cos(a),y=Math.sin(a);let r=R;if(!d.some(Boolean))o.push(h("circle",{cx:C+(R+4)*x,cy:C+(R+4)*y,r:size*.012,fill:"#98A0A6"}));d.forEach((v,g)=>{if(v<=0)return;const z=r+v*k;o.push(h("line",{x1:C+r*x,y1:C+r*y,x2:C+z*x,y2:C+z*y,stroke:HEX[g],"stroke-width":i===27?size*.07:size*.045}));r=z})});
-  return h("svg",{width:size,height:size,viewBox:`0 0 ${size} ${size}`,role:"img","aria-label":"Your ring: one spoke for each of the last 28 days"},o,h("circle",{cx:C,cy:C,r:R-size*.02,fill:"#fff",stroke:"#0F151A","stroke-width":size*.018}))}
+  return h("svg",{width:size,height:size,viewBox:`0 0 ${size} ${size}`,role:"img","aria-label":(theirs?"This player's ring":"Your ring")+": one spoke for each of the last 28 days"},o,h("circle",{cx:C,cy:C,r:R-size*.02,fill:"#fff",stroke:"#0F151A","stroke-width":size*.018}))}
 const tomorrow=()=>{const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Athens",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()),v=k=>+p.find(x=>x.type===k).value,m=1440-v("hour")*60-v("minute");return T.date&&T.date!==athens()?"Today's games are on their way. Try again in a few minutes.":`New games at midnight, in ${Math.floor(m/60)} h ${m%60} min.`};
 
 /* ---------- screens ---------- */
@@ -82,23 +96,24 @@ const V={};
 V.home=()=>{const left=[0,1,2,3,4].filter(g=>!D.order.includes(g)),all=!left.length,s=streak();
   const btn=D.call==null?h("button.btn.yl",{on(){SND.tap();go("call")}},"Call your close"):all?h("button.btn.bl",{on(){go("bell")}},D.rung?"See today's close":"Ring the closing bell"):null;
   return [h("header.top",null,h("b.x",null,"THE DAILY DIVIDEND"),h("span.pill.x",null,T.preview?"PREVIEW":past?"PAST DAY":s?s+(s===1?" DAY":" DAYS"):"DAY "+T.n)),
-    T.preview?h("p.note",null,"Preview with test puzzles. Nothing is saved or counted until launch."):past?h("p.note",null,nice(past)+". For practice: it doesn't count. ",h("a",{href:"#play"},"Play today")):null,hero(),
+    T.preview?h("p.note",null,"Preview with test puzzles. Scores start counting on launch day."):past?h("p.note",null,nice(past)+". For practice: it doesn't count. ",h("a",{href:"#play"},"Play today")):null,hero(),
     btn&&h("div.row",{style:"margin:20px 16px 8px"},btn),
     D.call==null&&h("p.hint",{style:"padding-top:6px"},"Guess your score for today first. Then play the five games to hit it."),
     all&&D.rung&&!past&&h("p.hint",{style:"padding-top:6px"},tomorrow()),
     h("div",{style:"margin-top:10px;display:grid"},[...left,...D.order].map(g=>{const done=D.order.includes(g);return h("button.game",{on(){SND.tap();go(D.call==null?"call":g)}},em(g),h("span",{style:"flex:1"},h("b.x",null,NAMES[g]),h("small",null,done?"Played · tap to look back":DO[g])),done?h("b.x",null,sg(D.pts[g])):h("span.go.x",null,"PLAY"))})),
     !past&&h("div.ringrow.box",null,ring(74),h("div",null,h("b.x",{style:"font-size:16px"},"Your ring"),h("p",{style:"font-size:13px"},"Your last 28 days. The more you score, the longer the spoke."))),
+    lbOn()&&!past&&h("button.game.lbrow.box",{on(){SND.tap();go("board")}},h("span.cup",{"aria-hidden":"true"},"1"),h("span",{style:"flex:1"},h("b.x",null,"Leaderboard"),h("small",null,mem.me?"Playing as "+mem.me.nick:"Join with a nickname and win a prize")),h("span.go.x",null,"OPEN")),
     h("div.foot",null,!all&&D.order.length>0&&h("p",{style:"margin-bottom:12px"},h("button",{style:"width:100%",on(){go("bell")}},"Close the day now with "+D.order.length+(D.order.length>1?" blocks":" block"))),
       h("div.row",null,h("button",{style:"flex:1","aria-pressed":String(!mem.mute),on(){mem.mute=!mem.mute;write();draw();SND.good()}},mem.mute?"Sound: off":"Sound: on"),h("button",{style:"flex:1","aria-pressed":String(!!mem.hc),on(){mem.hc=!mem.hc;write();draw()}},mem.hc?"High contrast: on":"High contrast: off")),
-      h("div.links",null,h("button",{on:howTo},"How scoring works"),T.days.length>1&&h("a",{href:"#play/past"},"Past days"),h("button",{on:report},"Report a mistake")),
-      h("p",{style:"margin-top:8px;font-weight:500"},"Your results stay on this phone: no account, no cookies. For learning, not investment advice. By the Accounting & Finance Society, Deree."))]};
+      h("div.links",null,h("button",{on:howTo},"How scoring works"),T.days.length>1&&h("a",{href:"#play/past"},"Past days"),lbOn()&&h("a",{href:"#play/rules"},"Prize and rules"),h("button",{on:report},"Report a mistake")),
+      h("p",{style:"margin-top:8px;font-weight:500"},(mem.me&&lbOn()?"Your moves go to the leaderboard. No cookies.":"Your results stay on this phone: no account, no cookies.")+" For learning, not investment advice. By the Accounting & Finance Society, Deree."))]};
 V.past=()=>[h("header.top",null,h("a.back.x",{href:"#play",style:"text-decoration:none;display:inline-flex;align-items:center"},"‹ Home"),h("b.x",null,"PAST DAYS")),h("p.hint",null,"Any day you missed, for practice. It doesn't change your streak or your ring."),
   h("div.past",null,T.days.filter(x=>x[1]!==T.date).reverse().slice(0,120).map(([n,d])=>h("a",{href:"#play/"+d},h("span",null,nice(d)),h("b.x",null,played(d)?sg(mem.days[d].order.reduce((s,g)=>s+mem.days[d].pts[g],0)):"Play"))))];
 V.call=()=>{const set=v=>{D.draft=Math.max(0,Math.min(58,v));SND.tap();save();draw()};
-  return [h("header.top",null,h("button.back.x",{on(){go("home")}},"‹ Back"),h("b.x",null,"BEFORE THE BELL")),h("section.call",null,h("h1.x",{style:"font-size:38px"},"Call your close"),h("p",{style:"font-size:17px"},"How many points will you make today? Five games, 58 at most. Finish within 3 points of your call and you win 5 more."),
+  return [h("header.top",null,h("button.back.x",{on(){go("home")}},"‹ Back"),h("b.x",null,"BEFORE THE BELL")),h("section.call",null,h("h1.x",{style:"font-size:38px"},"Call your close"),h("p",{style:"font-size:17px"},"How many points will you make today? Five games, 58 at most. Play all five, finish within 3 points of your call, and you win 5 more."),
     h("div.row",{style:"margin:auto 0"},h("button.btn.step",{"aria-label":"One less",on(){set(D.draft-1)}},"−"),h("div.n.x",{"aria-live":"polite"},String(D.draft)),h("button.btn.step",{"aria-label":"One more",on(){set(D.draft+1)}},"+")),
     h("div.row",null,[["Careful",25],["Steady",35],["Bold",48]].map(([t,v])=>h("button.chip",{"aria-pressed":String(D.draft===v),on(){set(v)}},t+" "+v))),
-    h("button.btn.ink",{style:"flex:none",on(){D.call=D.draft;SND.stamp();SND.good();count("called their close");save();go("home")}},"Lock it in"))]};
+    h("button.btn.ink",{style:"flex:none",on(){D.call=D.draft;SND.stamp();SND.good();count("called their close");send({a:"call",d:cur,call:D.call});save();go("home")}},"Lock it in"))]};
 const head=(g,r,sub)=>[h("header.top",null,h("button.back.x",{on(){SND.tap();go("home")}},"‹ Home"),h("span.pill.x",null,r)),h("section.head",{style:`background:var(--p${g})`},h("div.box",null,em(g),h("span",{style:"flex:1"},h("h1.x",null,NAMES[g]),h("small",null,sub))))];
 const endDock=(g,t)=>{const seen=D.landed&&D.landed.includes(g);return h("div.dock.pop",null,h("div.end",null,em(g),h("div",{style:"flex:1"},h("b.x",{style:"font-size:18px"},t),h("div",{style:"font-size:14px"},seen?"In today's candle.":D.pts[g]>0?"Your block is ready.":"This one cuts your candle.")),h("div.pts.x",{style:`color:${D.pts[g]>0?"var(--gn)":"var(--rd)"}`},sg(D.pts[g]))),h("div.row",null,h("button.btn"+(seen?"":".yl"),{on(){if(!seen){D.land=g;D.landed=[...(D.landed||[]),g];save()}go("home")}},seen?"Back to the candle":D.pts[g]>0?"Drop it in the candle":"See the candle")))};
 const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
@@ -156,17 +171,55 @@ addEventListener("keydown",e=>{if(!$("#ddApp")||$("dialog[open]")||D?.scr!==4||D
 function shareText(t,hit){return `The Daily Dividend, ${T.preview?"preview":nice(cur,{day:"numeric",month:"short"})}\nClosed at ${sg(t)}, called ${D.call}${hit?" 🔔 Called it!":""}\n${D.order.map(g=>(D.pts[g]>0?EMO[g]:"🔻")+sg(D.pts[g])).join(" ")}\n${SITE}?src=share-day#play`}
 async function share(text){SND.tap();if(matchMedia("(pointer:coarse)").matches&&navigator.share){try{await navigator.share({text});count("shared");return}catch(e){if(e&&e.name==="AbortError")return}}
   try{await navigator.clipboard.writeText(text);toast("Result copied. Paste it anywhere.");count("shared")}catch(e){toast("Couldn't copy. Take a screenshot instead.")}}
-V.bell=()=>{const t=total(),d=Math.abs(t-D.call),hit=d<=3,Z=t+(hit?5:0),full=D.order.length===5;if(!D.rung||fx==="ring"){SND.bell();SND.stamp()}if(full&&!D.rung){D.rung=true;save()}
+V.bell=()=>{const t=total(),d=Math.abs(t-D.call),full=D.order.length===5,hit=full&&d<=3,Z=t+(hit?5:0);if(!D.rung||fx==="ring"){SND.bell();SND.stamp()}if(full&&!D.rung){D.rung=true;save()}
   return [h("header.top",null,h("button.back.x",{on(){go("home")}},full?"‹ Home":"‹ Keep playing"),h("span.pill.x",null,"CLOSED")),h("section.close",null,h("h1.x",{style:"font-size:30px"},"Closing bell"),
-    h("div.row",{style:"justify-content:space-between;margin-top:10px"},h("div.x",{style:"font-size:min(76px,19vw);letter-spacing:-.05em;flex:none"},sg(Z)),h("div.stamp.x",{style:hit?"color:var(--yl)":""},hit?"CALLED IT!":d<=8?"SO CLOSE":t>D.call?"BEAT IT":"MISSED")),
+    h("div.row",{style:"justify-content:space-between;margin-top:10px"},h("div.x",{style:"font-size:min(76px,19vw);letter-spacing:-.05em;flex:none"},sg(Z)),h("div.stamp.x",{style:hit?"color:var(--yl)":""},!full?"SO FAR":hit?"CALLED IT!":d<=8?"SO CLOSE":t>D.call?"BEAT IT":"MISSED")),
     h("div.sum.box",null,h("div",{style:"padding-left:10px"},candle(3,{mid:true})),!past&&h("div",{style:"text-align:center;font-size:13px"},ring(168),h("div",{style:"margin-top:8px"},"Today joins your 28-day ring"))),
     h("div.bill",null,D.order.map(g=>[h("span",null,NAMES[g]),h("b",null,sg(D.pts[g]))]),h("span",null,`Your call: ${D.call}, ${d===0?"exactly right":d+(d===1?" point":" points")+" away"}`),h("b",null,hit?"+5":"0")),
     h("div.row",null,h("button.btn.yl",{on(){share(shareText(Z,hit))}},"Share result"),h("button.btn",{on(){go("home")}},full?"Done":"Keep playing")),
+    lbOn()&&!past&&h("div.row",{style:"margin-top:14px"},h("button.btn",{on(){go(mem.me?"board":"join")}},mem.me?"See the leaderboard":"Put this on the leaderboard")),
     h("p",{style:"margin-top:16px;font-size:14px"},past?"A past day, for practice.":T.preview?"Preview day.":full?tomorrow():"You can still play the other games until midnight."))]};
+
+/* ---------- leaderboard screens ---------- */
+const lbTop=t=>h("header.top",null,h("button.back.x",{on(){go(t==="LEADERBOARD"?"home":"board")}},t==="LEADERBOARD"?"‹ Home":"‹ Leaderboard"),h("b.x",null,t));
+V.board=()=>{const b=boards[period],me=mem.me;
+  if(!b){boards[period]="…";fetch(LB+"?p="+period).then(r=>r.json()).then(r=>{if(!r.ok)throw 0;boards[period]=r}).catch(()=>{boards[period]="x"}).then(()=>{if(D&&D.scr==="board"&&$("#ddApp"))draw()})}
+  const ready=b&&b.rows,mine=ready&&me?b.rows.findIndex(r=>r.id===me.id):-1,S2=CFG.season;
+  return [lbTop("LEADERBOARD"),h("section.lbhead",null,h("h1.x",null,"Biggest rings"),h("p",null,"Points from every game you finish. "+(S2?`${S2.name} runs until ${nice(S2.end,{day:"numeric",month:"long"})}.`:"")),
+      h("div.row",{style:"margin-top:14px"},[["month",nice(T.date||athens(),{month:"long"})],["season",S2?S2.name:"Semester"]].map(([k,t])=>h("button.chip",{"aria-pressed":String(period===k),on(){period=k;SND.tap();draw()}},t)))),
+    !me&&h("div.row",{style:"margin:18px 16px 4px"},h("button.btn.yl",{on(){go("join")}},"Join the leaderboard")),
+    b==="x"?h("div.load",null,h("p",{style:"margin-bottom:14px"},"The leaderboard didn't load."),h("button.btn",{on(){boards={};draw()}},"Try again")):!ready?h("p.load",null,"Loading the leaderboard…"):!b.rows.length?h("p.load",null,T.preview?"Scores start on "+(T.start?nice(T.start):"launch day")+". Join now and you're ready.":"No scores yet. The first one could be yours."):
+    h("ol.lb",null,b.rows.map((r,i)=>h("li"+(i===mine?".me":"")+(i<3?".pod":""),null,h("b.x.rk",null,String(i+1)),r.k?ring(i<3?64:44,r.k):h("span.nor"),h("span",{style:"flex:1"},h("b",null,r.n,i===mine?" (you)":""),h("small",null,r.d+(r.d===1?" day":" days"))),h("b.x",null,String(r.t))))),
+    ready&&me&&mine<0&&h("p.hint",{style:"padding-bottom:10px"},T.preview?"You're in. Your scores will appear here from launch day.":b.n>b.rows.length?"You're outside the top "+b.rows.length+" for now.":"Finish a game today and you'll appear here in a minute or two."),
+    h("div.foot",null,h("div.links",null,h("a",{href:"#play/rules"},"Prize and rules"),h("a",{href:"privacy/#games"},"Privacy"),me&&h("button",{on:leave},"Delete me from the leaderboard")),me&&h("p",{style:"font-weight:500"},"Playing as "+me.nick+"."))]};
+const SAY={email:"Use your ACG email, ending in @acg.edu.",nick:"3 to 16 letters or numbers. Spaces, dots and dashes are fine in the middle.",taken:"That nickname is taken. Try another.",word:"Please pick another nickname.",wait:"You've asked for three codes. Try again in an hour.",full:"A lot of people are joining today and we've run out of emails. Try again tomorrow: today's games are still yours to play.",wrong:"That code isn't right. Check the email and try again.",expired:"That code has run out. Ask for a new one."};
+const oops=e=>SAY[e]||"Something went wrong. Check your connection and try again.";
+let form={email:"",nick:"",step:1,msg:"",busy:false};
+V.join=()=>{const f=form,two=f.step===2,I=(id,l,at)=>h("label.fld",{for:id},h("span",null,l),h("input",{id,...at}));
+  const go1=async()=>{f.email=$("#ddEm").value.trim();f.nick=$("#ddNk").value.trim();f.busy=true;f.msg="Sending your code…";draw();try{const r=await ask({a:"code",email:f.email,nick:f.nick});if(r.ok){f.step=2;f.msg=(r.back?"Welcome back, "+r.nick+". ":"")+"We've sent a code to "+f.email+". It can take a minute. Check the junk folder too."}else f.msg=oops(r.e)}catch(e){f.msg=oops()}f.busy=false;if(D.scr==="join")draw()};
+  const go2=async()=>{const code=$("#ddCd").value;f.busy=true;f.msg="Checking…";draw();try{const r=await ask({a:"verify",email:f.email,code});if(r.ok){mem.me={id:r.id,nick:r.nick,token:r.token};mem.q=[];write();count("joined leaderboard");
+      const games=D.order.map(g=>({a:"game",d:cur,g,m:moves(g)})),c=D.call!=null?[{a:"call",d:cur,call:D.call}]:[];(games.length?[...games,...c]:c).forEach(send);
+      form={email:"",nick:"",step:1,msg:"",busy:false};SND.win();boards={};go("board");toast("You're in, "+r.nick);return}f.msg=oops(r.e);if(r.e==="expired"||r.e==="taken")f.step=1}catch(e){f.msg=oops()}f.busy=false;if(D.scr==="join")draw()};
+  return [lbTop("JOIN"),h("section.call",{style:"justify-content:flex-start"},h("h1.x",{style:"font-size:32px"},two?"Enter your code":"Join the leaderboard"),
+    h("p",null,two?"Six numbers, from the email we just sent.":"Pick the nickname everyone will see. Your email is only used to check you're at Deree and to contact winners. It's never shown."),
+    h("form",{id:"ddJf",style:"display:grid;gap:14px"},two?I("ddCd","Code",{inputmode:"numeric",autocomplete:"one-time-code",maxlength:7}):[I("ddNk","Nickname",{type:"text",autocomplete:"off",maxlength:16,value:f.nick,placeholder:"For example: Bull Run"}),I("ddEm","ACG email",{type:"email",autocomplete:"email",maxlength:80,value:f.email,placeholder:"you@acg.edu"})],
+      h("p",{role:"status",style:"min-height:44px;font-weight:700"},f.msg),h("div.row",null,h("button.btn.ink",{disabled:f.busy,on(e){e.preventDefault();two?go2():go1()}},two?"Join":"Send me a code"))),
+    two&&h("button.txt",{on(){f.step=1;f.msg="";draw()}},"Change email or ask for a new code"),
+    h("p",{style:"font-size:13px"},"By joining you accept the ",h("a",{href:"#play/rules"},"rules")," and our ",h("a",{href:"privacy/#games"},"privacy notice"),". Already joined on another phone? Use the same email."))]};
+function leave(){const d=dialog(h("h2.x",null,"Delete your entry?"),h("p",null,"This removes your nickname, your email and all your leaderboard points for good. Your results on this phone stay."),h("p",{role:"status",id:"ddLv"}),h("div.row",null,h("button.btn",{on(){d.close()}},"Keep it"),h("button.btn.rd",{on:async()=>{$("#ddLv").textContent="Deleting…";try{const r=await ask({a:"leave",token:mem.me.token});if(!r.ok&&r.e!=="login")throw 0;mem.me=null;mem.q=[];write();boards={};d.close();draw();toast("Deleted")}catch(e){$("#ddLv").textContent=oops()}}},"Delete")))}
+V.rules=()=>{const s=CFG.season,L=(t,...x)=>[h("h2.x",null,t),...x.map(y=>h("p",null,y))];
+  return [lbTop("RULES"),h("section.rules",null,h("h1.x",null,"Prize and rules"),
+    L("The prize","One winner each semester gets a €25 voucher and a certificate signed by the Society."+(s?` ${s.name} runs from ${nice(s.start)} to ${nice(s.end)}.`:"")),
+    L("Who can win","Any Deree student with an ACG email, including Desk and board members. One account per person.","Joining is optional: you can play every day without it. Anyone who can see future puzzles, such as the President, plays without joining the leaderboard."),
+    L("How points work","Your points from all five games add up, day after day. The winner is the player with the most points in the semester. If two are level, the one who played more days wins, then the one who got there first.","The first result you send for each game is the one that counts. Past days are for practice and don't count.","The 5-point bonus for calling your close needs all five games, and your call must arrive before your first result."),
+    L("Fair play","Our server replays every game and works out the points itself. Don't use scripts, extra accounts or answers from someone else. We may hide a nickname or remove points that break these rules, and we check the winner's games before we announce."),
+    L("After the semester","We email the winner at their ACG address within a week. If we hear nothing for 14 days, the prize goes to the next player."),
+    L("Questions","Use “Report a mistake” on the games page, or write to "+(S.email||"dc.afsoc@acg.edu")+". The Accounting & Finance Society runs the games. They are not an official Deree competition."),
+    h("p",null,h("a",{href:"privacy/#games"},"How we handle your data")))]};
 
 /* ---------- windows: scoring, report ---------- */
 function dialog(...kids){const d=h("dialog",{"aria-label":"The Daily Dividend"},h("div.dlg",null,...kids));d.addEventListener("click",e=>{if(e.target===d)d.close()});d.addEventListener("close",()=>d.remove());$("#ddApp").after(d);d.showModal();return d}
-function howTo(){const d=dialog(h("h2.x",null,"How scoring works"),h("p",null,"Call how many points you'll make, then play. Each game adds a block to today's candle. Finish within 3 points of your call and you get 5 more."),
+function howTo(){const d=dialog(h("h2.x",null,"How scoring works"),h("p",null,"Call how many points you'll make, then play. Each game adds a block to today's candle. Play all five and finish within 3 points of your call to get 5 more."),
   h("div.score",null,NAMES.map((n,g)=>[em(g),h("span",null,h("b",null,n),h("br"),DO[g].split(" · ").pop()),h("b.x",null,"up to "+MAX[g])])),h("p",null,"Lose a game and it cuts 3 points off your candle, or 4 in Connections. Everyone gets the same five games, and new ones arrive at midnight in Athens."),h("button.btn.yl",{on(){d.close()}},"Got it"))}
 function report(){const m=h("textarea",{id:"ddM",maxlength:1000,placeholder:"For example: this company was founded in 1911, not 1921, according to …","aria-label":"What's wrong?"}),e=h("input",{id:"ddE",type:"email",autocomplete:"email",maxlength:120,placeholder:"Your email, only if you'd like a reply","aria-label":"Your email, optional"}),o=h("p",{role:"status"}),b=h("button.btn.yl",{on:send},"Send report");
   const d=dialog(h("h2.x",null,"Report a mistake"),h("p",null,"Tell us which game and what's wrong. We check every report."),m,e,o,h("div.row",null,h("button.btn",{on(){d.close()}},"Cancel"),b));
@@ -192,17 +245,17 @@ function show(){
   open(cur).then(s=>{if(my!==token||!$("#ddApp"))return;
     P=s.P;COLS=P.r.cols.map(col);
     if(!s.D){const m=!past&&!T.preview&&mem.days[cur];s.D=m&&m.g?heal(m):blank()} D=s.D;
-    const g=SLUG.indexOf(want); let v=g>=0?g:["call","bell","past"].includes(want)?want:"home";
-    if(v!=="call"&&v!=="past"&&v!=="home"&&D.call==null)v="call"; if(v==="call"&&D.call!=null)v="home"; if(v==="bell"&&!D.order.length)v="home";
+    const g=SLUG.indexOf(want); let v=g>=0?g:(["call","bell","past"].includes(want)||["board","join","rules"].includes(want)&&lbOn()&&!past)?want:"home";
+    const side=["past","board","join","rules"].includes(v);if(v==="join"&&mem.me)v="board";if(v!=="call"&&!side&&v!=="home"&&D.call==null)v="call"; if(v==="call"&&D.call!=null)v="home"; if(v==="bell"&&!D.order.length)v="home";
     if(v==="bell")fx="ring"; D.scr=v; if(g>=0&&v===g&&!D.fin[g]&&!(D.on||[]).includes(g)){D.on=[...(D.on||[]),g];save();count(SLUG[g]+" played")}
-    frame(v!=="home"&&v!=="past");draw();scrollTo(0,0);dispatchEvent(new Event("scroll"));
+    frame(!["home","past","board","rules"].includes(v));draw();scrollTo(0,0);dispatchEvent(new Event("scroll"));
     if(v===4&&!WL)get("play/words5.txt",1).then(t=>{t=t.trim();WL=new Set();for(let i=0;i<t.length;i+=5)WL.add(t.slice(i,i+5))}).catch(()=>{});
   }).catch(()=>{if(my===token)fail()});
 }
 function mount(society){S=society;
   if(T&&CO&&(T.preview||T.date===athens()))return show();
-  read();Promise.all([get(DIR+"today.json"),CO||get(DIR+"companies.json")]).then(([t,c])=>{if(!t||t.v!==2)throw 0;T=t;T.days=T.days||[];if(!CO){CO=c;BY=Object.fromEntries(c.companies.map(x=>[x.id,x]));c.groups.forEach(([g,l])=>l.forEach(s=>GRP[s]=g))}
-    if(!T.preview){tidy();write()}show()}).catch(fail)}
+  read();Promise.all([get(DIR+"today.json"),CO||get(DIR+"companies.json"),get(DIR+"config.json").catch(()=>({}))]).then(([t,c,f])=>{CFG=f||{};LB=/^https:\/\/script\.google\.com\//.test(CFG.board||"")||/^http:\/\/localhost/.test(CFG.board||"")&&location.hostname==="localhost"?CFG.board:"";if(!t||t.v!==2)throw 0;T=t;T.days=T.days||[];if(!CO){CO=c;BY=Object.fromEntries(c.companies.map(x=>[x.id,x]));c.groups.forEach(([g,l])=>l.forEach(s=>GRP[s]=g))}
+    if(!T.preview){tidy();write();flush()}show()}).catch(fail)}
 addEventListener("hashchange",()=>{if(!/^#play(\/|$)/.test(location.hash))frame(false)});
 /* back on the page after midnight: fetch the new day, unless a game is open */
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&$("#ddApp")&&T&&!T.preview&&T.date!==athens()&&D&&(D.scr==="home"||D.scr==="bell")){T=null;mount(S)}});

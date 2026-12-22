@@ -1,1 +1,9 @@
-{"start":"2027-01-18"}
+{
+ "start": "2027-01-18",
+ "board": "https://script.google.com/macros/s/AKfycbzRpXLsBmSkc3ObxVsA9nDoYxowaip8ws6YPHhHCBEuqviuBHQdKHyvT7oV7XlHSx2m/exec",
+ "season": {
+  "name": "Spring 2027",
+  "start": "2027-01-18",
+  "end": "2027-04-14"
+ }
+}

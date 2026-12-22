@@ -170,3 +170,11 @@ body.dd-full .top,body.dd-full #foot{display:none}
 .d-wrap .d-past a{display:flex;justify-content:space-between;align-items:center;min-height:52px;border-bottom:2px solid #E1E4E7;text-decoration:none;font-weight:700}
 .d-wrap .d-load{padding:60px 20px;text-align:center}
 @media (min-width:700px){.d-wrap{padding:24px 0}.d-app{min-height:820px;border:3px solid var(--k);border-radius:18px;overflow:clip}body.dd-full .d-wrap{min-height:100vh}}
+/* leaderboard */
+.d-wrap .d-lbrow{margin:14px 16px 0;padding:8px 12px;border:3px solid var(--k);background:#fff}.d-wrap .d-cup{flex:none;width:44px;height:44px;border:3px solid var(--k);border-radius:50%;background:var(--yl);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}
+.d-wrap .d-lbhead{background:var(--bl);color:#fff;border-bottom:3px solid var(--k);padding:20px 16px}.d-wrap .d-lbhead h1{font-size:32px;margin-bottom:8px}.d-wrap .d-lbhead .d-chip{color:var(--k)}.d-wrap .d-lbhead .d-chip[aria-pressed=true]{background:var(--yl)}
+.d-wrap .d-lb{list-style:none;margin:16px;padding:0;display:grid;gap:8px}.d-wrap .d-lb li{display:flex;align-items:center;gap:12px;padding:6px 14px 6px 10px;min-height:58px;border-bottom:2px solid #E1E4E7}
+.d-wrap .d-lb .d-pod{border:3px solid var(--k);border-radius:14px;box-shadow:0 5px 0 var(--k);margin-bottom:6px;background:#fff}.d-wrap .d-lb .d-pod:first-child{background:var(--yl)}.d-wrap .d-lb .d-me{outline:4px solid var(--bl);outline-offset:-1px;border-radius:14px}
+.d-wrap .d-lb .d-rk{width:26px;text-align:center;flex:none}.d-wrap .d-lb small{display:block;font-size:13px}.d-wrap .d-lb span>b{font-size:16px;overflow-wrap:anywhere}.d-wrap .d-lb li>b:last-child{font-size:20px}.d-wrap .d-nor{flex:none;width:44px}.d-wrap .d-lb svg{flex:none}
+.d-wrap .d-fld{display:grid;gap:5px;font-weight:800}.d-wrap .d-fld input{height:54px;border:3px solid var(--k);border-radius:12px;padding:0 14px;font-size:18px;font-weight:700;background:#fff}.d-wrap .d-txt{border:0;background:none;text-decoration:underline;font-weight:700;min-height:44px;text-align:left;padding:0}
+.d-wrap .d-rules{padding:22px 18px 40px;font-weight:500;font-size:16px;line-height:1.5}.d-wrap .d-rules h1{font-size:30px}.d-wrap .d-rules h2{font-size:18px;margin:24px 0 6px}.d-wrap .d-rules p+p{margin-top:8px}
