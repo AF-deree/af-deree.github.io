@@ -107,6 +107,11 @@ section.stone{background:var(--stone)}
 .profile .info{font-size:.95rem;color:var(--muted);margin-bottom:16px}
 .profile input[type=url]{width:100%;border:1px solid var(--rule);padding:13px 14px;font:inherit;font-size:.95rem;background:#fff;color:var(--text)}
 .profile input[type=url].bad{border-color:#9b3b2a}
+.profile input[type=email]{width:100%;border:1px solid var(--rule);padding:13px 14px;font:inherit;font-size:.95rem;background:#fff;color:var(--text)}
+.profile input[type=email].bad{border-color:#9b3b2a}
+.access ol{margin:0;padding-left:1.2em;font-size:.95rem}
+.access ol li{margin-bottom:8px}
+.access .free{display:inline-block;font:600 .68rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--navy);background:var(--gold-l,#e9d9a6);padding:6px 9px;margin-bottom:14px}
 .tips{list-style:none;padding:0;margin:0 0 18px;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:.9rem}
 .tips li{display:flex;gap:8px}.tips li:before{content:"✓";color:var(--gold);font-weight:700}
 .consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:.9rem;cursor:pointer}
@@ -306,7 +311,7 @@ footer nav{display:flex;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="poll-head">
       <div><p class="eyebrow">Your first move · two minutes</p><h2>Two dates, and you on our website</h2>
-      <p class="lead">Tap the days you could make, then the times: the more you tick, the easier it is to find a time for everyone. Then add your LinkedIn and send us a photo, so we can add you to the Desks page.</p></div>
+      <p class="lead">Tap the days you could make, then the times: the more you tick, the easier it is to find a time for everyone. Then add your LinkedIn, the email of your Claude account, and send us a photo, so we can add you to the Desks page.</p></div>
     </div>
     <div id="pollWrap">
       <div class="meets">
@@ -346,13 +351,32 @@ footer nav{display:flex;gap:20px;flex-wrap:wrap}
           <p class="hint">Opens an email to dc.afsoc@acg.edu with the subject filled in: attach your photo and send. From a phone, attach it at "Actual size".</p>
         </div>
       </div>
+      <div class="profile access">
+        <div>
+          <div class="tag">4 · Access to our tools</div>
+          <h3>Your Claude account</h3>
+          <p class="info">Most of the tools the Desks work with, like the Research Desk board, Event Hub and the Game Studio, were built by Faidon with Claude, Anthropic's AI assistant. They live on claude.ai, so we share them with you through your Claude account.</p>
+          <span class="free">A free account is enough · nothing to pay</span>
+          <input type="email" id="claudeEmail" inputmode="email" autocomplete="email" placeholder="The email you sign in to Claude with">
+          <p class="hint">No account yet? <a href="https://claude.ai" target="_blank" rel="noopener">Create a free one at claude.ai</a> (about a minute), then come back and type the email you used.</p>
+        </div>
+        <div>
+          <h3>What happens next</h3>
+          <ol>
+            <li>We send an invitation to that email for each tool you'll use.</li>
+            <li>Open it, click <b>View invitation</b>, sign in to Claude and accept.</li>
+            <li>The tool then stays in your Claude account, ready whenever you need it. Using it costs nothing: the free plan is enough.</li>
+          </ol>
+          <p class="hint">The tools are private to the Society: please don't share them, or screenshots of them, outside the team.</p>
+        </div>
+      </div>
       <div class="submit">
         <textarea id="pollNote" placeholder="Anything we should know? (optional, e.g. 'I'm abroad until 10 Jan' or 'Fridays are best')"></textarea>
-        <button class="btn" id="pollSend" type="button">Send my dates and LinkedIn</button>
+        <button class="btn" id="pollSend" type="button">Send my answers</button>
         <span class="status" id="pollStatus" role="status"></span>
       </div>
     </div>
-    <div class="done" id="pollDone"><h3>Thank you. You're in.</h3><p>We'll pick the times that work for the most people and send both dates to everyone by email. Haven't sent your photo yet? <a href="#" id="photoMail2" style="color:var(--gold-l)">Email it to us</a>. Changed your mind? <a href="#dates" id="pollAgain" style="color:var(--gold-l)">Send it again</a>: we'll use your latest answer.</p></div>
+    <div class="done" id="pollDone"><h3>Thank you. You're in.</h3><p>We'll pick the times that work for the most people and send both dates to everyone by email. Haven't sent your photo yet? <a href="#" id="photoMail2" style="color:var(--gold-l)">Email it to us</a>. Changed something, or your Claude email? <a href="#dates" id="pollAgain" style="color:var(--gold-l)">Send it again</a>: we'll use your latest answer.</p></div>
   </div>
 </section>
 
@@ -426,7 +450,7 @@ footer nav{display:flex;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <p class="eyebrow">Your toolkit</p>
     <h2>Things to bookmark</h2>
-    <p class="lead" style="margin-bottom:36px" id="toolsLead">Built by the Society, for you to use from day one.</p>
+    <p class="lead" style="margin-bottom:36px" id="toolsLead">Built by the Society, for you to use from day one. The private ones are shared through your free Claude account.</p>
     <div class="tools" id="tools"></div>
   </div>
 </section>
@@ -597,6 +621,7 @@ $("roleList").innerHTML=P?roleItems.map(x=>`<li><span>${esc(x)}</span></li>`).jo
 
 const FIRSTS=[
  ["poll",`Send your dates and your LinkedIn <a href="#dates">above</a>`],
+ ["claude",`Create a free <a href="https://claude.ai" target="_blank" rel="noopener">Claude account</a> and send us its email <a href="#dates">above</a>`],
  ["photo",`Email us a close-up photo for the website (<a href="#dates">how</a>)`],
  ["li",`Add your role to LinkedIn (<a href="#wins">copy your title</a>)`],
  ["hub",`Join the members' WhatsApp group, the A&amp;F Members Hub: <a href="https://chat.whatsapp.com/E3syHI8lJII8wjSPaaE7LC" target="_blank" rel="noopener">join here</a>`],
@@ -680,15 +705,18 @@ $("pollSend").addEventListener("click",async()=>{
   if(!/linkedin\.com\/(in|pub)\/[^\s\/]+/i.test(li)){st.className="status err";st.textContent="Add the link to your LinkedIn profile (it looks like linkedin.com/in/your-name).";$("liUrl").classList.add("bad");$("liUrl").focus();return}
   $("liUrl").classList.remove("bad");
   if(!$("consent").checked){st.className="status err";st.textContent="Tick the box to let us show your profile on the website.";$("consent").focus();return}
+  const ce=$("claudeEmail").value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(ce)){st.className="status err";st.textContent="Add the email of your Claude account (a free account is fine).";$("claudeEmail").classList.add("bad");$("claudeEmail").focus();return}
+  $("claudeEmail").classList.remove("bad");
   const btn=$("pollSend");btn.disabled=true;st.className="status";st.textContent="Sending…";
   const w=who();
   try{
-    await send({subject:`Desk meetings: availability · ${w.name} (${w.desk})`,Name:w.name,Role:w.role,Desk:w.desk,"1. Teams kick-off (4–13 Jan)":a,"2. All-Desks meet-up (14–22 Jan)":b,LinkedIn:li,"OK to show on website":"Yes",Note:$("pollNote").value.trim()||"-",Data:JSON.stringify({n:w.name,d:desk,k:sel[1],m:sel[2],x1:$("none1").checked,x2:$("none2").checked,li})});
+    await send({subject:`Desk meetings: availability · ${w.name} (${w.desk})`,Name:w.name,Role:w.role,Desk:w.desk,"1. Teams kick-off (4–13 Jan)":a,"2. All-Desks meet-up (14–22 Jan)":b,LinkedIn:li,"Claude account email":ce,"OK to show on website":"Yes",Note:$("pollNote").value.trim()||"-",Data:JSON.stringify({n:w.name,d:desk,k:sel[1],m:sel[2],x1:$("none1").checked,x2:$("none2").checked,li,ce})});
     try{localStorage.setItem("afWelcomePollSent","1")}catch(e){}
-    setCheck("poll");$("pollWrap").hidden=true;$("pollDone").classList.add("on");toast("Sent. Thank you!");
+    setCheck("poll");setCheck("claude");$("pollWrap").hidden=true;$("pollDone").classList.add("on");toast("Sent. Thank you!");
   }catch(e){
     btn.disabled=false;st.className="status err";
-    const body=encodeURIComponent(`Name: ${w.name}\nDesk: ${w.desk}\n\n1. Teams kick-off: ${a}\n2. All-Desks meet-up: ${b}\nLinkedIn: ${li}\nNote: ${$("pollNote").value.trim()}`);
+    const body=encodeURIComponent(`Name: ${w.name}\nDesk: ${w.desk}\n\n1. Teams kick-off: ${a}\n2. All-Desks meet-up: ${b}\nLinkedIn: ${li}\nClaude account email: ${ce}\nNote: ${$("pollNote").value.trim()}`);
     st.innerHTML=e.message==="preview"?"This is a preview copy: answers are only sent from dereeafsociety.com.":`It didn't go through. <a href="mailto:dc.afsoc@acg.edu?subject=${encodeURIComponent("Desk meetings: availability · "+w.name)}&body=${body}">Email your answers instead</a>.`;
   }
 });
