@@ -2,7 +2,7 @@
 <title>A&amp;F Society Deree</title><meta name="description" content="The Accounting & Finance Society at Deree – The American College of Greece. Greece's first student accounting and finance society, since 2009.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Accounting &amp; Finance Society · Deree">
 <meta property="og:title" content="Accounting &amp; Finance Society · Deree">
-<meta property="og:description" content="Talks, forums, Desks and the Degree Planner, for Deree students who want to work in accounting and finance. Society of the Year, Deree School of Business &amp; Economics, 2023 and 2024.">
+<meta property="og:description" content="Talks, forums, Desks and the Degree Planner, for Deree students who want to work in accounting and finance. Society of the Year 2018, 2023 and 2024.">
 <meta property="og:url" content="https://dereeafsociety.com/">
 <meta property="og:image" content="https://dereeafsociety.com/assets/og-card.jpg"><meta property="og:image:secure_url" content="https://dereeafsociety.com/assets/og-card.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Accounting &amp; Finance Society, Deree – The American College of Greece">
 <meta name="twitter:card" content="summary_large_image">
@@ -214,6 +214,76 @@ section.s{padding-block:88px}
 .advisor span{font:600 .72rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 .advisor.has-photo{display:block;text-align:center}
 .advisor.has-photo .person{width:min(210px,calc(50% - 9px));margin:0 auto}
+
+.dkbtn{margin-top:34px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.tmnext{background:var(--white);border-top:1px solid var(--rule)}.tmnext .k{color:#8A6826}
+
+/* about: the story */
+.ablead{display:grid;grid-template-columns:7fr 5fr;gap:80px;align-items:end}
+.ablead p:first-child{font:300 clamp(1.7rem,3.2vw,2.6rem)/1.25 var(--serif);color:var(--navy);letter-spacing:-.01em}
+.abch{margin-top:0}
+.abch h2{font-size:clamp(2rem,3.6vw,3rem)}
+.abch .pillar p{margin:20px 0 0}.abch .pillar p + p{margin-top:14px}.abch .more{margin-top:28px}
+.heritage .label{color:var(--gold-l);margin-bottom:0}
+.abyears{display:flex;justify-content:center;gap:clamp(24px,6vw,88px);margin-top:40px}
+.abyears b{font:300 clamp(2.6rem,7vw,5.4rem)/1 var(--serif);color:var(--gold-l);font-variant-numeric:lining-nums}
+.abadv{display:grid;grid-template-columns:220px minmax(0,1fr);grid-template-rows:auto 1fr;gap:18px 56px}
+.abadv .im{grid-row:1/3}.abadv img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.abadv > div:nth-child(2){align-self:end;padding-top:24px}.abadv h2{font-size:clamp(1.7rem,3.4vw,2.7rem)}
+.abadv .tx p{max-width:52ch;margin-bottom:26px}
+@media (max-width:860px){.ablead{grid-template-columns:1fr;gap:22px}}
+@media (max-width:700px){.abadv{grid-template-columns:112px minmax(0,1fr);gap:22px}.abadv .im{grid-row:1}.abadv > div:nth-child(2){padding-top:0;align-self:center}.abadv .tx{grid-column:1/-1}}
+
+/* team (#team): board cards as above, then Desk Heads (medium) and Desk members (compact). People come from site.json only */
+.view .tmhead .vh,.view h2.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tmhead .inner{padding-block:180px 72px}
+.tmhead h1{color:#fff;font-size:clamp(2.6rem,6vw,5rem);line-height:1.03;max-width:18ch}
+.tmhead .odo{font:inherit;line-height:1;height:1em;color:var(--gold-l);letter-spacing:inherit;vertical-align:0;font-variant-numeric:lining-nums tabular-nums}
+.tmhead .odo .col,.tmhead .odo .col i{height:1em;line-height:1}
+.tmhead p:not(.over-l){margin-top:22px;color:rgba(255,255,255,.82);font-size:1.15rem;max-width:56ch}
+.tmphoto{padding:0;background:linear-gradient(var(--navy-deep) 0 50%,var(--stone) 50%)}
+.tmphoto figure{margin:0}
+.tmphoto img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.tmphoto figcaption{padding-top:14px;font-size:.95rem;color:var(--muted);text-align:center}
+.tmheads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:56px}
+.tmheads:has(> :only-child){grid-template-columns:minmax(0,584px);justify-content:center}
+.tmhd{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;align-items:center;background:var(--stone)}
+.tmhd .im,.tmc .im{overflow:hidden;background:var(--rule)}
+.tmhd img,.tmc img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.tmhd .initials,.tmc .initials{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/5;background:var(--navy);color:var(--gold-l);font:300 3.2rem/1 var(--serif);letter-spacing:.06em}
+.tmhd > div:last-child{padding:20px 24px 20px 0}
+.tmhd h3{font-size:1.9rem}
+.tmhd .role,.tmc .role{display:block;font-size:1rem;line-height:1.4;color:var(--text)}
+.tmhd .role{margin-top:8px}
+.tmhd .dk{display:block;font:600 .8rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#8A6826;margin-bottom:12px}
+.tmli{display:inline-flex;align-items:center;min-height:44px;font-size:1rem;color:var(--navy);text-underline-offset:3px}
+.tmdesk{padding-top:56px;border-top:1px solid var(--navy)}
+.tmdesk + .tmdesk{margin-top:88px}
+.tmdesk > div{display:grid;grid-template-columns:5fr 7fr;gap:16px 80px;align-items:start}
+.tmdesk h3{font-size:clamp(2rem,3.4vw,2.8rem)}
+.tmgrid{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:36px 22px;margin:44px 0 0;padding:0}
+.tmc{min-width:0}
+.tmc h4{font-size:1.2rem;line-height:1.2;margin-top:14px;overflow-wrap:break-word}
+.tmc .role{margin-top:4px}
+.tmc .initials{font-size:2.6rem}
+@media (max-width:1000px){.tmheads{grid-template-columns:minmax(0,1fr)}.tmgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (max-width:860px){.tmdesk > div{grid-template-columns:1fr}}
+@media (max-width:700px){
+  .tmhead .inner{padding-block:130px 48px}
+  .tmphoto img{aspect-ratio:4/3}
+  .tmheads{gap:18px;margin-top:40px}
+  .tmhd{grid-template-columns:124px minmax(0,1fr);gap:20px}.tmhd h3{font-size:1.5rem}.tmhd .dk{margin-bottom:8px}.tmhd > div:last-child{padding:12px 12px 6px 0}.tmhd .initials{font-size:2.2rem}
+  .tmdesk{padding-top:40px}.tmdesk + .tmdesk{margin-top:64px}
+  .tmgrid{grid-template-columns:1fr;gap:0;margin-top:24px;border-top:1px solid var(--rule)}
+  .tmc{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:0 16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
+  .tmc h4{margin:0}.tmc .initials{font-size:1.5rem}
+}
+/* seven menu items (once Team is switched on) need a little more room */
+.nav.wide{gap:24px}.nav.wide a{white-space:nowrap}
+@media (min-width:901px) and (max-width:1240px){.nav.wide{gap:20px}.nav.wide a{letter-spacing:.08em}}
+@media (min-width:901px) and (max-width:1340px){.top .wrap:has(.nav.wide) .brand small{display:none}}
+@media (min-width:901px) and (max-width:1180px){.top .wrap:has(.nav.wide) .brand span{display:none}}
+@media (min-width:901px) and (max-width:980px){.nav.wide{gap:15px}.nav.wide a{letter-spacing:.05em}.nav.wide a.btn{padding-inline:14px}}
 
 /* events */
 .notice{border:1px solid var(--rule);background:var(--white);padding:44px 28px;text-align:center}
@@ -945,10 +1015,10 @@ footer .madeby + .base{margin-top:16px;padding-top:0;border-top:0}
 <header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="#home"><img class="ln" src="assets/logo-navy.png" alt=""><img class="lw" src="assets/logo-white.png" alt=""><span>Accounting &amp; Finance Society<small>Deree – The American College of Greece</small></span></a>
-    <nav class="nav" aria-label="Main"><a href="#about">About</a><a href="#events">Events</a><a href="#partners">Partners</a><a href="#desks">Join a Desk</a><a href="#planner">Degree Planner</a><a class="btn" href="#join">Join the Society</a></nav>
+    <nav class="nav" aria-label="Main"><a href="#about">About</a><a href="#events">Events</a><a href="#partners">Partners</a><a href="#planner">Degree Planner</a><a class="btn" href="#join">Join the Society</a></nav>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="drawer">MENU</button>
   </div>
-  <div class="drawer" id="drawer" hidden><div class="wrap"><a href="#home">Home</a><a href="#about">About</a><a href="#events">Events</a><a href="#partners">Partners</a><a href="#desks">Join a Desk</a><a href="#planner">Degree Planner</a><a href="#join">Join the Society</a></div></div>
+  <div class="drawer" id="drawer" hidden><div class="wrap"><a href="#home">Home</a><a href="#about">About</a><a href="#events">Events</a><a href="#partners">Partners</a><a href="#planner">Degree Planner</a><a href="#join">Join the Society</a></div></div>
 </header>
 
 <main id="app"><div class="wrap err">Loading…</div></main>
@@ -4480,7 +4550,7 @@ window.AFPlanner={markup,mount};
 (function(){
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const ext = 'target="_blank" rel="noopener"';
-  const VIEWS = ["home","about","events","partners","join","desks","planner","markets","research","play"];
+  const VIEWS = ["home","about","events","partners","join","desks","planner","markets","research","play","team"];
   const TOPICS = [["Speak at an event","Speaker enquiry"],["Host a company visit","Company visit enquiry"],["Sponsor the Society","Sponsorship enquiry"],["Recruit our members","Recruitment enquiry"],["Something else","Enquiry"]];
   const ROMAN = ["I","II","III","IV","V","VI"];
   let D=null, year=0, etype="All", topic=0, cardName="";
@@ -4488,8 +4558,8 @@ window.AFPlanner={markup,mount};
   const label = t => `<span class="label">${esc(t)}</span>`;
   const crest = () => `<div class="crest" aria-hidden="true"><span></span><img src="assets/logo-navy.png" alt=""><span></span></div>`;
   const allEvents = () => D.years.flatMap(y => y.events.map(e => ({...e, year:y.year})));
-  const phead = (over, title, text, photo) => `
-    <section class="head phead" style="padding:0"><div class="ph"><img src="${esc(photo)}" alt=""></div>
+  const phead = (over, title, text, photo, pos) => `
+    <section class="head phead" style="padding:0"><div class="ph"><img src="${esc(photo)}" alt=""${pos?` style="object-position:${esc(pos)}"`:""}></div>
       <div class="wrap inner"><p class="over-l">${esc(over)}</p><h1>${esc(title)}</h1>${text?`<p>${esc(text)}</p>`:""}</div></section>`;
   const twoway = () => `
     <section class="stone" style="padding:0"><div class="wrap twoway">
@@ -4697,11 +4767,10 @@ window.AFPlanner={markup,mount};
     ${twoway()}`;
   }
 
-  function about(){
-    const s=D.society, b=D.board;
+  /* Governing Body and Faculty Advisor: the large photo cards, used by About and Team */
+  function govBody(){
+    const b=D.board;
     return `
-    ${phead("About the Society","Who we are", "", D.pages.about)}
-    <section class="stone"><div class="wrap">
       <div class="center">${label("Governing Body "+b.year)}<h2>Leadership</h2></div>
       ${(()=>{
         const order=["president","vice president","treasurer","secretary","pr officer"];
@@ -4710,19 +4779,58 @@ window.AFPlanner={markup,mount};
         return `<div class="people">${ms.map(m=>`<div class="person"><div class="im">${m.photo?`<img src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy">`:`<div class="initials" role="img" aria-label="${esc(m.name)}">${esc(m.name.split(/\s+/).map(w=>w[0]).slice(0,2).join(""))}</div>`}</div>
           <h3>${esc(m.name)}</h3><span class="role">${esc(m.role)}</span>${m.linkedin?`<a href="${esc(m.linkedin)}" ${ext}>LinkedIn ↗</a>`:""}</div>`).join("")}</div>`;
       })()}
-      ${b.advisor.photo?`<div class="advisor has-photo"><div class="person"><div class="im"><img src="${esc(b.advisor.photo)}" alt="${esc(b.advisor.name)}" loading="lazy"></div><h3>${esc(b.advisor.name)}</h3><span class="role">${esc(b.advisor.role)}</span></div></div>`:`<div class="advisor"><b>${esc(b.advisor.name)}</b><span>${esc(b.advisor.role)}</span></div>`}
-    </div></section>
-    <section><div class="wrap center"><p class="statement">${esc(s.mission)}</p>${crest()}</div></section>
-    <section style="padding-top:0"><div class="wrap split">
-      <div>${label("Our story")}<h2>Greece's first</h2></div>
-      <div class="body"><p>The Accounting &amp; Finance Society was founded at Deree – The American College of Greece in ${esc(s.founded)}, the first student society in Greece devoted to accounting and finance.</p>
-        <p>It is an academic society of the School of Business, run by an elected Governing Body of students with a Faculty Advisor. Every year it takes members inside the institutions of the Greek financial system and brings senior professionals onto campus.</p></div>
-    </div></section>
-    <section class="stone"><div class="wrap">
-      ${label("What we do")}<h2>The year's programme</h2>
-      <div class="rows">${D.programmes.map(p=>`<div class="row"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div>`).join("")}</div>
-    </div></section>
+      ${b.advisor.photo?`<div class="advisor has-photo"><div class="person"><div class="im"><img src="${esc(b.advisor.photo)}" alt="${esc(b.advisor.name)}" loading="lazy"></div><h3>${esc(b.advisor.name)}</h3><span class="role">${esc(b.advisor.role)}</span></div></div>`:`<div class="advisor"><b>${esc(b.advisor.name)}</b><span>${esc(b.advisor.role)}</span></div>`}`;
+  }
+
+  /* Team (#team). Everything comes from site.json: `board` and `team`. Only people who agreed to appear are ever in that file.
+     team.listed switches the menu, drawer and footer links on. Every number below is counted from the people in the file. */
+  const tmInit = n => { const w=String(n).trim().split(/\s+/); return (w[0][0]+(w.length>1?w[w.length-1][0]:"")).toUpperCase(); };
+  const tmPic = m => `<div class="im">${m.photo?`<img src="${esc(m.photo)}" alt="${esc(m.name)}" width="640" height="800" loading="lazy">`:`<div class="initials" aria-hidden="true">${esc(tmInit(m.name))}</div>`}</div>`;
+  const tmLi = m => /^https:\/\//.test(m.linkedin||"")?`<a class="tmli" href="${esc(m.linkedin)}" ${ext} aria-label="${esc(m.name)} on LinkedIn">LinkedIn ↗</a>`:"";
+  function tmCount(){
+    const dk=(D.team&&D.team.desks)||[], ms=dk.flatMap(d=>d.members||[]), board=D.board.members.length, heads=dk.filter(d=>d.head).length;
+    const n=ms.length, an=ms.filter(m=>/analyst/i.test(m.role)).length, as=ms.filter(m=>/associate/i.test(m.role)).length, pl=(w,k)=>w+(k===1?"":"s");
+    const kind=n&&an+as===n?[an&&pl("analyst",an),as&&pl("associate",as)].filter(Boolean).join(" and "):pl("Desk member",n);
+    const parts=[`a ${board}-person board`]; if(heads) parts.push(heads+" "+pl("Desk Head",heads)); if(n) parts.push(n+" "+kind);
+    return {total:board+heads+n, desks:heads+n, text:parts.length>1?parts.slice(0,-1).join(", ")+" and "+parts[parts.length-1]:parts[0]};
+  }
+  function team(){
+    const o=D.team||{desks:[]}, c=tmCount(), g=o.groupPhoto, heads=o.desks.filter(d=>d.head);
+    const num=`<span class="vh">${c.total}</span><span class="odo" aria-hidden="true">${odo(c.total)}</span>`;
+    return `
+    <section class="head tmhead" style="padding:0"><div class="wrap inner"><p class="over-l">The team · ${esc(c.desks?o.term:D.board.year)}</p>
+      ${c.desks?`<h1 id="figs">${o.complete?`${num} students run the Society`:`Meet ${num} students behind the Society`}</h1><p>${esc(c.text[0].toUpperCase()+c.text.slice(1))}.</p>`
+        :`<h1>The people behind the Society</h1><p>${esc(c.text[0].toUpperCase()+c.text.slice(1))} of students, with a Faculty Advisor.</p>`}</div></section>
+    ${g&&g.photo?`<section class="tmphoto"><div class="wrap"><figure><img src="${esc(g.photo)}" alt="${esc(g.alt||g.caption||"The Society's team")}"${g.pos?` style="object-position:${esc(g.pos)}"`:""}>${g.caption?`<figcaption>${esc(g.caption)}</figcaption>`:""}</figure></div></section>`:""}
+    <section class="stone"><div class="wrap">${govBody()}</div></section>
+    ${heads.length?`<section><div class="wrap"><div class="center">${label("Desk Heads")}<h2>Leading the Desks</h2></div>
+      <div class="tmheads">${heads.map(d=>`<article class="tmhd">${tmPic(d.head)}<div><span class="dk">${esc(d.name)}</span><h3>${esc(d.head.name)}</h3><span class="role">${esc(d.head.role)}</span>${tmLi(d.head)}</div></article>`).join("")}</div></div></section>`:""}
+    ${o.desks.length?`<section${heads.length?` style="padding-top:0"`:""}><div class="wrap"><h2 class="vh">The Desks</h2>${o.desks.map(d=>`<div class="tmdesk"><div><h3>${esc(d.name)}</h3><p>${esc(d.does)}</p></div>
+      ${(d.members||[]).length?`<ul class="tmgrid">${d.members.map(m=>`<li class="tmc">${tmPic(m)}<div><h4>${esc(m.name)}</h4><span class="role">${esc(m.role)}</span></div>${tmLi(m)}</li>`).join("")}</ul>`:""}</div>`).join("")}</div></section>`:""}
+    ${deskCallout()||(D.desks&&D.desks.closed?`<section class="callout tmnext" style="padding:0"><div class="wrap"><div><span class="k">Join a Desk</span><p>${esc(D.desks.closed.next)}</p></div><a class="more" href="#desks">About the Desks</a></div></section>`:"")}
     ${twoway()}`;
+  }
+  /* Menu, drawer and footer links that come and go by themselves:
+     Team once team.listed is true; Join a Desk only while applications are open or coming (dates in site.json) */
+  function menuLinks(){
+    const put=(after,href,text)=>document.querySelectorAll([".nav","#drawer","#foot h4 ~"].map(x=>`${x} a[href="${after}"]`).join(",")).forEach(a=>a.insertAdjacentHTML("afterend",`<a href="${href}">${text}</a>`));
+    if(D.team&&D.team.listed) put("#about","#team","Team");
+    if(D.desks&&deskState()!=="closed") put("#partners","#desks","Join a Desk");
+    document.querySelector(".nav").classList.toggle("wide",document.querySelectorAll(".nav a").length>6);
+  }
+
+  /* About: the Society's story. Text and photos come from `about` in site.json.
+     The board sits here only until the Team page is switched on (team.listed); after that, the advisor and a link to Team. */
+  function about(){
+    const s=D.society, a=D.about, v=D.board.advisor, w=a.awards, live=D.team&&D.team.listed;
+    return `
+    ${phead("About the Society",a.title,a.lead,D.pages.about,a.photoPos)}
+    <section class="s"><div class="wrap ablead"><p>${esc(s.mission)}</p><p>${esc(a.intro)}</p></div></section>
+    <section style="padding-top:0"><div class="wrap"><div class="pillars abch">${a.chapters.map(c=>`<article class="pillar"><div class="pimg"><img src="${esc(c.photo)}" alt="${esc(c.alt)}" loading="lazy"${c.pos?` style="object-position:${esc(c.pos)}"`:""}></div>
+      <div>${label(c.label)}<h2>${esc(c.title)}</h2>${c.text.map(x=>`<p>${esc(x)}</p>`).join("")}<a class="more" href="#${esc(c.link)}">${esc(c.linkLabel)}</a></div></article>`).join("")}</div></div></section>
+    <section class="heritage"><div class="wrap center">${label(w.label)}<h2>${esc(w.title)}</h2><div class="abyears">${w.years.map(y=>`<b>${esc(y)}</b>`).join("")}</div></div></section>
+    ${live?`<section class="stone"><div class="wrap abadv"><div class="im"><img src="${esc(v.photo)}" alt="${esc(v.name)}" loading="lazy"></div><div>${label(v.role)}<h2>${esc(v.name)}</h2></div><div class="tx"><p>${esc(a.advisor)}</p><a class="more" href="#team">Meet the whole team</a></div></div></section>`
+      :`<section class="stone"><div class="wrap">${govBody()}</div></section>`}`;
   }
 
   const MO=["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -4926,7 +5034,23 @@ window.AFPlanner={markup,mount};
     return `<section class="callout" style="padding:0"><div class="wrap"><div><span class="k">${st==="open"?"Applications open":"Coming "+esc(o.opensText.replace(/^\w+ /,"").replace(/ \d{4}$/,""))}</span>
       <p>Join a Desk: 12 student roles in Research and Events for ${esc(o.term)}.</p></div><a class="more" href="#desks">${st==="open"?"Apply by "+esc(o.deadlineText.replace(/^\w+ /,"").replace(/ \d{4}$/,"")):"See the roles"}</a></div></section>`;
   }
+  /* Between calls: a short page kept for anyone who still has the link. Text is `desks.closed` in site.json */
+  function desksClosed(){
+    const o=D.desks, c=o.closed, live=D.team&&D.team.listed;
+    return `
+    ${phead(c.over,"Join a Desk",c.lead,o.photo)}
+    <section><div class="wrap center">${label("Next applications")}<p class="statement">${esc(c.next)}</p><p style="max-width:50ch;margin:22px auto 0">${esc(c.note)}</p>
+      <div class="dkbtn">${live?`<a class="btn" href="#team">Meet the team</a>`:""}<a class="btn${live?" ghost":""}" href="${esc(D.society.instagram)}" ${ext}>Follow on Instagram</a></div></div></section>
+    <section class="stone"><div class="wrap"><div class="center">${label("The Desks")}<h2>What each Desk does</h2></div>
+      <div class="rows">${c.desks.map(d=>`<div class="row"><h3>${esc(d[0])}</h3><p>${esc(d[1])}</p></div>`).join("")}</div></div></section>
+    <section><div class="wrap"><div class="center">${label("What you get")}<h2>Experience that counts</h2></div>
+      <div class="bens">${o.benefits.map((b,i)=>`<div class="ben"><span class="no">${ROMAN[i]}.</span><h3>${esc(b[0])}</h3><p>${esc(b[1])}</p></div>`).join("")}</div>
+      <p class="commit center" style="margin-top:72px">${esc(o.commitment)}</p></div></section>
+    <section class="stone"><div class="wrap"><div class="center">${label("Questions")}<h2>About the Desks</h2></div>
+      <div class="faq">${c.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div></div></section>`;
+  }
   function desks(){
+    if(deskState()==="closed"&&D.desks.closed) return desksClosed();
     const o=D.desks, st=deskState(), total=o.list.reduce((a,d)=>a+d.roles.reduce((b,r)=>b+r[1],0),0);
     return `
     ${phead(o.term+(st==="open"?" · Applications open":st==="soon"?" · Applications open "+o.opensText.replace(/^\w+ /,"").replace(/ \d{4}$/,""):""),"Join a Desk", total+" student roles across Research and Events.", o.photo)}
@@ -4963,7 +5087,7 @@ window.AFPlanner={markup,mount};
     const s=D.society, y=new Date().getFullYear();
     return `<div class="wrap">
       <div><img src="assets/logo-white.png" alt="Accounting & Finance Society"><p style="margin-top:20px;max-width:30ch">${esc(s.name)}<br>${esc(s.college)}<br>Founded ${esc(s.founded)}</p></div>
-      <div><h4>The Society</h4><a href="#about">About</a><a href="#events">Events</a><a href="#partners">Partners</a><a href="#join">Join</a><a href="#desks">Join a Desk</a><a href="#planner">Degree Planner</a></div>
+      <div><h4>The Society</h4><a href="#about">About</a><a href="#events">Events</a><a href="#partners">Partners</a><a href="#join">Join</a><a href="#planner">Degree Planner</a></div>
       <div><h4>Follow</h4><a href="${esc(s.instagram)}" ${ext}>Instagram</a><a href="${esc(s.linkedin)}" ${ext}>LinkedIn</a></div>
       <div><h4>Contact</h4><a href="#partners">Write to the board</a><a href="${esc(s.certificateCheck)}" ${ext}>Certificate check</a><span style="display:block;padding:4px 0;user-select:all">${esc(s.email)}</span><a href="privacy/">Privacy</a></div>
       <p class="madeby">Designed by Faidon Papathanasiou, President 2026–27</p>
@@ -5007,7 +5131,7 @@ window.AFPlanner={markup,mount};
     playJs.then(()=>{const b=document.getElementById("playBox"); if(!b) return; b.outerHTML=window.AFPlay.markup(); window.AFPlay.mount(D.society);})
       .catch(()=>{playJs=null;const b=document.getElementById("playBox"); if(b) b.textContent="This page could not load. Refresh to try again.";});
   }
-  const R={home,about,events,partners,join,desks,planner,markets,research,play};
+  const R={home,about,events,partners,join,desks,planner,markets,research,play,team};
   function show(){
     const h=location.hash.slice(1).split("/")[0];const v=VIEWS.includes(h)?h:"home";
     document.getElementById("app").innerHTML=`<div class="view">${R[v]()}</div>`;
@@ -5048,7 +5172,7 @@ window.AFPlanner={markup,mount};
   document.getElementById("menuBtn").addEventListener("click",e=>{const d=document.getElementById("drawer");d.hidden=!d.hidden;e.currentTarget.setAttribute("aria-expanded",String(!d.hidden));hdr();});
   window.addEventListener("hashchange",show);
   window.addEventListener("scroll",hdr,{passive:true});
-  fetch("data/site.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;document.getElementById("foot").innerHTML=footer();show();mkLoad();})
+  fetch("data/site.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;document.getElementById("foot").innerHTML=footer();menuLinks();show();mkLoad();})
     .catch(()=>{document.getElementById("app").innerHTML='<div class="wrap err">The page content could not load. Refresh the page, or email dc.afsoc@acg.edu.</div>'});
 })();
 </script>
