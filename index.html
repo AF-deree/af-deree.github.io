@@ -957,45 +957,74 @@ footer .madeby + .base{margin-top:16px;padding-top:0;border-top:0}
 @media (max-width:700px){#lbx .lbx-stage{padding:0 8px 20px}#lbx .lbx-pv,#lbx .lbx-nx{top:auto;bottom:-6px;transform:none}}
 
 /* research hub (#research, unlisted until 3–4 pieces): data/research.json; each piece lives in research/<slug>/ */
-.rsfeat{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);margin-top:48px;border:1px solid var(--rule);background:var(--white);text-decoration:none;color:inherit}
-.rsfeat .rsbody{padding:clamp(24px,3.5vw,48px);display:flex;flex-direction:column;gap:22px;justify-content:center}
-.rsfeat .rsbody .rsmeta{margin-top:0}
-.rsfeat .lead{font:300 clamp(1.25rem,1.8vw,1.55rem)/1.4 var(--serif);color:var(--navy)}
-/* covers: one look per series */
-.rscov{position:relative;overflow:hidden;display:flex;flex-direction:column;aspect-ratio:5/4;padding:26px 26px 22px;--ink:#fff;--sub:var(--gold-l);--ln:rgba(255,255,255,.28);background:var(--navy)}
-.rscov .k{font:600 .76rem/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sub);padding-bottom:14px;border-bottom:1px solid var(--ln);position:relative}
-.rscov h3{color:var(--ink);font-size:clamp(1.6rem,2.3vw,2rem);line-height:1.12;margin:18px 0 auto;position:relative}
-.rscov.long h3{font-size:clamp(1.35rem,1.8vw,1.55rem);line-height:1.18}
-.rscov .f{margin-top:16px;font-size:.95rem;color:var(--ink);opacity:.85;position:relative}
-.rsfeat .rscov{aspect-ratio:auto;min-height:440px;padding:clamp(24px,3.5vw,48px)}
-.rsfeat .rscov h3{font-size:clamp(2.1rem,3.7vw,3.3rem);line-height:1.07;margin-top:28px}
-.rsfeat .rscov.long h3{font-size:clamp(1.7rem,2.8vw,2.5rem);line-height:1.12}
-.rscov.c-market-report{background:var(--navy-deep)}
-.rscov.c-market-report::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--gold)}
-.rscov.c-explainer{background:#EDE9DF;--ink:var(--navy);--sub:#765817;--ln:rgba(30,54,68,.28)}
-.rscov.c-explainer::after{content:"?";position:absolute;right:.02em;bottom:-.24em;font:300 15rem/1 var(--serif);color:#DDD6C6;z-index:0}
-.rscov.c-explainer > *{z-index:1}
-.rscov.c-event-briefing{background:var(--gold-l);--ink:var(--navy-deep);--sub:var(--navy-deep);--ln:rgba(19,35,45,.35)}
-.rscov.c-chart-of-the-week{background:var(--white);--ink:var(--navy);--sub:#765817;--ln:var(--rule);box-shadow:inset 0 0 0 1px var(--rule)}
-.rscharts{display:grid;gap:28px;margin-top:28px}
-.rschart{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border:1px solid var(--rule);background:var(--white);text-decoration:none;color:inherit}
-.rschart .im{display:flex;align-items:center;padding:24px;border-right:1px solid var(--rule)}
-.rschart img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain}
-.rschart .tx{display:flex;flex-direction:column;gap:12px;justify-content:center;padding:clamp(22px,3.5vw,48px)}
-.rschart .rsmeta{margin-top:6px}
-.rsall{margin-top:36px}.rsall .more{background:none;padding-inline:0;border-width:0 0 1px;cursor:pointer;min-height:44px}
-.rsser{font:600 .74rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.rsmeta{font-size:.95rem;color:#66675F;margin-top:auto}
-.rsfeat:hover h3,.rscard:hover h3,.rschart:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
-.rsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:44px 28px;margin-top:44px}
-.rscard{display:flex;flex-direction:column;gap:14px;text-decoration:none;color:inherit}
-.rscard p{margin:0;font-size:1rem}
-.rscard .rsmeta{margin-top:0}
+/* cover: the A from the logo in gold, the lead piece's photo in front of it (photo printed over the page colour, mask keeps the A behind the person) */
+.top.lite{background:transparent;border-bottom-color:transparent}
+.rsc{--paper:#EFEBE1;background:var(--paper);color:var(--navy-deep);height:100svh;min-height:660px;max-height:1000px}
+.rsc::before{display:none}
+.rsc .wrap{position:relative;z-index:2;width:100%}
+.rsc h1{position:relative;z-index:2;color:var(--navy-deep);padding-top:120px;font-size:min(12.2vw,24svh,176px);font-weight:400;letter-spacing:-.055em;line-height:.9;margin-left:-.03em;max-width:none;white-space:nowrap}
+.rsA{position:absolute;z-index:-2;height:118%;aspect-ratio:1;right:-7%;bottom:-29%;overflow:visible;fill:var(--gold-l)}
+.rsA .a1{animation:rsUp 1.15s cubic-bezier(.16,.8,.2,1) both}.rsA .a2{animation:rsDn 1.15s .08s cubic-bezier(.16,.8,.2,1) both}
+@keyframes rsUp{from{transform:translate(-300px,600px)}}@keyframes rsDn{from{transform:translate(300px,615px)}}
+.rsph{position:absolute;z-index:-1;right:-4px;bottom:0;height:80%;aspect-ratio:4/5;animation:rsIn .9s .35s both}
+@keyframes rsIn{from{opacity:0}}
+.rsph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 0}
+.rsph,.rsph img:not(.mk){mix-blend-mode:multiply}.rsph.m{mix-blend-mode:normal}
+.rssay{position:absolute;z-index:2;left:0;right:0;bottom:clamp(30px,6svh,64px)}
+.rssay > .wrap > *{max-width:min(560px,46vw)}
+.rssay h2{font-size:clamp(2.1rem,min(3.9vw,7svh),3.6rem);font-weight:400;line-height:1.05;letter-spacing:-.025em;color:var(--navy-deep);margin:6px 0 24px}
+.rssay .btn,.rsnow .btn{background:var(--navy-deep);border-color:var(--navy-deep)}.rssay .btn:hover{background:transparent;color:var(--navy-deep)}
+.rsk{font-size:1rem;color:var(--text)}
+.rsfigs{padding:clamp(60px,8vw,116px) 0}
+.rsfigs .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,5vw,80px)}
+.rsfigs a{text-decoration:none}.rsfigs a:hover p{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.rsfigs b{display:block;font:300 clamp(3.6rem,6.4vw,5.6rem)/.95 var(--serif);letter-spacing:-.045em;color:var(--navy-deep);font-variant-numeric:lining-nums;margin-bottom:14px;white-space:nowrap}
+.rsfigs p{max-width:17em}
+/* markets band: one line that reshapes from figure to figure */
+.rsmk{background:var(--navy-deep);color:rgba(255,255,255,.78);padding:clamp(44px,5vw,76px) 0 0;overflow:hidden}
+.rsmk .t{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:22px 40px}
+.rsmk h2{color:#fff;font-size:clamp(1.8rem,3.1vw,2.7rem)}
+.rsmk .v{font:300 clamp(4.4rem,8.6vw,8rem)/.95 var(--serif);letter-spacing:-.05em;color:var(--gold-l);font-variant-numeric:lining-nums tabular-nums;margin-top:12px;white-space:nowrap}
+.rsmk .d{font-size:1rem;margin-top:10px}.rsmk .d a{color:#fff;text-underline-offset:.2em}
+.rsmk .tabs{display:flex;flex-wrap:wrap;gap:6px}
+.rsmk .tabs button{font:600 1rem var(--sans);min-height:46px;padding:0 15px;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;cursor:pointer}
+.rsmk .tabs button[aria-pressed=true]{background:var(--gold-l);border-color:var(--gold-l);color:var(--navy-deep)}
+.rsmk .plot{position:relative;margin-top:18px;touch-action:pan-y}.rsmk svg{display:block;width:100%;height:clamp(190px,24vw,330px)}
+.rsmk .tip{position:absolute;top:0;left:0;background:#fff;color:var(--navy-deep);font-weight:600;font-size:.95rem;line-height:1.5;padding:4px 10px;white-space:nowrap;pointer-events:none;opacity:0}
+/* the three newest: both cuts follow the slope of the logo, so together the panels form its A */
+.rsmore{padding:clamp(60px,7vw,108px) 0}.rsmore h2{margin-bottom:34px;font-weight:400}
+.rst{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr)}
+.rst a,.rsch{text-decoration:none;color:inherit}.rst a:hover h3,.rsch:hover h3,.rslist a:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.13em}
+.rst h3{font-size:clamp(1.4rem,2vw,1.7rem);line-height:1.14;font-weight:400;margin-top:4px}
+.rsim{overflow:hidden;background:#EFEBE1;margin-bottom:16px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.rsim img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;transition:transform .9s cubic-bezier(.2,.75,.2,1)}.rst a:hover .rsim img{transform:scale(1.025)}
+.rsim.n{background:var(--gold-l);color:var(--navy-deep);font:300 calc(min(22vw,280px)*var(--k,1))/.8 var(--serif);letter-spacing:-.06em;font-variant-numeric:lining-nums;padding:.12em .06em 0 0;white-space:nowrap}
+.rsim.e{background:var(--navy)}.rsim.e svg{width:34%;height:auto;fill:var(--gold-l)}
+.rst.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+@media (min-width:861px){.rst.tri{padding-top:39.1%}.rst.tri a{padding-right:24px}.rst.tri a + a{padding:0 0 0 .8%}
+.rst.tri .rsim{position:absolute;top:0;left:0;margin:0;width:42.74%;aspect-ratio:530/460;clip-path:polygon(0 0,100% 0,56.6% 100%,0 100%)}
+.rst.tri a:nth-child(2) .rsim{left:25%;width:50%;aspect-ratio:620/460;clip-path:polygon(37.1% 0,62.9% 0,100% 100%,0 100%)}
+.rst.tri a:nth-child(3) .rsim{left:57.26%;clip-path:polygon(0 0,100% 0,100% 100%,43.4% 100%)}
+.rst.tri a:nth-child(2) .rsim.n,.rst.tri a:nth-child(2) .rsim.e{align-items:flex-end;padding-bottom:.17em}}
+.rsch{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center;margin-top:clamp(56px,7vw,100px)}
+.rsch img{display:block;width:100%;height:auto;max-height:440px;object-fit:contain;object-position:0 50%}.rsch h3{font-size:clamp(1.7rem,2.7vw,2.4rem);line-height:1.08;font-weight:400;margin:4px 0 12px}
+.rslist{margin-top:clamp(56px,7vw,100px)}
+.rslist a{display:grid;grid-template-columns:200px minmax(0,1fr) 130px;gap:6px 24px;align-items:baseline;padding:16px 0;border-top:1px solid var(--rule);text-decoration:none;color:inherit}
+.rslist h3{font-size:1.45rem;line-height:1.2;font-weight:400}.rslist a span:last-child{text-align:right}
+.rskinds{background:#EFEBE1}.rskinds .wrap > div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(24px,3.4vw,52px);margin-top:32px}.rskinds h3{font-size:1.5rem;font-weight:400;margin-bottom:8px}.rskinds h2{font-weight:400}.rskinds p{font-size:1.05rem}
+@media (max-width:900px){.rsc h1{padding-top:92px}}
+@media (max-width:860px){.rsc{height:auto;max-height:none;min-height:0}.rsc h1{font-size:14.3vw}
+.rsA{height:auto;width:128%;right:-34%;bottom:auto;top:104px}.rsstage{position:relative;margin-top:-6px}.rsstage:empty{height:78vw}
+.rsph{position:relative;height:auto;width:100%;max-width:564px;margin-left:auto;right:-4px;aspect-ratio:1/.95}.rsph.m{position:absolute;right:-4px;top:0}
+.rssay{position:relative;bottom:auto;background:var(--white);padding:26px 0 36px}.rssay > .wrap > *{max-width:none}.rssay h2{font-size:clamp(2rem,9.2vw,3.1rem)}
+.rsfigs{padding:0 0 40px}.rsfigs .wrap{grid-template-columns:minmax(0,1fr);gap:0}.rsfigs a{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;padding:16px 0}.rsfigs b{font-size:3.2rem;margin:0}
+.rst,.rst.two{grid-template-columns:minmax(0,1fr);gap:42px}.rst .rsim{aspect-ratio:1/1}.rst .rsim.n,.rst .rsim.e{aspect-ratio:1/.82;font-size:calc(62vw*var(--k,1))}.rst h3{font-size:1.7rem}
+.rsch{grid-template-columns:minmax(0,1fr)}.rslist a{grid-template-columns:minmax(0,1fr)}.rslist a span:last-child{text-align:left}.rskinds .wrap > div{grid-template-columns:minmax(0,1fr)}}
 .rsempty{margin-top:40px;color:var(--muted)}
 .rsnote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:40px}
 .rsnote h4{font:400 1.35rem var(--serif);color:var(--navy);margin-bottom:8px}
 .rsnote p{margin:0;font-size:1rem}
-@media (max-width:860px){.rsfeat,.rschart{grid-template-columns:minmax(0,1fr)}.rsfeat .rscov{min-height:340px}.rschart .im{border-right:0;border-bottom:1px solid var(--rule);padding:16px}.rsnote{grid-template-columns:1fr;gap:28px}}
+@media (max-width:860px){.rsnote{grid-template-columns:1fr;gap:28px}}
 
 /* markets panel (data/markets.json, refreshed by .github/workflows/markets.yml) */
 .mkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));padding:1px 0 0 1px;margin-top:40px}
@@ -4680,7 +4709,7 @@ window.AFPlanner={markup,mount};
   function mkLoad(){
     fetch("data/markets.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{MK=d;mkState=(d.blocks&&d.blocks.length)?"ok":"none"})
       .catch(()=>{mkState="none"}).then(()=>{
-        const h=document.getElementById("mkHome"); if(h) h.outerHTML=mkHome();
+        const h=document.getElementById("mkHome"); if(h) h.outerHTML=mkHome(); rsBand();
         const f=document.getElementById("mkFull"); if(f) f.outerHTML=mkFull();
       });
   }
@@ -4688,29 +4717,87 @@ window.AFPlanner={markup,mount};
   /* Research hub: pieces from data/research.json (unlisted: not in the menu or on the home page yet) */
   let RS=null, rsState="wait", rsSer="all", rsAuth="all";
   const rsDate=d=>{const [y,m,dd]=d.split("-").map(Number);return `${dd} ${MON[m-1]} ${y}`};
-  /* The four public series. Each has its own cover, drawn here from the piece's title, so nobody designs one by hand. */
-  const RSER={"market-report":["The A&F Market Report","The A&F Market Report"],"explainer":["Explainers","Explainer"],"event-briefing":["Event Briefings","Event briefing"],"chart-of-the-week":["Chart of the Week","Chart of the Week"]};
+  /* The four public series */
+  const RSER={"market-report":["Market Reports","Market Report"],"explainer":["Explainers","Explainer"],"event-briefing":["Event Briefings","Event briefing"],"chart-of-the-week":["Chart of the Week","Chart of the Week"]};
   const rsKey=id=>id==="event-briefings"?"event-briefing":id;
   const rsSerName=(id,one)=>{const k=RSER[id], s=(RS.series||[]).find(s=>s.id===id)||{};return k?k[one?1:0]:(one&&s.one)||s.name||id};
-  const rsCover=p=>`<span class="rscov c-${RSER[p.series]?esc(p.series):"other"}${p.title.length>70?" long":""}"><span class="k">${esc(rsSerName(p.series,1))}</span><h3>${esc(p.title)}</h3><span class="f">${esc(rsDate(p.date))}</span></span>`;
-  const rsBy=p=>`${esc((p.authors||[]).join(", ")||"Research Desk")}${p.minutes?` · ${esc(p.minutes)} min read`:""}`;
+  /* The publication's name, in one place */
+  const RSNAME="The A&F Review";
+  /* Optional fields per piece in research.json: cover_line, cover_photo + cover_mask + cover_alt (lead cover), figures [[number, text, "#section"]] (under the cover),
+     photo + photo_alt + photo_pos, or figure (the panel when it is one of the three newest). Without them the page falls back to the A. */
+  const rsA=(c="")=>`<svg class="${c}" viewBox="54 8 526 527" aria-hidden="true"><path class="a1" d="M316.5 8 367 106 73.5 535H54.5Z"/><path class="a2" d="M437 146 418 205 579 535H443L341 318 111 535H92.5Z"/></svg>`;
+  const rsWho=p=>(p.authors||[]).join(", ")||"the Research Desk";
   const rsIsChart=p=>p.series==="chart-of-the-week"&&p.chart;
-  const rsChart=p=>`<a class="rschart" href="${esc(p.url)}"><div class="im"><img src="${esc(p.chart)}" alt="Chart: ${esc(p.title)}" loading="lazy"></div><div class="tx"><span class="rsser">Chart of the Week</span><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><span class="rsmeta">${rsMeta(p)}</span></div></a>`;
-  const rsMeta=p=>`${esc(rsDate(p.date))} · ${esc((p.authors||[]).join(", ")||"Research Desk")}${p.minutes?` · ${esc(p.minutes)} min read`:""}`;
-  function rsList(){
-    if(rsState==="wait") return `<p class="rsempty">Loading…</p>`;
-    if(rsState!=="ok") return `<p class="rsempty">The first pieces are on their way. Check back soon.</p>`;
-    const list=RS.pieces.filter(p=>(rsSer==="all"||p.series===rsSer)&&(rsAuth==="all"||(p.authors||[]).includes(rsAuth)));
-    if(!list.length) return `<p class="rsempty">Nothing here yet for this filter.</p>`;
-    /* Charts of the Week are short, so they never take the lead: the newest has its own strip under the lead piece */
-    if(rsSer==="chart-of-the-week") return `<div class="rscharts">${list.map(p=>rsIsChart(p)?rsChart(p):rsCard(p)).join("")}</div>`;
-    const charts=list.filter(rsIsChart), main=list.filter(p=>!rsIsChart(p)), [f,...rest]=main;
-    return `${f?`<a class="rsfeat" href="${esc(f.url)}">${rsCover(f)}<div class="rsbody"><p class="lead">${esc(f.summary)}</p><span class="rsmeta">${rsBy(f)}</span><span class="more" style="align-self:flex-start">Read now</span></div></a>`:""}
-      ${charts.length?`<div class="rscharts">${rsChart(charts[0])}</div>`:""}
-      ${rest.length?`<div class="rsgrid">${rest.map(rsCard).join("")}</div>`:""}
-      ${charts.length>1?`<p class="rsall"><button type="button" class="more" data-rs="chart-of-the-week">All ${charts.length} charts</button></p>`:""}`;
+  const rsCalm=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const rsLead=()=>rsState==="ok"?RS.pieces.find(p=>!rsIsChart(p)):null;
+  function rsCoverHtml(){
+    const f=rsLead();
+    return `<section class="head light rsc" style="padding:0">${rsState==="wait"?"":rsA("rsA")}<div class="wrap"><h1>${esc(RSNAME)}</h1></div>
+      <div class="rsstage">${f&&f.cover_photo?`${f.cover_mask?`<div class="rsph m"><img class="mk" src="${esc(f.cover_mask)}" alt=""></div>`:""}<div class="rsph"><img src="${esc(f.cover_photo)}" alt="${esc(f.cover_alt||"")}"></div>`:""}</div>
+      <div class="rssay"><div class="wrap">${f?`<p class="rsk">${esc(rsSerName(f.series,1))} by ${esc(rsWho(f))}</p><h2>${esc(f.cover_line||f.title)}</h2><a class="btn" href="${esc(f.url)}">Read the ${f.series==="explainer"?"explainer":f.series==="event-briefing"?"briefing":"report"}</a>`
+        :rsState==="none"?`<h2>The first pieces are on their way</h2>`:""}</div></div></section>`;
   }
-  const rsCard=p=>`<a class="rscard" href="${esc(p.url)}">${rsCover(p)}<p>${esc(p.summary)}</p><span class="rsmeta">${rsBy(p)}</span></a>`;
+  const rsFigs=f=>!f||!(f.figures||[]).length?"":`<section class="rsfigs"><div class="wrap">${f.figures.slice(0,3).map(([n,t,h])=>`<a href="${esc(f.url+(h||""))}"><b>${esc(n)}</b><p>${esc(t)}</p></a>`).join("")}</div></section>`;
+  const rsPanel=p=>`<a href="${esc(p.url)}">${p.photo?`<div class="rsim"><img src="${esc(p.photo)}" alt="${esc(p.photo_alt||"")}" loading="lazy"${p.photo_pos?` style="object-position:${esc(p.photo_pos)}"`:""}></div>`
+    :p.figure?`<div class="rsim n" style="--k:${Math.min(1,2.1/String(p.figure).length).toFixed(2)}" aria-hidden="true">${esc(p.figure)}</div>`:`<div class="rsim e">${rsA()}</div>`}<p class="rsk">${esc(rsSerName(p.series,1))}</p><h3>${esc(p.title)}</h3></a>`;
+  const rsChart=p=>`<a class="rsch" href="${esc(p.url)}"><img src="${esc(p.chart)}" alt="Chart: ${esc(p.title)}" loading="lazy"><div><p class="rsk">Chart of the Week</p><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p></div></a>`;
+  const rsRow=p=>`<a href="${esc(p.url)}"><span class="rsk">${esc(rsSerName(p.series,1))}</span><h3>${esc(p.title)}</h3><span class="rsk">${esc(rsDate(p.date))}</span></a>`;
+  function rsMore(){
+    const f=rsLead(); if(rsState!=="ok") return "";
+    const rest=RS.pieces.filter(p=>p!==f), charts=rest.filter(rsIsChart), top=rest.filter(p=>!rsIsChart(p)).slice(0,3);
+    if(!rest.length) return "";
+    /* the middle panel narrows at the top, so it goes to a piece without a photo when there is one */
+    if(top.length===3){let m=top.findIndex(p=>!p.photo&&p.figure); if(m<0) m=top.findIndex(p=>!p.photo); if(m>=0&&m!==1) top.splice(1,0,top.splice(m,1)[0]);}
+    const old=rest.filter(p=>!top.includes(p)&&p!==charts[0]), all=rsSer==="all"&&rsAuth==="all";
+    const list=all?old:RS.pieces.filter(p=>(rsSer==="all"||p.series===rsSer)&&(rsAuth==="all"||(p.authors||[]).includes(rsAuth)));
+    return `<section class="rsmore"><div class="wrap"><h2>More to read</h2>
+      ${top.length?`<div class="rst ${top.length===3?"tri":"two"}">${top.map(rsPanel).join("")}</div>`:""}
+      ${charts.length?rsChart(charts[0]):""}
+      ${old.length?`<div class="rslist" id="rsList"><h2>${all?"Earlier":"All pieces"}</h2>${rsFilters()}<div style="margin-top:28px">${list.map(rsRow).join("")||`<p class="rsempty">Nothing here yet for this filter.</p>`}</div></div>`:""}
+    </div></section>`;
+  }
+  const rsKinds=()=>`<section class="rskinds s"><div class="wrap"><h2>What we write</h2><div>${[["Market Report","What moved Greece and the US, and how one reached the other."],["Explainer","One accounting or finance idea, in plain words, with a real company as the example."],["Event Briefing","What was said at a talk or a forum, for those who couldn't be there."],["Chart of the Week","One chart, the number that matters and why it moved."]].map(([t,d])=>`<div><h3>${t}</h3><p>${d}</p></div>`).join("")}</div></div></section>`;
+  /* Markets band: figures from data/markets.json */
+  const RSMK=[["eurusd","EUR/USD","The euro against the dollar"],["ust10","US 10-year","US 10-year Treasury yield"],["grde","Greek spread","What Greece pays above Germany"],["brent","Brent oil","A barrel of Brent oil"],["hicp_gr","Inflation","Inflation in Greece"]];
+  function rsBand(){
+    const box=document.getElementById("rsMk"); if(!box||box.dataset.on||mkState!=="ok") return;
+    const it=mkItems(), L=RSMK.map(([k,tab,name])=>it[k]&&(it[k].spark||[]).length>1?{...it[k],tab,name}:null).filter(Boolean); if(!L.length) return;
+    box.dataset.on="1"; const calm=rsCalm(), K=60, ease=t=>1-Math.pow(1-t,4);
+    box.innerHTML=`<section class="rsmk" aria-label="Markets"><div class="wrap t"><div><h2></h2><div class="v"></div><p class="d"><span></span> <a href="#markets">All market figures</a></p></div><div class="tabs">${L.map(m=>`<button type="button">${esc(m.tab)}</button>`).join("")}</div></div>
+      <div class="plot"><svg viewBox="0 0 1000 300" preserveAspectRatio="none" role="img"><path fill="#1E3644"/><path fill="none" stroke="#D5BA80" stroke-width="3.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><div class="tip"></div></div></section>`;
+    const q=x=>box.querySelector(x), tabs=[...box.querySelectorAll(".tabs button")], plot=q(".plot"), tip=q(".tip"), [area,ln]=box.querySelectorAll("path");
+    const shape=m=>{const v=m.spark.map(p=>p[1]),a=Math.min(...v),b=Math.max(...v);return Array.from({length:K},(_,i)=>{const x=i*(v.length-1)/(K-1),j=Math.min(v.length-2,Math.floor(x));return b===a?150:262-((v[j]+(v[j+1]-v[j])*(x-j))-a)/(b-a)*225})};
+    let Y=Array(K).fill(262), cur=0, run=0;
+    const draw=()=>{const s="M"+Y.map((y,i)=>(i*1000/(K-1)).toFixed(1)+" "+y.toFixed(1)).join("L");ln.setAttribute("d",s);area.setAttribute("d",s+"L1000 300L0 300Z")};
+    const show=(m,v)=>{q(".v").textContent=mkVal({...m,value:v})};
+    const text=k=>{const m=L[k],mo=m.freq==="monthly";q("h2").textContent=m.name;q(".d span").textContent=`${mkDate(m.asOf,mo)}, over ${mo?"one year":"one month"}.`;q("svg").setAttribute("aria-label",`${m.name}: ${mkVal(m)}`);tabs.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===k)))};
+    const go=k=>{const same=L[cur].unit===L[k].unit&&cur!==k, v0=same?L[cur].value:L[k].value*.9, m=L[k], to=shape(m), from=Y.slice(), id=++run; cur=k; text(k); tip.style.opacity=0;
+      if(calm){Y=to;draw();show(m,m.value);return}
+      let t0=0; const step=n=>{if(id!==run||!box.isConnected) return; t0=t0||n; const t=Math.min(1,(n-t0)/1100);
+        Y=from.map((y,i)=>y+(to[i]-y)*ease(Math.min(1,Math.max(0,t*1.7-i/K*.7)))); show(m,t===1?m.value:v0+(m.value-v0)*ease(t)); draw(); if(t<1) requestAnimationFrame(step)};
+      requestAnimationFrame(step)};
+    tabs.forEach((b,i)=>b.addEventListener("click",()=>go(i)));
+    const at=e=>{const r=plot.getBoundingClientRect(),m=L[cur],n=m.spark.length-1,i=Math.round(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))*n);
+      tip.textContent=`${mkDate(m.spark[i][0],m.freq==="monthly")}: ${mkVal({...m,value:m.spark[i][1]})}`; const w=tip.offsetWidth;
+      tip.style.opacity=1; tip.style.transform=`translate(${Math.min(r.width-w-8,Math.max(8,i*r.width/n-w/2))}px,${Math.max(0,Y[Math.round(i*(K-1)/n)]/300*r.height-46)}px)`};
+    plot.addEventListener("pointermove",at); plot.addEventListener("pointerdown",at); plot.addEventListener("pointerleave",()=>{tip.style.opacity=0});
+    text(0); show(L[0],L[0].value); draw();
+    if(calm||!("IntersectionObserver" in window)) go(0);
+    else {const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();go(0)}},{threshold:.3}); io.observe(plot);}
+  }
+  /* Movement on the cover: the A opens slightly as you scroll away; figures count up once */
+  function rsMove(){
+    const c=document.querySelector(".rsc"); if(!c||rsCalm()||c.dataset.on) return; c.dataset.on="1";
+    const P=c.querySelectorAll(".rsA path"); let w=0;
+    const f=()=>{w=0;const t=Math.min(1,window.scrollY/c.offsetHeight);P[0].style.transform=`translate(${t*45}px,${-t*90}px)`;P[1].style.transform=`translate(${t*30}px,${t*60}px)`};
+    const on=()=>{if(!c.isConnected){window.removeEventListener("scroll",on);return} if(!w) w=requestAnimationFrame(f)};
+    if(P.length) setTimeout(()=>{if(!c.isConnected) return; P.forEach(p=>{p.style.animation="none"}); f(); window.addEventListener("scroll",on,{passive:true})},1400);
+    if(!("IntersectionObserver" in window)) return;
+    const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; io.unobserve(e.target);
+      const b=e.target, m=b.textContent.match(/^(\D*)(\d{1,4})(%.*)$/); if(!m) return; let t0=0;
+      const st=n=>{t0=t0||n;const t=Math.min(1,(n-t0)/1200);b.textContent=m[1]+Math.round(m[2]*(1-Math.pow(1-t,4)))+m[3];if(t<1) requestAnimationFrame(st)}; requestAnimationFrame(st);}),{threshold:.4});
+    document.querySelectorAll(".rsfigs b").forEach(b=>io.observe(b));
+  }
   function rsFilters(){
     if(rsState!=="ok") return "";
     const ser=[...new Set(RS.pieces.map(p=>p.series))], au=[...new Set(RS.pieces.flatMap(p=>p.authors||[]))].sort();
@@ -4722,14 +4809,9 @@ window.AFPlanner={markup,mount};
       ${au.length>1?`<div class="grp" aria-label="Author">${b("ra","all","All authors",rsAuth)}${au.map(a=>b("ra",a,a,rsAuth)).join("")}</div>`:""}
     </div>`;
   }
-  function rsBody(){ return `<div id="rsBody">${rsFilters()}<div id="rsList">${rsList()}</div></div>`; }
+  function rsBody(){ return `<div id="rsBody">${rsCoverHtml()}${rsFigs(rsLead())}<div id="rsMk"></div><div id="rsMore">${rsMore()}</div>${rsState==="wait"||(RS&&RS.pieces.length>=5)?"":rsKinds()}</div>`; }
   function research(){
-    return `<section class="head tmhead" style="padding:0"><div class="wrap inner"><p class="over-l">Research</p><h1>Accounting, companies and markets, explained</h1><p>Market reports, explainers, event briefings and a chart of the week, written by Deree students.</p></div></section>
-    <section class="s"><div class="wrap">
-      <div class="toprow"><div>${label("Latest")}<h2>Read the latest</h2></div></div>
-      ${rsBody()}
-    </div></section>
-    ${mkHome()}
+    return `${rsBody()}
     <section class="s"><div class="wrap">
       ${label("How we publish")}
       <div class="rsnote">
@@ -4742,14 +4824,14 @@ window.AFPlanner={markup,mount};
   function rsWire(){
     document.querySelectorAll("[data-rs],[data-ra]").forEach(b=>b.addEventListener("click",()=>{
       if(b.dataset.rs) rsSer=b.dataset.rs; else rsAuth=b.dataset.ra;
-      const box=document.getElementById("rsBody"); if(box){box.outerHTML=rsBody(); rsWire();}
+      const box=document.getElementById("rsMore"); if(box){box.innerHTML=rsMore(); rsWire(); const k=b.dataset.rs?`[data-rs="${CSS.escape(b.dataset.rs)}"]`:`[data-ra="${CSS.escape(b.dataset.ra)}"]`; const n=box.querySelector(k); if(n) n.focus({preventScroll:true});}
     }));
   }
   function rsLoad(){
     if(rsState!=="wait") return;
     fetch("data/research.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()})
       .then(d=>{RS=d;RS.pieces=(d.pieces||[]).map(p=>({...p,series:rsKey(p.series)})).sort((a,b)=>b.date.localeCompare(a.date));rsState=RS.pieces.length?"ok":"none"})
-      .catch(()=>{rsState="none"}).then(()=>{const box=document.getElementById("rsBody"); if(box){box.outerHTML=rsBody(); rsWire();}});
+      .catch(()=>{rsState="none"}).then(()=>{const box=document.getElementById("rsBody"); if(box){box.outerHTML=rsBody(); rsWire(); rsMove(); rsBand(); hdr();}});
   }
 
   function home(){
@@ -5149,7 +5231,8 @@ window.AFPlanner={markup,mount};
   }
   function hdr(){
     const top=document.getElementById("top"), open=!document.getElementById("drawer").hidden;
-    top.classList.toggle("over", !!document.querySelector(".head") && !open && window.scrollY<40);
+    const lite=!!document.querySelector(".head.light"), on=!open && window.scrollY<40;
+    top.classList.toggle("over", !!document.querySelector(".head") && !lite && on); top.classList.toggle("lite", lite && on);
   }
 
   const planner=()=>window.AFPlanner?window.AFPlanner.markup():`<div class="wrap err">The Degree Planner could not load. Refresh the page.</div>`;
@@ -5172,7 +5255,7 @@ window.AFPlanner={markup,mount};
     document.getElementById("drawer").hidden=true; document.getElementById("menuBtn").setAttribute("aria-expanded","false");
     window.scrollTo(0,0); wire(); startFilm(); hdr();
     if(v==="planner"&&window.AFPlanner) window.AFPlanner.mount();
-    if(v==="research"){rsLoad();rsWire();}
+    if(v==="research"){rsLoad();rsWire();rsMove();rsBand();}
     if(v==="play") playLoad();
   }
   function wire(){
