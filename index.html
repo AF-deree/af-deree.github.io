@@ -957,23 +957,45 @@ footer .madeby + .base{margin-top:16px;padding-top:0;border-top:0}
 @media (max-width:700px){#lbx .lbx-stage{padding:0 8px 20px}#lbx .lbx-pv,#lbx .lbx-nx{top:auto;bottom:-6px;transform:none}}
 
 /* research hub (#research, unlisted until 3–4 pieces): data/research.json; each piece lives in research/<slug>/ */
-.rsfeat{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0;margin-top:48px;border:1px solid var(--rule);background:var(--white);text-decoration:none;color:inherit}
-.rsfeat .rsimg{background:#1E3644;overflow:hidden;display:flex;align-items:center}
-.rsfeat .rsimg img{width:100%;height:auto;display:block}
-.rsfeat .rsbody{padding:clamp(24px,3.5vw,48px);display:flex;flex-direction:column;gap:14px}
-.rsfeat h3{font-size:clamp(1.6rem,2.6vw,2.3rem)}
+.rsfeat{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);margin-top:48px;border:1px solid var(--rule);background:var(--white);text-decoration:none;color:inherit}
+.rsfeat .rsbody{padding:clamp(24px,3.5vw,48px);display:flex;flex-direction:column;gap:22px;justify-content:center}
+.rsfeat .rsbody .rsmeta{margin-top:0}
+.rsfeat .lead{font:300 clamp(1.25rem,1.8vw,1.55rem)/1.4 var(--serif);color:var(--navy)}
+/* covers: one look per series */
+.rscov{position:relative;overflow:hidden;display:flex;flex-direction:column;aspect-ratio:5/4;padding:26px 26px 22px;--ink:#fff;--sub:var(--gold-l);--ln:rgba(255,255,255,.28);background:var(--navy)}
+.rscov .k{font:600 .76rem/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sub);padding-bottom:14px;border-bottom:1px solid var(--ln);position:relative}
+.rscov h3{color:var(--ink);font-size:clamp(1.6rem,2.3vw,2rem);line-height:1.12;margin:18px 0 auto;position:relative}
+.rscov.long h3{font-size:clamp(1.35rem,1.8vw,1.55rem);line-height:1.18}
+.rscov .f{margin-top:16px;font-size:.95rem;color:var(--ink);opacity:.85;position:relative}
+.rsfeat .rscov{aspect-ratio:auto;min-height:440px;padding:clamp(24px,3.5vw,48px)}
+.rsfeat .rscov h3{font-size:clamp(2.1rem,3.7vw,3.3rem);line-height:1.07;margin-top:28px}
+.rsfeat .rscov.long h3{font-size:clamp(1.7rem,2.8vw,2.5rem);line-height:1.12}
+.rscov.c-market-report{background:var(--navy-deep)}
+.rscov.c-market-report::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--gold)}
+.rscov.c-explainer{background:#EDE9DF;--ink:var(--navy);--sub:#765817;--ln:rgba(30,54,68,.28)}
+.rscov.c-explainer::after{content:"?";position:absolute;right:.02em;bottom:-.24em;font:300 15rem/1 var(--serif);color:#DDD6C6;z-index:0}
+.rscov.c-explainer > *{z-index:1}
+.rscov.c-event-briefing{background:var(--gold-l);--ink:var(--navy-deep);--sub:var(--navy-deep);--ln:rgba(19,35,45,.35)}
+.rscov.c-chart-of-the-week{background:var(--white);--ink:var(--navy);--sub:#765817;--ln:var(--rule);box-shadow:inset 0 0 0 1px var(--rule)}
+.rscharts{display:grid;gap:28px;margin-top:28px}
+.rschart{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border:1px solid var(--rule);background:var(--white);text-decoration:none;color:inherit}
+.rschart .im{display:flex;align-items:center;padding:24px;border-right:1px solid var(--rule)}
+.rschart img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain}
+.rschart .tx{display:flex;flex-direction:column;gap:12px;justify-content:center;padding:clamp(22px,3.5vw,48px)}
+.rschart .rsmeta{margin-top:6px}
+.rsall{margin-top:36px}.rsall .more{background:none;padding-inline:0;border-width:0 0 1px;cursor:pointer;min-height:44px}
 .rsser{font:600 .74rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.rsmeta{font-size:.9rem;color:var(--muted);margin-top:auto}
-.rsfeat:hover h3,.rscard:hover h3{color:var(--gold)}
-.rsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px;margin-top:28px}
-.rscard{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--navy);padding-top:18px;text-decoration:none;color:inherit}
-.rscard h3{font-size:1.45rem;transition:color .2s}
+.rsmeta{font-size:.95rem;color:#66675F;margin-top:auto}
+.rsfeat:hover h3,.rscard:hover h3,.rschart:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
+.rsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:44px 28px;margin-top:44px}
+.rscard{display:flex;flex-direction:column;gap:14px;text-decoration:none;color:inherit}
 .rscard p{margin:0;font-size:1rem}
+.rscard .rsmeta{margin-top:0}
 .rsempty{margin-top:40px;color:var(--muted)}
 .rsnote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:40px}
 .rsnote h4{font:400 1.35rem var(--serif);color:var(--navy);margin-bottom:8px}
 .rsnote p{margin:0;font-size:1rem}
-@media (max-width:860px){.rsfeat{grid-template-columns:1fr}.rsnote{grid-template-columns:1fr;gap:28px}}
+@media (max-width:860px){.rsfeat,.rschart{grid-template-columns:minmax(0,1fr)}.rsfeat .rscov{min-height:340px}.rschart .im{border-right:0;border-bottom:1px solid var(--rule);padding:16px}.rsnote{grid-template-columns:1fr;gap:28px}}
 
 /* markets panel (data/markets.json, refreshed by .github/workflows/markets.yml) */
 .mkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));padding:1px 0 0 1px;margin-top:40px}
@@ -4666,18 +4688,29 @@ window.AFPlanner={markup,mount};
   /* Research hub: pieces from data/research.json (unlisted: not in the menu or on the home page yet) */
   let RS=null, rsState="wait", rsSer="all", rsAuth="all";
   const rsDate=d=>{const [y,m,dd]=d.split("-").map(Number);return `${dd} ${MON[m-1]} ${y}`};
-  const rsSerName=(id,one)=>{const s=(RS.series||[]).find(s=>s.id===id)||{};return (one&&s.one)||s.name||id};
+  /* The four public series. Each has its own cover, drawn here from the piece's title, so nobody designs one by hand. */
+  const RSER={"market-report":["The A&F Market Report","The A&F Market Report"],"explainer":["Explainers","Explainer"],"event-briefing":["Event Briefings","Event briefing"],"chart-of-the-week":["Chart of the Week","Chart of the Week"]};
+  const rsKey=id=>id==="event-briefings"?"event-briefing":id;
+  const rsSerName=(id,one)=>{const k=RSER[id], s=(RS.series||[]).find(s=>s.id===id)||{};return k?k[one?1:0]:(one&&s.one)||s.name||id};
+  const rsCover=p=>`<span class="rscov c-${RSER[p.series]?esc(p.series):"other"}${p.title.length>70?" long":""}"><span class="k">${esc(rsSerName(p.series,1))}</span><h3>${esc(p.title)}</h3><span class="f">${esc(rsDate(p.date))}</span></span>`;
+  const rsBy=p=>`${esc((p.authors||[]).join(", ")||"Research Desk")}${p.minutes?` · ${esc(p.minutes)} min read`:""}`;
+  const rsIsChart=p=>p.series==="chart-of-the-week"&&p.chart;
+  const rsChart=p=>`<a class="rschart" href="${esc(p.url)}"><div class="im"><img src="${esc(p.chart)}" alt="Chart: ${esc(p.title)}" loading="lazy"></div><div class="tx"><span class="rsser">Chart of the Week</span><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><span class="rsmeta">${rsMeta(p)}</span></div></a>`;
   const rsMeta=p=>`${esc(rsDate(p.date))} · ${esc((p.authors||[]).join(", ")||"Research Desk")}${p.minutes?` · ${esc(p.minutes)} min read`:""}`;
   function rsList(){
     if(rsState==="wait") return `<p class="rsempty">Loading…</p>`;
     if(rsState!=="ok") return `<p class="rsempty">The first pieces are on their way. Check back soon.</p>`;
     const list=RS.pieces.filter(p=>(rsSer==="all"||p.series===rsSer)&&(rsAuth==="all"||(p.authors||[]).includes(rsAuth)));
     if(!list.length) return `<p class="rsempty">Nothing here yet for this filter.</p>`;
-    const [f,...rest]=list;
-    return `<a class="rsfeat" href="${esc(f.url)}">${f.thumb||f.cover?`<div class="rsimg"><img src="${esc(f.thumb||f.cover)}" alt=""></div>`:""}
-        <div class="rsbody"><span class="rsser">${esc(rsSerName(f.series,1))}</span><h3>${esc(f.title)}</h3><p>${esc(f.summary)}</p><span class="rsmeta">${rsMeta(f)}</span><span class="more" style="align-self:flex-start">Read now</span></div></a>
-      ${rest.length?`<div class="rsgrid">${rest.map(p=>`<a class="rscard" href="${esc(p.url)}"><span class="rsser">${esc(rsSerName(p.series,1))}</span><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><span class="rsmeta">${rsMeta(p)}</span></a>`).join("")}</div>`:""}`;
+    /* Charts of the Week are short, so they never take the lead: the newest has its own strip under the lead piece */
+    if(rsSer==="chart-of-the-week") return `<div class="rscharts">${list.map(p=>rsIsChart(p)?rsChart(p):rsCard(p)).join("")}</div>`;
+    const charts=list.filter(rsIsChart), main=list.filter(p=>!rsIsChart(p)), [f,...rest]=main;
+    return `${f?`<a class="rsfeat" href="${esc(f.url)}">${rsCover(f)}<div class="rsbody"><p class="lead">${esc(f.summary)}</p><span class="rsmeta">${rsBy(f)}</span><span class="more" style="align-self:flex-start">Read now</span></div></a>`:""}
+      ${charts.length?`<div class="rscharts">${rsChart(charts[0])}</div>`:""}
+      ${rest.length?`<div class="rsgrid">${rest.map(rsCard).join("")}</div>`:""}
+      ${charts.length>1?`<p class="rsall"><button type="button" class="more" data-rs="chart-of-the-week">All ${charts.length} charts</button></p>`:""}`;
   }
+  const rsCard=p=>`<a class="rscard" href="${esc(p.url)}">${rsCover(p)}<p>${esc(p.summary)}</p><span class="rsmeta">${rsBy(p)}</span></a>`;
   function rsFilters(){
     if(rsState!=="ok") return "";
     const ser=[...new Set(RS.pieces.map(p=>p.series))], au=[...new Set(RS.pieces.flatMap(p=>p.authors||[]))].sort();
@@ -4691,7 +4724,7 @@ window.AFPlanner={markup,mount};
   }
   function rsBody(){ return `<div id="rsBody">${rsFilters()}<div id="rsList">${rsList()}</div></div>`; }
   function research(){
-    return `${phead("Research","Research from the A&F Society","Market reports, explainers and event briefings, written by Deree students in the Society's Research Desk.","assets/events/forum26-wide.jpg")}
+    return `<section class="head tmhead" style="padding:0"><div class="wrap inner"><p class="over-l">Research</p><h1>Accounting, companies and markets, explained</h1><p>Market reports, explainers, event briefings and a chart of the week, written by Deree students.</p></div></section>
     <section class="s"><div class="wrap">
       <div class="toprow"><div>${label("Latest")}<h2>Read the latest</h2></div></div>
       ${rsBody()}
@@ -4700,8 +4733,8 @@ window.AFPlanner={markup,mount};
     <section class="s"><div class="wrap">
       ${label("How we publish")}
       <div class="rsnote">
-        <div><h4>Written by students</h4><p>Every piece is researched and written by members of the Society's Research Desk.</p></div>
-        <div><h4>Checked twice</h4><p>A second analyst checks every number against its source, and the Desk Head signs it off.</p></div>
+        <div><h4>Written by students</h4><p>Every piece is researched and written by student members of the Society.</p></div>
+        <div><h4>Checked twice</h4><p>Before a Research Desk piece goes out, a second analyst checks every number against its source and the Desk Head signs it off.</p></div>
         <div><h4>For learning</h4><p>Our research is educational content, not investment advice. Spotted a mistake? Email <a href="mailto:dc.afsoc@acg.edu">dc.afsoc@acg.edu</a>.</p></div>
       </div>
     </div></section>`;
@@ -4715,7 +4748,7 @@ window.AFPlanner={markup,mount};
   function rsLoad(){
     if(rsState!=="wait") return;
     fetch("data/research.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()})
-      .then(d=>{RS=d;RS.pieces=(d.pieces||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));rsState=RS.pieces.length?"ok":"none"})
+      .then(d=>{RS=d;RS.pieces=(d.pieces||[]).map(p=>({...p,series:rsKey(p.series)})).sort((a,b)=>b.date.localeCompare(a.date));rsState=RS.pieces.length?"ok":"none"})
       .catch(()=>{rsState="none"}).then(()=>{const box=document.getElementById("rsBody"); if(box){box.outerHTML=rsBody(); rsWire();}});
   }
 
