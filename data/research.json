@@ -30,7 +30,28 @@
       "minutes": 12,
       "cover": "research/corporate-finance-forum-2026/cover.png",
       "pdf": "research/corporate-finance-forum-2026/briefing.pdf",
-      "thumb": "research/corporate-finance-forum-2026/thumb.jpg"
+      "thumb": "research/corporate-finance-forum-2026/thumb.jpg",
+      "cover_line": "Greek deals: a new normal, or the peak?",
+      "cover_photo": "research/corporate-finance-forum-2026/cover-photo.jpg",
+      "cover_mask": "research/corporate-finance-forum-2026/cover-mask.webp",
+      "cover_alt": "Faidon Papathanasiou reading from a tablet",
+      "figures": [
+        [
+          "10%",
+          "About how much deal activity fell in 2026, without 2025's two giant deals",
+          "#ma"
+        ],
+        [
+          "+308%",
+          "Growth in Greek mutual fund assets",
+          "#keynote"
+        ],
+        [
+          "12 min",
+          "To read it all, with a section on what it means for your career",
+          "#careers"
+        ]
+      ]
     }
   ]
 }
