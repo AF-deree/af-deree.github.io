@@ -490,10 +490,11 @@ footer .madeby + .base{margin-top:16px;padding-top:0;border-top:0}
 #plRoot .plhead .inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:36px 64px;align-items:end;min-height:0;padding-block:170px 60px}
 @media (max-width:900px){#plRoot .plhead .inner{grid-template-columns:minmax(0,1fr);padding-block:130px 44px}}
 #plRoot .plhead h1{max-width:14ch}
-#plRoot .pick{margin-top:30px;display:grid;gap:14px}
+#plRoot .pick{margin-top:30px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 #plRoot .prow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
 #plRoot .plabel{font:600 .68rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-l);width:72px}
 #plRoot .seg{display:flex;flex-wrap:wrap;gap:8px}
+#plRoot #progSeg{min-width:0;max-width:100%}
 #plRoot #progSel{font:600 .9rem var(--sans);padding:10px 12px;min-width:min(100%,340px);max-width:100%;background:#fff;color:var(--navy);border:1px solid #fff;border-radius:0}
 #plRoot .prognote{margin:6px 0 0;font-size:.82rem;color:rgba(255,255,255,.78);max-width:760px}
 #plRoot ~ * .pcredit,.pcredit{font:600 .78rem var(--sans)!important;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-l)!important;margin:16px 0 18px!important;max-width:none!important;line-height:1.6!important}.pcredit a{color:#fff;text-decoration:none;border-bottom:1px solid var(--gold-l)}.pcredit a:hover{color:var(--gold-l)}

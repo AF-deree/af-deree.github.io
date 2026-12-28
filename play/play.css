@@ -1,5 +1,6 @@
 /* The Daily Dividend (#play). Loaded only when the games page opens. Every class starts with d- so nothing touches the rest of the site. Phone first. */
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap');
+/* Archivo is served from our own site (SIL Open Font License, see archivo-OFL.txt), so the page never waits for Google Fonts. */
+@font-face{font-family:Archivo;src:url(archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}
 .d-wrap{--k:#0F151A;--yl:#FFD21F;--rd:#E5352B;--bl:#1454C8;--gn:#12A150;--vi:#6E44E6;--cream:#FFF3DF;--no:#E4E7EA;--ok:#0E8A44;--okt:#fff;--near:#FFD21F;
 --p0:linear-gradient(var(--yl) 0 9px,transparent 9px 13px,var(--yl) 13px 22px,#fff 22px 26px) 0 0/100% 26px,repeating-linear-gradient(90deg,var(--k) 0 7px,var(--yl) 7px 11px,var(--k) 11px 14px,var(--yl) 14px 20px,var(--k) 20px 31px,var(--yl) 31px 38px);
 --p1:repeating-linear-gradient(55deg,transparent 0 13px,var(--rd) 13px 15.5px,transparent 15.5px 26px),repeating-linear-gradient(-55deg,transparent 0 13px,var(--rd) 13px 15.5px,transparent 15.5px 26px),var(--cream);
