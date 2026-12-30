@@ -119,6 +119,9 @@ def merge(banks):
     cards, groups = {}, {}
     for b in banks:
         for q in b.get("cd", []):
+            if q.get("off"):                                    # retired, for example because the home page asks it
+                cards.pop(q["id"], None)
+                continue
             names = [a[0] for a in q["a"]]
             if (len(set(names)) != len(names) or len(names) < 12 or not len(names) == len(q["r"]) == len(q["e"]) or not q["q"] or not q["t"]
                     or any(x not in (0, 1, 2, 3) for x in q["r"]) or "ok" in q and len(q["ok"]) != len(names)):

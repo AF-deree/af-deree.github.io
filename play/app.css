@@ -203,3 +203,4 @@ a:focus-visible,summary:focus-visible,#snd:focus-visible{outline-color:#fff}
 .ab{border:1px solid var(--line);padding:10px 12px;display:grid;gap:9px;text-align:left;font-size:20px}.ab .lk{min-height:0;padding:0 2px}.yn{display:grid;grid-template-columns:1fr 1fr;gap:8px}.yn .btn span{min-height:44px;font-size:24px}.cw{font-size:19px;color:#C9C3EE}.cw:empty{display:none}.ab .ik{grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
 .op{display:grid;gap:8px}.or{position:relative;display:flex;justify-content:space-between;gap:10px;padding:11px 12px;border:1px solid var(--line)}.or i{position:absolute;left:0;top:0;bottom:0;background:rgba(255,190,50,.2)}.or span,.or b{position:relative;font-weight:400}.or.me{border-color:#FFC93C}
 .pay .ab{margin:0}
+.ab h3{margin:0;font-weight:400;font-size:28px;line-height:1.05}.ab .op .btn span,.lbv .op .btn span{min-height:44px;font-size:23px}
