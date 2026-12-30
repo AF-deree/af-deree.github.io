@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Daily Dividend Insights · A&amp;F Society</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{--navy:#1E3644;--gold:#A57F35;--muted:#7A7A76;--rule:#E2DFD8;--stone:#F6F5F2;--text:#4A4B4A;--white:#fff;--bar:#1E3644;--bar2:#9DB0BC;
+  --serif:"Newsreader",Georgia,serif;--sans:"Source Sans 3","Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--navy:#E9EEF1;--text:#C9CDCF;--muted:#949A9D;--rule:#2E3B43;--stone:#121A1F;--white:#18232A;--bar:#8FB3C7;--bar2:#3F5A69;--gold:#D2AE68}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--stone);color:var(--text);font:16px/1.5 var(--sans)}
+header{background:var(--white);border-bottom:1px solid var(--rule)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px;flex-wrap:wrap}
+h1{font:300 2rem/1.1 var(--serif);color:var(--navy);margin:0}
+h1 small{display:block;font:600 .72rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+h2{font:400 1.35rem/1.2 var(--serif);color:var(--navy);margin:0 0 4px}
+.sub{color:var(--muted);font-size:.9rem;margin:0 0 16px;max-width:80ch}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.9rem}
+select,input,button{font:inherit;color:var(--navy);background:var(--white);border:1px solid var(--rule);padding:7px 10px;border-radius:2px}
+button{cursor:pointer;font-weight:600}
+button.primary{background:var(--navy);color:var(--white);border-color:var(--navy)}
+label.chk{display:flex;gap:6px;align-items:center;color:var(--text)}
+main .wrap{padding-block:28px 64px;display:grid;gap:20px}
+.card{background:var(--white);border:1px solid var(--rule);padding:22px 24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+@media (max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}}
+.tile{background:var(--white);padding:18px 20px}
+.tile .k{font:600 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tile .v{font:300 2.3rem/1.1 var(--serif);color:var(--navy);margin-top:6px}
+.tile .s{font-size:.82rem;color:var(--muted);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{font:600 .72rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule)}
+td{padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:middle}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.code{white-space:nowrap;color:var(--navy);font-weight:600}
+.barcell{width:42%}
+.bar{height:10px;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px}
+.bar.lite{background:var(--bar2)}
+tr:hover td{background:color-mix(in srgb,var(--stone) 70%,transparent)}
+.head{display:grid;grid-template-columns:1fr auto;align-items:start;gap:12px}
+.head .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tools button{font-size:.8rem;padding:5px 9px}
+.cols{display:flex;align-items:flex-end;gap:2px;height:120px;border-bottom:1px solid var(--rule);margin-top:10px}
+.cols div{flex:1;background:var(--bar);border-radius:3px 3px 0 0;min-height:1px;position:relative}
+.cols div:hover{background:var(--gold)}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.75rem;margin-top:4px}
+.note{font-size:.82rem;color:var(--muted);margin:12px 0 0}
+.empty{color:var(--muted);font-style:italic;padding:8px 0}
+.gate{max-width:520px}
+.gate input{width:100%;margin:6px 0 12px}
+.err{color:#B3261E;font-weight:600}
+.pill{display:inline-block;font:600 .7rem var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border:1px solid var(--rule);color:var(--muted);margin-left:8px;vertical-align:middle}
+.scroll{max-height:440px;overflow:auto}
+main .wrap>*,.grid2>*{min-width:0}
+@media (max-width:600px){.wrap{padding:0 14px}.card{padding:18px 16px}.barcell{width:30%}.tile .v{font-size:1.9rem}}
+
+nav{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--rule)}
+nav button{border:0;background:none;padding:10px 14px;border-bottom:3px solid transparent;border-radius:0;color:var(--text)}
+nav button[aria-pressed=true]{border-color:var(--gold);color:var(--navy)}
+#view{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+.card{min-width:0;overflow-x:auto}.warn{border-left:4px solid var(--gold);padding-left:14px}
+.big{font:300 1.5rem/1.35 var(--serif);color:var(--navy);max-width:60ch;margin:0 0 10px}
+h3{font:600 1rem var(--sans);color:var(--navy);margin:18px 0 6px}
+.tiles{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+[hidden]{display:none!important}
+@media print{header .controls,nav,.noprint{display:none!important}body{background:#fff}.card{border:0;padding:0}.card+.card{margin-top:20px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1><small>A&amp;F Society · private</small>Daily Dividend Insights</h1>
+  <div class="controls" id="ctl" hidden>
+    <label>Data <select id="test"><option value="">This season</option><option value="1">Test answers</option></select></label>
+    <button type="button" id="refresh">Refresh</button>
+    <button type="button" id="csv">Download as CSV</button>
+    <button type="button" id="print">Print this view</button>
+    <button type="button" id="lock">Lock</button>
+  </div>
+</div></header>
+<main><div class="wrap" id="app">
+  <section class="card gate" id="gate">
+    <h2>Sign in</h2>
+    <p class="sub">In the leaderboard's Google Sheet, open the menu Daily Dividend, then Dashboard password. It's kept only in this browser tab.</p>
+    <label>Dashboard password <input id="key" type="password" autocomplete="off"></label>
+    <button class="primary" type="button" id="go">Open</button> <span class="err" id="gerr" role="status"></span>
+  </section>
+  <nav id="tabs" hidden aria-label="Views"></nav>
+  <div id="view"></div>
+</div></main>
+<script>
+/* Reads totals only: the script behind it never sends a single answer. All text goes in as text, never as HTML. */
+"use strict";
+const $=s=>document.querySelector(s),TOPIC={fs:"Financial statements",cost:"Costs and management accounting",audit:"Audit",tax:"Tax",inv:"Investing and markets",risk:"Derivatives and risk",bank:"Banking and credit",corp:"Corporate finance",econ:"Economics",biz:"Business basics",co:"Company names"};
+const CT={accounting:"Accounting",greece:"Greek market",investing:"Investing",banking:"Banking",companies:"Companies",economy:"Economy",business:"Business",money:"Money",people:"People"},IND={bank:"Banking",acct:"Accounting",ship:"Shipping",tech:"Technology",energy:"Energy",brand:"Consumer brands"};
+const AREA={af:"Accounting or finance",biz:"Other business",other:"Another school",out:"Not at Deree"},YEAR={early:"Years 1–2",late:"Years 3–4",grad:"Graduate or other"},CC={US:"USA",CH:"Switzerland",GB:"UK",IT:"Italy",IE:"Ireland",BE:"Belgium",CY:"Cyprus",FR:"France",FI:"Finland",NL:"Netherlands",GR:"Greece",DE:"Germany",ES:"Spain",LU:"Luxembourg"},COL={b1900:"founded before 1900",b1950:"founded before 1950",a1980:"founded 1980 or later",a2000:"founded 2000 or later"};
+const ss=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}return null};
+function h(t,a,...k){const e=document.createElement(t);for(const x in a||{}){if(x==="on")e.addEventListener("click",a.on);else if(a[x]!=null&&a[x]!==false)e.setAttribute(x,a[x]===true?"":a[x])}e.append(...k.flat(9).filter(x=>x!=null&&x!==false).map(x=>typeof x==="number"?String(x):x));return e}
+let URL_="",D=null,CO={},SEC={},tab="Overview",pick="",TABLES=[];
+const topicName=t=>TOPIC[t]||t||"No topic",co=id=>CO[id]?CO[id].n:id,day=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{timeZone:"UTC",day:"numeric",month:"short"}),pc=x=>x==null?"–":x+"%";
+const card=(t,sub,...k)=>h("section",{class:"card"},h("h2",null,t),sub&&h("p",{class:"sub"},sub),k);
+/* cols: [heading, "num"|"bar"|""] ; bar cells hold a number from 0 to 100 (or a share of max) */
+function table(name,cols,rows,empty){TABLES.push([name,cols.map(c=>c[0]),rows]);if(!rows.length)return h("p",{class:"note"},empty||"Not enough answers yet. Groups under five are hidden.");
+  const mx=cols.map((c,i)=>Math.max(1,...rows.map(r=>Number(r[i])||0)));
+  return h("table",null,h("thead",null,h("tr",null,cols.map(c=>h("th",{class:c[1]==="num"?"num":c[1]?"barcell":null},c[1]==="bar"?"":c[0])))),h("tbody",null,rows.map(r=>h("tr",null,r.map((x,i)=>cols[i][1]==="bar"?h("td",{class:"barcell"},h("div",{class:"bar",style:`width:${Math.max(0,100*(Number(x)||0)/(cols[i][2]||mx[i]))}%`})):h("td",{class:cols[i][1]==="num"?"num":null},x==null?"–":x))))))}
+const tile=(k,v,s)=>h("div",{class:"tile"},h("div",{class:"k"},k),h("div",{class:"v"},v==null?"–":v),s&&h("div",{class:"s"},s));
+const share=(l,f)=>{const n=l.reduce((s,x)=>s+x[1],0)||1;return l.map(x=>[f?f[x[0]]||x[0]:x[0],x[1],Math.round(100*x[1]/n)])},SH=n=>[[n,""],["Days played","num"],["Share","bar"]];
+const VIEW={
+Overview(){const last=D.days.slice(-7).reduce((s,x)=>s+x[1],0),f=D.finished,full=f[4],n=D.sheets,mx=Math.max(1,...D.days.map(x=>x[1]));
+  return [n<50&&h("p",{class:"warn"},"Fewer than 50 days of play so far. Use these numbers for ideas, not in a report."),
+  h("div",{class:"tiles"},tile("Days played",n,"one player on one day"),tile("Last seven days",last),tile("Finished all five",n?Math.round(100*full/n)+"%":null),tile("Time for all five",D.minutes==null?null:D.minutes+" min","typical player, target 10"),tile("Questions answered",D.questions.reduce((s,q)=>s+q.n,0))),
+  card("Players each day","Players who share their answers. Someone who comes back the next day is counted again.",D.days.length?[h("div",{class:"cols"},D.days.map(x=>h("div",{style:`height:${100*x[1]/mx}%`,title:`${day(x[0])}: ${x[1]}`}))),h("div",{class:"axis"},h("span",null,day(D.days[0][0]==="preview"?D.from:D.days[0][0])),h("span",null,"most on one day: "+mx),h("span",null,day(D.days.at(-1)[0]==="preview"?D.from:D.days.at(-1)[0])))]:h("p",{class:"note"},"No answers yet."),(TABLES.push(["Players each day",["Date","Players"],D.days]),null)),
+  card("The five games",null,table("Games",[["Game",""],["Played","num"],["Won","num"],["Average, cents","num"],["Typical time","num"]],D.games.map(g=>[g.name,g.n,pc(g.won),g.avg,g.secs==null?null:g.secs<90?g.secs+" s":Math.round(g.secs/60)+" min"])),table("Games finished in a day",[["Games finished in a day",""],["Days played","num"],["Share","bar"]],f.map((x,i)=>[String(i+1),x,x]))),
+  h("div",{class:"grid2"},card("Where players come from","The ?src= tag of the link they used.",table("Links",SH("Link"),share(D.links))),card("When they play",null,table("Weekdays",SH("Weekday"),share(D.weekdays)),table("Hours",SH("Hour"),share([...D.hours].sort((a,b)=>a[0]-b[0])).map(x=>[String(x[0]).padStart(2,"0")+":00",x[1],x[2]])))),
+  h("div",{class:"grid2"},card("How long they've played",null,table("Days played so far",SH("Days so far"),share(D.played)),table("Device",SH("Device"),share(D.device))),card("Who they are","Only players who chose to say.",table("Study area",SH("Study area"),share(D.areas,AREA)),table("Year",SH("Year"),share(D.years,YEAR)),table("Industry",SH("Industry they chose"),share(D.industries,IND))))]},
+Topics(){const cmp={};D.byArea.forEach(x=>{const [t,a]=x[0].split("|");(cmp[t]=cmp[t]||{})[a]=x[1]});const as=Object.keys(AREA).filter(a=>Object.values(cmp).some(c=>c[a]!=null));
+  return [D.topics.length>0&&h("p",{class:"big"},`Hardest so far: ${topicName(D.topics[0][0])}. Best known: ${topicName(D.topics.at(-1)[0])}.`),
+  card("What students know, by topic","A Connections group counts as known when it was tied without a mistake. Hardest first.",table("Topics",[["Topic",""],["Known","num"],["Known, share","bar",100],["Answers","num"]],D.topics.map(x=>[topicName(x[0]),pc(x[1]),x[1],x[2]]))),
+  as.length>1&&card("By study area","Only shown from 20 answers. Don't publish a comparison below 50 in each group.",table("Topics by study area",[["Topic",""],...as.map(a=>[AREA[a],"num"])],Object.keys(cmp).map(t=>[topicName(t),...as.map(a=>cmp[t][a]==null?null:cmp[t][a]+"%")]))),
+  card("Hardest groups","Good subjects for the next explainer.",table("Items",[["Item",""],["Topic",""],["Game",""],["Known","num"],["Answers","num"]],D.items.slice(0,40).map(x=>[x[3],topicName(x[4]),x[5],pc(x[1]),x[2]]))),
+  card("Ideas students mix up","Two Connections groups that ended up in the same wrong guess.",table("Mixed up",[["Groups",""],["Times","num"]],D.mixed))]},
+Companies(){const c=D.companies,sel=c.find(x=>x[0]===pick),lab=k=>{const [a,b]=k.split("|");return (CC[a]||a)+", "+(b.startsWith("s:")?b.slice(2):COL[b]||b)};
+  const box=h("select",{class:"noprint","aria-label":"Company"},h("option",{value:""},"All companies"),Object.keys(CO).sort((a,b)=>co(a).localeCompare(co(b))).map(id=>h("option",{value:id,selected:id===pick},co(id))));box.addEventListener("change",()=>{pick=box.value;draw()});
+  if(pick){const peers=c.filter(x=>x[1]!=null&&CO[x[0]]&&SEC[CO[x[0]].s]===SEC[CO[pick].s]),rank=peers.findIndex(x=>x[0]===pick)+1,cells=D.cells.filter(x=>x[2].some(y=>y[0]===pick));
+    return [box,card("How students see "+co(pick),`${D.season}. From The Daily Dividend, the Accounting & Finance Society's daily games.`,sel?[
+      h("p",{class:"big"},sel[1]==null?`${co(pick)} hasn't come up often enough in Finance Grid yet.`:`When ${co(pick)} would have been a right answer, ${sel[1]}% of players named it.`+(rank?` That's number ${rank} of ${peers.length} in ${SEC[CO[pick].s]}.`:"")),
+      table("Company",[["Measure",""],["Result","num"],["Based on",""]],[["Named when it fits",sel[1]==null?null:sel[1]+"%",sel[2]+" sheets"],["First guess in Guess the Company",sel[3],D.firstN+" games"],["Thought bigger than it is",pc(sel[4]),"Higher or Lower"],["Thought smaller than it is",pc(sel[5]),"Higher or Lower"]]),
+      h("h3",null,"Best known in the same sector"),table("Peers",[["Company",""],["Named when it fits","num"],["Share","bar",100]],peers.slice(0,10).map(x=>[co(x[0]),x[1]+"%",x[1]])),
+      h("p",{class:"note"},"These numbers describe students who chose to play and share their answers, not all of Deree.")]:h("p",{class:"note"},"No numbers about this company yet."))]}
+  return [box,h("p",{class:"sub"},"Pick a company for a one-page summary you can print or save as a PDF. Show it to a company only once at least 100 players' days stand behind it."),
+  card("Best-known companies","Out of the times a company would have been a right answer in Finance Grid, how often players named it.",table("Companies",[["Company",""],["Country",""],["Sector",""],["Named when it fits","num"],["Share","bar",100],["Could have been named","num"],["First guesses","num"]],c.filter(x=>CO[x[0]]).slice(0,60).map(x=>[co(x[0]),CC[CO[x[0]].c]||CO[x[0]].c,CO[x[0]].s,x[1]==null?null:x[1]+"%",x[1],x[2],x[3]]))),
+  card("What comes to mind first","For each kind of company, the names players gave most.",table("Cells",[["Asked for",""],["Answers","num"],["Named most",""]],D.cells.map(x=>[lab(x[0]),x[1],x[2].map(y=>`${co(y[0])} (${Math.round(100*y[1]/x[1])}%)`).join(", ")]))),
+  card("Misjudged in size","How often players thought a company was bigger, or smaller, than it is. Counts the revenue and staff days of Higher or Lower.",table("Size",[["Company",""],["Thought bigger","num"],["Thought smaller","num"]],c.filter(x=>(x[4]||0)>=15||(x[5]||0)>=15).sort((a,b)=>Math.max(b[4],b[5])-Math.max(a[4],a[5])).slice(0,25).map(x=>[co(x[0]),pc(x[4]),pc(x[5])])))]},
+Questions(){const by={};D.questions.forEach(q=>(by[q.id]=by[q.id]||[]).push(q));const base=id=>id.replace(/-(in|out)$/,"");const g={};Object.keys(by).forEach(id=>(g[base(id)]=g[base(id)]||[]).push(...by[id]));
+  const out=Object.values(g).map(L=>{const q=L[0];if(q.id==="mood")return card(q.q,"Every Monday. Type what happened in the Questions tab of the sheet (1 higher, 2 about the same, 3 lower) to see how often the crowd was right.",table("Market mood",[["Week",""],["Higher","num"],["About the same","num"],["Lower","num"],["Answers","num"],["What happened",""]],L.map(x=>[day(x.d),...x.v.slice(0,3).map(v=>Math.round(100*v/x.n)+"%"),x.n,x.r?x.o[x.r-1]:"not typed in yet"])));
+    const c=L.map(x=>x.c).find(Boolean)||0;return card(q.q,(L.length>1?"Asked more than once: compare the columns. ":"")+q.t+(c?". Right answer: "+q.o[c-1]:""),table(q.q,[["Answer",""],...L.flatMap(x=>[[`${/-in$/.test(x.id)?"Before, ":/-out$/.test(x.id)?"After, ":""}${day(x.d)} (${x.n})`,"num"],["Share "+x.d,"bar",100]])],q.o.map((o,i)=>[(c===i+1?"✓ ":"")+o,...L.flatMap(x=>{const p=Math.round(100*(x.v[i]||0)/x.n);return [p+"%",p]})])))});
+  return out.length?out:card("Questions",null,h("p",{class:"note"},"No question has five answers yet."))},
+Candillion(){const c=D.cd,by={};c.byIndustry.forEach(x=>{const [i,t]=x[0].split("|");(by[i]=by[i]||{})[t]=x[1]});const T=Object.keys(CT).filter(t=>Object.values(by).some(o=>o[t]!=null));
+  return [c.topics.length>0&&h("p",{class:"big"},`Hardest topic: ${CT[c.topics[0][0]]||c.topics[0][0]}. Best known: ${CT[c.topics.at(-1)[0]]||c.topics.at(-1)[0]}.`),
+  card("How each topic goes","Average move per question in Athens cents, so all players compare fairly. Rare answers earn more, so a higher number means deeper knowledge. A big trade shows where people feel sure.",table("Candillion topics",[["Topic",""],["Average, cents","num"],["No answer","num"],["Hidden gem or better","num"],["Chosen for the big trade","num"],["Questions","num"]],c.topics.map(x=>[CT[x[0]]||x[0],x[1],pc(x[2]),pc(x[3]),pc(x[4]),x[5]]))),
+  T.length>0&&card("By the industry they chose","Only from 20 questions. The industry is the one players picked for their company.",table("Candillion by industry",[["Industry",""],...T.map(t=>[CT[t],"num"])],Object.keys(by).map(i=>[IND[i]||i,...T.map(t=>by[i][t]??null)]))),
+  card("What comes to mind first","Each player's first accepted answer. Questions with the most missed answers come first.",table("Candillion answers",[["Question",""],["Topic",""],["Players","num"],["No answer","num"],["Said most",""]],c.asked.map(x=>[x[0],CT[x[1]]||x[1],x[2],pc(x[3]),x[4].map(y=>`${y[0]} (${Math.round(100*y[1]/x[2])}%)`).join(", ")]))),
+  card("Answers we refused","What players typed that isn't on our list. If one is right, send it to Claude to add.",table("Refused answers",[["Question and answer",""],["Times","num"]],c.refused,"Nothing refused yet."))]},
+"The Ten"(){const t=D.ten,m=(on,i)=>{const l=t.rows.filter(r=>r[1]===on&&r[i]!=null);return l.length?Math.round(l.reduce((s,r)=>s+r[i],0)/l.length):null},g=on=>m(on,5)==null?null:m(on,5)-m(on,4);
+  return [h("div",{class:"tiles"},tile("First round",t.start),tile("Second round",t.end),tile("Answered both",t.both),tile("Gain, topics in the games",g(true)==null?null:(g(true)>0?"+":"")+g(true),"points"),tile("Gain, other topics",g(false)==null?null:(g(false)>0?"+":"")+g(false),"points")),
+  card("Do players learn?","If topics from the games improve more than the others, the games are the likely reason. The last two columns follow the same people, so they are the ones to quote. Needs research approval before it is published.",table("The Ten",[["Question",""],["In the games",""],["All, first round","num"],["All, second round","num"],["Same people, first","num"],["Same people, second","num"]],t.rows.map(r=>[r[0],r[1]?"Yes":"No",...r.slice(2).map(pc)])))]}
+};
+function draw(){TABLES=[];$("#tabs").replaceChildren(...Object.keys(VIEW).map(n=>h("button",{type:"button","aria-pressed":String(n===tab),on(){tab=n;draw()}},n)));$("#view").replaceChildren(...[VIEW[tab]()].flat(9).filter(Boolean),h("p",{class:"note"},`Season ${D.season}, updated ${D.made}. Groups under ${D.hide} are hidden. Players choose to share, so this describes them, not all of Deree.`))}
+async function open_(fresh){const key=$("#key")?.value.trim()||ss("dd-key");if(!key)return;const say=t=>{const e=$("#gerr");if(e)e.textContent=t;else if(t&&t!=="Opening…")alert(t)};say("Opening…");
+  try{if(!URL_){const [c,f]=await Promise.all([fetch("../../data/games/companies.json").then(r=>r.json()),fetch("../../data/games/config.json",{cache:"no-cache"}).then(r=>r.json())]);if(!/^https:\/\/script\.google\.com\//.test(f.board||"")&&!(location.hostname==="localhost"&&/^http:\/\/localhost/.test(f.board||"")))throw new Error("no address");URL_=f.board;c.groups.forEach(([g,l])=>l.forEach(s=>SEC[s]=g));CO=Object.fromEntries(c.companies.map(x=>[x.id,{n:x.n,s:x.s,c:c.cities[x.h][0]}]))}
+    const r=await fetch(URL_,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({a:"stats",key,test:$("#test").value?1:0,fresh:fresh?1:0})}).then(r=>r.json());
+    if(!r.ok)throw new Error(r.e);D=r;ss("dd-key",key);$("#gate")?.remove();$("#ctl").hidden=$("#tabs").hidden=false;draw()}
+  catch(e){say(e.message==="key"?"That password doesn't match.":e.message==="bad"?"The script in the sheet is still the old version. Paste the new one and deploy it.":"Couldn't reach the statistics. Try again.")}}
+$("#go").addEventListener("click",()=>open_());$("#key").addEventListener("keydown",e=>{if(e.key==="Enter")open_()});
+$("#refresh").addEventListener("click",()=>open_(true));$("#test").addEventListener("change",()=>open_(true));$("#print").addEventListener("click",()=>print());$("#lock").addEventListener("click",()=>{ss("dd-key",null);location.reload()});
+$("#csv").addEventListener("click",()=>{const q=x=>{x=x==null?"":String(x);if(/^[=+\-@]/.test(x)&&isNaN(Number(x)))x="'"+x;return '"'+x.replace(/"/g,'""')+'"'};const t=TABLES.map(([n,c,r])=>[[n],c,...r].map(l=>l.map(q).join(",")).join("\n")).join("\n\n");const a=h("a",{href:URL.createObjectURL(new Blob(["\ufeff"+t],{type:"text/csv"})),download:`daily-dividend-${tab.toLowerCase().replace(/ /g,"-")}.csv`});document.body.append(a);a.click();a.remove()});
+if(ss("dd-key"))open_();
+</script>
+</body>
+</html>

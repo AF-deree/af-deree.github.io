@@ -1,0 +1,4 @@
+Fonts and characters used by the games, all under the SIL Open Font License 1.1 (https://openfontlicense.org):
+- Jersey 20 (jersey-20.woff2). Copyright 2023 The Soft Type Project Authors (https://github.com/scfried/soft-type-jersey)
+- DotGothic16. Copyright 2020 The DotGothic16 Project Authors (https://github.com/fontworks-fonts/DotGothic16). Used for the shapes of a few Japanese and Chinese characters on signs.
+- Fusion Pixel Font. Copyright 2022 TakWolf (https://github.com/TakWolf/fusion-pixel-font). Used for the shapes of a few Chinese characters on signs.
