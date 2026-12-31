@@ -1,0 +1,60 @@
+name: Update research list and share pictures
+
+# After a piece (research/<slug>/) or a writer (data/writers.json) is uploaded:
+# adds the piece to data/research.json and remakes the writers' share pictures.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "research/**"
+      - "data/research.json"
+      - "data/writers.json"
+      - "tools/pieces.py"
+      - "tools/writers.py"
+      - ".github/workflows/research.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: research
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Add new pieces to the list
+        id: pieces
+        continue-on-error: true
+        run: python3 tools/pieces.py
+      - name: Make the share pictures
+        run: |
+          pip install --quiet playwright
+          python3 tools/writers.py
+      - name: Publish if anything changed
+        run: |
+          git add data/research.json research/by
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git config user.name "A&F research bot"
+            git config user.email "actions@users.noreply.github.com"
+            git commit -m "Update research list and share pictures"
+            git pull --rebase
+            git push
+          fi
+      - name: Report a piece that could not be listed
+        if: steps.pieces.outcome == 'failure'
+        run: |
+          python3 tools/pieces.py || true
+          echo "::error::A piece was not listed. The reason is in the lines above."
+          exit 1

@@ -4856,7 +4856,7 @@ window.AFPlanner={markup,mount};
   }
   /* Writers. People come from data/writers.json: only someone who has agreed goes in it (the file is public), and nobody is shown before their first piece.
      Fields: slug, name (exactly as in a piece's `authors` / `checked_by`), role, linkedin, tile (4:5 crop), photo (4:5, tinted, on white), mask, alt. No photo = initials.
-     After adding a person or a piece, run tools/writers.py: it makes research/by/<slug>/ (share picture and the page LinkedIn reads). */
+     After adding a person or a piece, GitHub runs tools/writers.py, which makes research/by/<slug>/ (share picture and the page LinkedIn reads). */
   let RW=[], rwCur=null, rwPos=0, rwIo;
   const rwSlug=()=>(location.hash.match(/^#research\/by\/([a-z0-9-]+)$/)||[])[1]||"";
   const rwDid=w=>rsState!=="ok"?[]:RS.pieces.map(p=>(p.authors||[]).includes(w.name)?[p,"Wrote"]:(p.checked_by||[]).includes(w.name)?[p,"Checked"]:null).filter(Boolean);
@@ -4874,7 +4874,7 @@ window.AFPlanner={markup,mount};
         <h3>${esc(w.name)}</h3><p>${esc(w.role)}<i>, </i><span>${c} ${c===1?"piece":"pieces"}</span></p><p class="lt">${esc(rwLine(p))}</p></a>`}).join("")}</div></div></section>`;
   }
   function rwPage(w){
-    const p=rwTop(w), n=rwNum(p), d=rwDid(w), nm=rwName(w), wd=(Math.max(...nm.map(x=>x.length))*.475).toFixed(2), cap=!p.figure&&((p.figures||[])[0]||[])[1], ot=rwOn().filter(x=>x!==w).slice(0,5);
+    const p=rwTop(w), n=rwNum(p), d=rwDid(w), nm=rwName(w), wd=(Math.max(...nm.map(x=>x.length))*.475).toFixed(2), f0=(p.figures||[])[0]||[], cap=String(f0[0]||"")===n&&f0[1], ot=rwOn().filter(x=>x!==w).slice(0,5);
     return `<section class="head light rwv" style="padding:0"><div class="wrap"><h1 style="--w:${wd}">${nm.map(x=>`<span>${esc(x)}</span>`).join(" ")}</h1></div>
       ${w.photo?`<div class="rwph"><img src="${esc(w.photo)}" alt="${esc(w.alt||w.name)}"></div>`:`<div class="rwg" aria-hidden="true">${esc(tmInit(w.name))}</div>`}
       <div class="rwsay"><div class="wrap"><p>${esc(w.role)}<br>Accounting &amp; Finance Society, Deree</p><div class="rwb">${/^https:\/\//.test(w.linkedin||"")?`<a class="btn" href="${esc(w.linkedin)}" ${ext}>LinkedIn</a>`:""}<button class="btn ghost" type="button" id="rwShare">Share</button></div></div></div></section>

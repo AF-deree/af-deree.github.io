@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Pages and share pictures for the writers of The A&F Review.
 
-Run from the repo's main folder after adding a person to data/writers.json or a piece to data/research.json:
+GitHub runs this by itself after each upload (.github/workflows/research.yml). By hand, from the repo's main folder:
     pip install playwright   (uses the Chrome that is already installed)
     python3 tools/writers.py
 For everyone who has at least one piece it writes research/by/<slug>/index.html (what LinkedIn and WhatsApp read;
 visitors go straight on to /#research/by/<slug>) and card.jpg, 1200x630, with their latest number and headline.
 """
-import html, json, mimetypes, os, sys
+import hashlib, html, json, mimetypes, os, sys
 from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://dereeafsociety.com"
@@ -35,6 +35,7 @@ PAGE = """<!doctype html>
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{alt}">
 <meta name="twitter:card" content="summary_large_image">
+<!-- made from {ver} -->
 <link rel="icon" href="../../../assets/favicon.png">
 <script>location.replace("/"+location.search+"#research/by/{slug}")</script>
 </head>
@@ -77,19 +78,26 @@ def main():
             else:
                 t = num or (parts[0][0] + last[0]).upper()
                 art = f'<div class="big" style="font-size:{348 * min(1, 2.1 / len(t)):.0f}px">{e(t)}</div>'
+            d = os.path.join(ROOT, "research", "by", w["slug"]); page, card = os.path.join(d, "index.html"), os.path.join(d, "card.jpg")
+            h = hashlib.sha256(json.dumps([PAGE, CARD, w, num, line]).encode())
+            for k in ("photo", "mask"):
+                if w.get(k): h.update(open(os.path.join(ROOT, w[k]), "rb").read())
+            ver = h.hexdigest()[:10]
+            if os.path.isfile(card) and os.path.isfile(page) and f"made from {ver}" in open(page, encoding="utf-8").read():
+                continue
             pg.goto("about:blank")
             pg.set_content(CARD.format(size=round(144 * min(1, 9.6 / max(len(first), len(last), 1))), fw=500 if w.get("photo") else 520, first=e(first), last=e(last), art=art,
                                        num=f"<b>{e(num)}</b>" if num and w.get("photo") else "", line=e(line), role=e(w["role"])))
             pg.evaluate("document.fonts.ready")
             pg.wait_for_function("[...document.images].every(i=>i.complete&&i.naturalWidth)")
-            d = os.path.join(ROOT, "research", "by", w["slug"]); os.makedirs(d, exist_ok=True)
-            pg.screenshot(path=os.path.join(d, "card.jpg"), type="jpeg", quality=90)
+            os.makedirs(d, exist_ok=True)
+            pg.screenshot(path=card, type="jpeg", quality=90)
             url = f"{SITE}/research/by/{w['slug']}/"
-            open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(PAGE.format(
-                name=e(w["name"]), slug=e(w["slug"]), url=url, ver=q["slug"], alt=e(f'{w["name"]}. {num} {line}'.replace("  ", " ")),
+            open(page, "w", encoding="utf-8").write(PAGE.format(
+                name=e(w["name"]), slug=e(w["slug"]), url=url, ver=ver, alt=e(f'{w["name"]}. {num} {line}'.replace("  ", " ")),
                 desc=e(f'{w["role"]}, Accounting & Finance Society, Deree. Latest: {line}')))
             made.append(w["slug"])
-    print("made:", ", ".join(made) or "nothing")
+    print("made:", ", ".join(made) or "nothing, all up to date")
 
 if __name__ == "__main__":
     sys.exit(main())
