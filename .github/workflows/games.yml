@@ -2,7 +2,9 @@ name: Publish today's games
 
 on:
   schedule:
-    # Several tries around midnight in Athens (21:00 UTC in summer, 22:00 in winter); each does nothing if today is already up.
+    # GitHub starts scheduled jobs late, often by hours. So several start in the evening and wait for midnight in Athens;
+    # the ones after midnight are the safety net. Each does nothing if today is already up.
+    - cron: "11 15-20 * * *"
     - cron: "7 21-23 * * *"
     - cron: "37 1,4 * * *"
   workflow_dispatch:
@@ -17,7 +19,13 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 350
     steps:
+      - name: Wait for midnight in Athens
+        if: github.event_name == 'schedule'
+        run: |
+          left=$(( $(TZ=Europe/Athens date -d 'tomorrow 00:00:15' +%s) - $(date +%s) ))
+          if [ "$left" -le 19800 ]; then echo "Waiting $((left / 60)) minutes."; sleep "$left"; else echo "Not evening in Athens: no wait."; fi
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
