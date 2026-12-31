@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>The Daily Dividend</title>
+<title>Candillion, the daily finance game</title>
 <meta name="description" content="Run a company. Move its share price with five questions a day, and climb from Athens to New York. Free daily games by the Accounting &amp; Finance Society at Deree.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.ico" sizes="any"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preload" href="jersey-20.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="app.css?v=2">
+<link rel="stylesheet" href="app.css?v=3">
 </head><body>
 <canvas id="cv" aria-hidden="true"></canvas>
 <p id="wait">Loading today’s games…</p>
@@ -25,7 +25,7 @@
 <div class="p"><details class="i" id="how"><summary>How it works</summary><ul><li>Five trades a day, 20 seconds each. Every trade is one right answer.</li><li>The harder an answer is to think of, the more your share price rises. The first ones that come to mind are already priced in and cost you 5 cents.</li><li>One trade a day can be a big trade. It doubles the move, up or down.</li><li>A higher price gets you listed in a new city. Each city is a tougher market: every move is 2 cents worse there. Fall below its price and you go back.</li><li>€50.00 a share is one Candillion.</li><li>Four short games in the city pay your dividend, up to 5 cents each. Your score is your share price plus all your dividends.</li></ul></details></div>
 <div class="p" id="rpw" hidden><details class="i" id="rp"><summary>Your company report</summary><div id="rpb"></div></details></div>
 <p class="nt" id="tst"></p></div></main>
-<main id="st" hidden><div id="sh"><p class="k"></p><p class="v"></p><dl><div><dt>Share price</dt><dd id="s1"></dd></div><div><dt>Dividends</dt><dd id="s2" class="g"></dd></div></dl></div>
+<main id="st" hidden><div id="sh"><p class="k"></p><p class="v"></p><dl><div><dt>+ Dividends</dt><dd id="s2" class="g"></dd></div><div><dt>= Total return</dt><dd id="s1"></dd></div></dl></div>
 <div id="sd"><div id="pl"></div><button class="btn" id="mk" type="button"><span></span></button><p id="sf"></p></div></main>
 <main id="gm" hidden><div id="gt"><button class="tb" id="gb" type="button">‹ City</button><button class="tb" id="gu" type="button">Give up</button></div><div id="gq"><h2></h2><p></p></div><div id="gy"></div><div id="gd"></div></main>
 
@@ -34,7 +34,7 @@
 <div id="dock" hidden><p id="msg" role="status"></p><p id="rd" hidden></p>
 <form id="f" autocomplete="off"><div id="t"><canvas width="21" height="21"></canvas><b id="tn"></b></div><div class="ib"><input id="in" type="text" maxlength="50" placeholder="Your answer" aria-label="Your answer" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></div><div class="sz"><button class="btn" type="submit" id="sb"><span>Trade</span></button><button class="btn w" type="button" id="bg"><span>Big trade ×2</span></button></div></form></div>
 <section id="res" role="status" hidden></section><button class="btn" id="nx" type="button" hidden><span></span></button>
-<div id="pn" role="dialog" aria-modal="true" aria-label="Your company" hidden></div><main id="end" hidden><div class="wr"><section id="vb" hidden></section><div class="sc"><div><h2 id="eh"></h2><p id="ep"></p></div><b id="es"></b></div><div class="two"><button class="btn" id="sp" type="button"><span>Share picture</span></button><button class="btn w" id="cp" type="button"><span>Copy my result</span></button><button class="btn w" id="ag" type="button"><span></span></button></div><div id="dv"></div><div id="ask_"></div><div><p class="nt" style="margin-bottom:8px">Tap a question to see every answer we accept.</p><div id="ls"></div></div><div id="rj" hidden><p id="rt" class="nt"></p></div></div></main>
+<div id="pn" role="dialog" aria-modal="true" aria-label="Your company" hidden></div><main id="end" hidden><div class="wr"><section id="vb" hidden></section><div class="sc"><div><h2 id="eh"></h2><p id="ep"></p></div><b id="es"></b></div><button class="btn" id="ag" type="button"><span></span></button><div id="dv"></div><div class="two"><button class="btn w" id="sp" type="button"><span>Share picture</span></button><button class="btn w" id="cp" type="button"><span>Copy my result</span></button></div><button class="lk" id="cy" type="button">Back to the city</button><div><p class="nt" style="margin-bottom:8px">Tap a question to see every answer we accept.</p><div id="ls"></div></div><div id="rj" hidden><p id="rt" class="nt"></p></div></div></main>
 </div>
 <!-- Visit counter: GoatCounter (no cookies, no personal data). It counts visits and which games are played, never answers. Stops when the visitor turns statistics off. -->
 <script>
@@ -43,5 +43,5 @@ window.afCount=function(path,ev){try{if(location.hostname==="localhost")return;i
 window.afFlush=function(){(window.__afq||[]).forEach(function(x){afCount(x[0],x[1])});window.__afq=[]};afCount("/play/");
 </script>
 <script data-goatcounter="https://dereeafsociety.goatcounter.com/count" async src="https://gc.zgo.at/count.js" onload="afFlush()"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body></html>

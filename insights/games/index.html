@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Daily Dividend Insights · A&amp;F Society</title>
+<title>Candillion Insights · A&amp;F Society</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
@@ -75,7 +75,7 @@ h3{font:600 1rem var(--sans);color:var(--navy);margin:18px 0 6px}
 </head>
 <body>
 <header><div class="wrap">
-  <h1><small>A&amp;F Society · private</small>Daily Dividend Insights</h1>
+  <h1><small>A&amp;F Society · private</small>Candillion Insights</h1>
   <div class="controls" id="ctl" hidden>
     <label>Data <select id="test"><option value="">This season</option><option value="1">Test answers</option></select></label>
     <button type="button" id="refresh">Refresh</button>
@@ -87,7 +87,7 @@ h3{font:600 1rem var(--sans);color:var(--navy);margin:18px 0 6px}
 <main><div class="wrap" id="app">
   <section class="card gate" id="gate">
     <h2>Sign in</h2>
-    <p class="sub">In the leaderboard's Google Sheet, open the menu Daily Dividend, then Dashboard password. It's kept only in this browser tab.</p>
+    <p class="sub">In the leaderboard's Google Sheet, open the menu Candillion, then Dashboard password. It's kept only in this browser tab.</p>
     <label>Dashboard password <input id="key" type="password" autocomplete="off"></label>
     <button class="primary" type="button" id="go">Open</button> <span class="err" id="gerr" role="status"></span>
   </section>
@@ -128,7 +128,7 @@ Topics(){const cmp={};D.byArea.forEach(x=>{const [t,a]=x[0].split("|");(cmp[t]=c
 Companies(){const c=D.companies,sel=c.find(x=>x[0]===pick),lab=k=>{const [a,b]=k.split("|");return (CC[a]||a)+", "+(b.startsWith("s:")?b.slice(2):COL[b]||b)};
   const box=h("select",{class:"noprint","aria-label":"Company"},h("option",{value:""},"All companies"),Object.keys(CO).sort((a,b)=>co(a).localeCompare(co(b))).map(id=>h("option",{value:id,selected:id===pick},co(id))));box.addEventListener("change",()=>{pick=box.value;draw()});
   if(pick){const peers=c.filter(x=>x[1]!=null&&CO[x[0]]&&SEC[CO[x[0]].s]===SEC[CO[pick].s]),rank=peers.findIndex(x=>x[0]===pick)+1,cells=D.cells.filter(x=>x[2].some(y=>y[0]===pick));
-    return [box,card("How students see "+co(pick),`${D.season}. From The Daily Dividend, the Accounting & Finance Society's daily games.`,sel?[
+    return [box,card("How students see "+co(pick),`${D.season}. From Candillion, the Accounting & Finance Society's daily games.`,sel?[
       h("p",{class:"big"},sel[1]==null?`${co(pick)} hasn't come up often enough in Finance Grid yet.`:`When ${co(pick)} would have been a right answer, ${sel[1]}% of players named it.`+(rank?` That's number ${rank} of ${peers.length} in ${SEC[CO[pick].s]}.`:"")),
       table("Company",[["Measure",""],["Result","num"],["Based on",""]],[["Named when it fits",sel[1]==null?null:sel[1]+"%",sel[2]+" sheets"],["First guess in Guess the Company",sel[3],D.firstN+" games"],["Thought bigger than it is",pc(sel[4]),"Higher or Lower"],["Thought smaller than it is",pc(sel[5]),"Higher or Lower"]]),
       h("h3",null,"Best known in the same sector"),table("Peers",[["Company",""],["Named when it fits","num"],["Share","bar",100]],peers.slice(0,10).map(x=>[co(x[0]),x[1]+"%",x[1]])),

@@ -143,6 +143,11 @@ section.s{padding-block:88px}
 .fig p{margin-top:16px;font:600 .74rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);max-width:22ch;margin-inline:auto}
 @media (max-width:760px){.figs{grid-template-columns:1fr 1fr;row-gap:44px}.fig:nth-child(3){border-left:0}}
 
+/* Candillion (play/site.js) */
+.cdc{min-height:clamp(720px,100svh,960px);padding:0;background:#0E0A2C}.cdc::before{display:none}.cdc .cd-cv{margin-top:0}
+#cdExhibit{min-height:640px;background:var(--stone)}#cdLine{height:52px;background:#140E3A}
+@media(max-width:760px){.cdc{min-height:844px}#cdExhibit{min-height:980px}}
+
 /* heritage band */
 .heritage{background:var(--navy);color:#fff;text-align:center;position:relative;overflow:hidden}
 .heritage::after{content:none}
@@ -4839,7 +4844,7 @@ window.AFPlanner={markup,mount};
     const s=D.society, h=D.home, sl=h.slides;
     const latest = allEvents().filter(e=>e.photo).slice(0,3);
     return `
-    <section class="head hero" style="padding:0">
+    ${cdCover()?`<section class="head cdc" id="cdCover"></section>`:`<section class="head hero" style="padding:0">
       <div class="slides">${sl.map((x,i)=>`<figure class="slide${i===0?" on":""}"><img src="${esc(x.photo)}" alt=""${x.pos?` style="object-position:${esc(x.pos)}"`:""} ${i?'loading="lazy"':""}></figure>`).join("")}</div>
       <div class="wrap inner">
         <img class="mark" src="assets/logo-white.png" alt="Accounting & Finance Society logo">
@@ -4850,11 +4855,12 @@ window.AFPlanner={markup,mount};
       </div>
       <div class="film"><span class="cap" id="slideCap" aria-live="polite">${esc(sl[0].caption)}</span>
         <div class="dots">${sl.map((x,i)=>`<button type="button" data-s="${i}" aria-label="Show photo ${i+1}: ${esc(x.caption)}" aria-current="${i===0}"><span><i></i></span></button>`).join("")}</div></div>
-    </section>
+    </section>`}
     ${deskCallout()}
     ${nextUp()}
 
     <section><div class="wrap center"><p class="statement">${esc(h.statement)}</p>${crest()}</div></section>
+    ${cdOn()&&!cdCover()?`<div id="cdExhibit"></div>`:""}
 
     <section style="padding-top:0"><div class="wrap">
       <div class="center">${label("What we do")}<h2>Three ways we open the profession</h2></div>
@@ -4928,8 +4934,21 @@ window.AFPlanner={markup,mount};
   }
   /* Menu, drawer and footer links that come and go by themselves:
      Team once team.listed is true; Join a Desk only while applications are open or coming (dates in site.json) */
+  /* Candillion on the site: hidden until the first day in site.json ("play": from, cover = last day of the launch week).
+     ?play=cover, ?play=exhibit or ?play=line shows it earlier. The code is play/site.js */
+  const cdDay=()=>new Date().toLocaleDateString("en-CA",{timeZone:"Europe/Athens"}),cdTry=(/[?&]play=(cover|exhibit|line)\b/.exec(location.search)||[])[1]||"";
+  let cdJs=null,cdBad=false;
+  const cdOn=()=>!cdBad&&(!!cdTry||!!(D.play&&D.play.from&&cdDay()>=D.play.from)),cdCover=()=>cdOn()&&(cdTry?cdTry==="cover":cdDay()<=(D.play.cover||""));
+  function cdShow(v){
+    let bar=document.getElementById("cdLine");const want=cdOn()&&!["home","play"].includes(v);
+    if(want&&!bar){bar=document.createElement("div");bar.id="cdLine";document.getElementById("top").before(bar)}else if(!want&&bar){bar.remove();bar=null}
+    const box=document.getElementById("cdCover")||document.getElementById("cdExhibit");if(!box&&!(bar&&!bar.firstChild)) return;
+    cdJs=cdJs||new Promise((ok,no)=>{const c=document.createElement("script");c.src="play/site.js?v=1";c.onload=ok;c.onerror=no;document.head.append(c)});
+    cdJs.then(()=>{if(bar&&bar.isConnected&&!bar.firstChild) CdSite.line(bar);if(box&&box.isConnected) CdSite[box.id==="cdCover"?"cover":"exhibit"](box)}).catch(()=>{cdBad=true;if(bar) bar.remove();if(box) show()});
+  }
   function menuLinks(){
     const put=(after,href,text)=>document.querySelectorAll([".nav","#drawer","#foot h4 ~"].map(x=>`${x} a[href="${after}"]`).join(",")).forEach(a=>a.insertAdjacentHTML("afterend",`<a href="${href}">${text}</a>`));
+    if(cdOn()) put("#planner","play/?src=menu","Play");
     if(D.team&&D.team.listed) put("#about","#team","Team");
     if(D.desks&&deskState()!=="closed") put("#partners","#desks","Join a Desk");
     document.querySelector(".nav").classList.toggle("wide",document.querySelectorAll(".nav a").length>6);
@@ -5238,7 +5257,7 @@ window.AFPlanner={markup,mount};
 
   const planner=()=>window.AFPlanner?window.AFPlanner.markup():`<div class="wrap err">The Degree Planner could not load. Refresh the page.</div>`;
   /* #play and #candillion (unlisted): the games have a full-screen page of their own, /play/ */
-  const play=()=>`<div class="wrap err" style="min-height:70vh"><a href="play/">Open The Daily Dividend</a></div>`;
+  const play=()=>`<div class="wrap err" style="min-height:70vh"><a href="play/">Open Candillion</a></div>`;
   const R={home,about,events,partners,join,desks,planner,markets,research,play,team};
   function show(){
     const h=location.hash.slice(1).split("/")[0];const v=VIEWS.includes(h)?h:"home";
@@ -5248,6 +5267,7 @@ window.AFPlanner={markup,mount};
     window.scrollTo(0,0); wire(); startFilm(); hdr();
     if(v==="planner"&&window.AFPlanner) window.AFPlanner.mount();
     if(v==="research"){rsLoad();rsWire();rsMove();rsBand();}
+    cdShow(v);
     if(v==="play") location.replace("play/"+location.search);
   }
   function wire(){

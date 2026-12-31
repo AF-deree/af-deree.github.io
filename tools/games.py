@@ -13,6 +13,7 @@ Where things are
   data/games/banks/*.json    public  Candillion questions and Connections groups, ENCRYPTED (RSA-OAEP + AES-GCM)
   data/games/learn.json      public  how often each answer was given on PAST days (totals only), from the Society's own server
   data/games/config.json     public  "start" is the launch day; while it is empty the page shows a preview day
+  data/games/line.json       public  yesterday's shortest Candillion question and its best answer, never today's
   data/games/today.json      public  which day is live and the list of past days (no answers)
   data/games/p/<date>.json   public  one file per day, written only on that day
   GAMES_KEY                  SECRET  GitHub Actions secret: opens the banks and decides the order of everything
@@ -389,6 +390,12 @@ def run(day):
     learned = learn(day)
     today = make_day(key, day, past, *bank, learned)
     save(f"p/{day}.json", {"n": n, "date": day.isoformat(), "d": veil(today)})
+    yesterday = past.get(day - dt.timedelta(1))                 # one finished question and its rarest answer, for the website's strip
+    if yesterday:
+        pairs = [(q["q"], next(a[0] for a in q["a"] if a[1] == 4)) for q in yesterday["cd"] if any(a[1] == 4 for a in q["a"])]
+        if pairs:
+            q, a = min(pairs, key=lambda x: len(x[0]) + len(x[1]))
+            save("line.json", {"date": (day - dt.timedelta(1)).isoformat(), "q": q, "a": a})
     days = days + [[n, day.isoformat()]]
     save("today.json", {"v": 3, "preview": False, "date": day.isoformat(), "n": n, "days": days, "start": start.isoformat()})
     for legacy in ("guess", "connections"):                     # files of the first version
