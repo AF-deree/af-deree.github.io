@@ -44,7 +44,7 @@ PAGE = """<!doctype html>
 CARD = """<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Source+Sans+3:wght@400&display=block">
 <style>*{{margin:0;box-sizing:border-box}}#c{{position:relative;isolation:isolate;width:1200px;height:630px;background:#EFEBE1;color:#13232D;overflow:hidden;font-family:Newsreader,Georgia,serif}}#c>*{{position:absolute}}
 .nm{{left:55px;top:48px;font-size:{size}px;line-height:.88;letter-spacing:-.05em;white-space:nowrap}}.gp{{inset:0 0 0 48%;background:#D5BA80;clip-path:polygon(40% 0,100% 0,100% 100%,0 100%);z-index:-1}}
-.im{{right:0;bottom:0;height:630px;width:504px;z-index:-1;object-fit:cover;object-position:100% 0;clip-path:inset(0 0 0 6px)}}.im.b{{mix-blend-mode:multiply}}
+.im{{right:0;bottom:0;height:630px;width:504px;z-index:-1;object-fit:cover;object-position:100% 0;clip-path:inset(0 0 0 6px)}}.im.b{{mix-blend-mode:multiply;filter:brightness(1.015)}}
 .big{{right:60px;bottom:72px;font-weight:300;line-height:.74;letter-spacing:-.06em;font-variant-numeric:lining-nums;white-space:nowrap}}
 .ft{{left:57px;bottom:55px;width:{fw}px;font-size:44px;line-height:1.14;letter-spacing:-.015em}}.ft b{{display:block;font-weight:300;font-size:114px;line-height:.9;letter-spacing:-.05em;font-variant-numeric:lining-nums;margin-bottom:20px}}.ft i{{display:block;font:400 30px/1.3 "Source Sans 3",Arial,sans-serif;letter-spacing:0;margin-top:16px}}</style>
 <div id="c"><div class="nm">{first}<br>{last}</div><div class="gp"></div>{art}<div class="ft">{num}{line}<i>{role}, A&amp;F Society, Deree</i></div></div>"""
