@@ -89,6 +89,8 @@ def main():
             pg.set_content(CARD.format(size=round(144 * min(1, 9.6 / max(len(first), len(last), 1))), fw=500 if w.get("photo") else 520, first=e(first), last=e(last), art=art,
                                        num=f"<b>{e(num)}</b>" if num and w.get("photo") else "", line=e(line), role=e(w["role"])))
             pg.evaluate("document.fonts.ready")
+            # a wide name shrinks so that it never touches the gold
+            pg.evaluate("()=>{const n=document.querySelector('.nm');let f=parseFloat(getComputedStyle(n).fontSize);while(n.offsetWidth>650&&f>40)n.style.fontSize=(f-=2)+'px'}")
             pg.wait_for_function("[...document.images].every(i=>i.complete&&i.naturalWidth)")
             os.makedirs(d, exist_ok=True)
             pg.screenshot(path=card, type="jpeg", quality=90)
