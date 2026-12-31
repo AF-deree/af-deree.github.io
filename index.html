@@ -1026,6 +1026,43 @@ footer .madeby + .base{margin-top:16px;padding-top:0;border-top:0}
 .rsfigs{padding:0 0 40px}.rsfigs .wrap{grid-template-columns:minmax(0,1fr);gap:0}.rsfigs a{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;padding:16px 0}.rsfigs b{font-size:3.2rem;margin:0}
 .rst,.rst.two{grid-template-columns:minmax(0,1fr);gap:42px}.rst .rsim{aspect-ratio:1/1}.rst .rsim.n,.rst .rsim.e{aspect-ratio:1/.82;font-size:calc(62vw*var(--k,1))}.rst h3{font-size:1.7rem}
 .rsch{grid-template-columns:minmax(0,1fr)}.rslist a{grid-template-columns:minmax(0,1fr)}.rslist a span:last-child{text-align:left}.rskinds .wrap > div{grid-template-columns:minmax(0,1fr)}}
+.rssay .rsk a{text-underline-offset:.2em;text-decoration-thickness:1px}
+/* writers of The A&F Review: cards on #research and a page each at #research/by/<slug> */
+.rwho{padding:clamp(56px,6.5vw,100px) 0}.rwho h2{font-weight:400}.rwho .in > p{margin-top:12px;max-width:34em}
+.rwcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:52px 26px;margin-top:40px}
+.rwho.few .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,6vw,96px);align-items:center}.rwho.few .rwcs{grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+.rwc{text-decoration:none;color:inherit;min-width:0}.rwp{position:relative;aspect-ratio:4/5;overflow:hidden;background:#EFEBE1;margin-bottom:16px;container-type:inline-size}.rwp > *{position:absolute;inset:0}
+.rwp img{width:100%;height:100%;object-fit:cover;object-position:60% 0;mix-blend-mode:multiply}
+.rwi{display:flex;align-items:flex-end;font:300 calc(74cqw*var(--f,1))/.72 var(--serif);letter-spacing:-.075em;padding:0 0 7cqw 6cqw;color:var(--navy);white-space:nowrap}.rwp.d{background:var(--navy)}.rwp.d .rwi{color:var(--gold-l)}
+.rwn{background:var(--gold-l);color:var(--navy-deep);display:flex;flex-direction:column;justify-content:space-between;padding:8cqw;clip-path:polygon(100% 0,190% 0,145% 100%,100% 100%);transition:clip-path .75s cubic-bezier(.2,.75,.2,1)}
+.rwn b{font:300 calc(58cqw*var(--k,1))/.85 var(--serif);letter-spacing:-.06em;font-variant-numeric:lining-nums;white-space:nowrap}.rwn span{font:400 max(17px,8.4cqw)/1.12 var(--serif);letter-spacing:-.015em;margin-top:auto}
+@media (hover:hover){.rwc:hover .rwn,.rwc:focus-visible .rwn{clip-path:polygon(0 0,190% 0,145% 100%,-45% 100%)}}
+.rwc.peek .rwn{animation:rwPeek 2.9s .25s cubic-bezier(.4,0,.2,1) both}.rwc.peek:nth-child(even) .rwn{animation-delay:.6s}
+@keyframes rwPeek{0%,100%{clip-path:polygon(100% 0,190% 0,145% 100%,100% 100%)}24%,72%{clip-path:polygon(0 0,190% 0,145% 100%,-45% 100%)}}
+.rwc h3{font-size:clamp(1.4rem,1.9vw,1.65rem);font-weight:400}.rwc:hover h3,.rwrow a:hover h3,.rwo a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.13em}
+.rwc p{font-size:1rem;line-height:1.4;margin-top:4px}.rwc p span{white-space:nowrap}.rwc .lt{display:none}
+.rwv{--x:max(20px,calc((100vw - 1160px)/2));background:#EFEBE1;color:var(--navy-deep);height:100svh;min-height:640px;max-height:900px}.rwv::before{display:none}
+.rwv h1{position:relative;z-index:2;color:var(--navy-deep);padding-top:112px;font-size:min(12.4vw,21svh,calc((100vw - 2*var(--x))/var(--w,6)));font-weight:400;letter-spacing:-.055em;line-height:.86;margin-left:-.03em;max-width:none;white-space:nowrap;view-transition-name:rwname}.rwv h1 span{display:block}
+.rwph{position:absolute;z-index:-1;right:0;bottom:0;height:76%;aspect-ratio:4/5;background:#EFEBE1;animation:rwIn .8s both}.rwph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 0;mix-blend-mode:multiply}
+.rwg{position:absolute;z-index:-1;right:var(--x);bottom:-.02em;font:300 calc(min(46vw,76svh,660px)*var(--f,1))/.72 var(--serif);letter-spacing:-.09em;color:var(--gold-l);white-space:nowrap;animation:rwIn .8s both}
+@keyframes rwIn{from{transform:translateX(50px);opacity:0}}.rwvt .rwph,.rwvt .rwg{animation:none}
+.rwsay{position:absolute;z-index:2;left:0;right:0;bottom:clamp(28px,5.5svh,56px)}.rwsay p{font-size:1.18rem;line-height:1.4;margin-bottom:20px}.rwb{display:flex;flex-wrap:wrap;gap:10px}
+.rwv .btn,.rwbig .btn{background:var(--navy-deep);border-color:var(--navy-deep)}.rwv .btn.ghost{background:transparent;color:var(--navy-deep)}.rwv .btn:hover,.rwbig .btn:hover{background:transparent;color:var(--navy-deep)}.rwv .btn.ghost:hover{background:var(--navy-deep);color:#fff}
+.rwbig{padding:clamp(56px,7vw,108px) 0}.rwbig .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,96px);align-items:center}.rwbig .wrap.nof{grid-template-columns:minmax(0,1fr)}
+.rwbig b{display:block;font:300 calc(min(34vw,420px)*var(--k,1))/.78 var(--serif);letter-spacing:-.06em;color:var(--navy-deep);font-variant-numeric:lining-nums;white-space:nowrap}.rwbig .cap{max-width:20em;margin-top:26px}
+.rwbig h2{font-size:clamp(1.9rem,3.7vw,3.1rem);font-weight:400;margin:6px 0 16px}.rwbig .btn{margin-top:26px}
+.rwrow{padding:0 0 clamp(56px,7vw,104px)}.rwrow h2{font-weight:400;margin-bottom:28px}.rwrow a{display:grid;grid-template-columns:200px minmax(0,1fr) 110px 130px;gap:4px 24px;align-items:baseline;padding:16px 0;border-top:1px solid var(--rule);text-decoration:none;color:inherit}.rwrow h3{font-size:1.45rem;line-height:1.2;font-weight:400}.rwrow a span:last-child{text-align:right}
+.rwo{background:#EFEBE1;padding:clamp(48px,5.5vw,84px) 0}.rwo p{margin-bottom:14px}.rwo div div{font:400 clamp(1.6rem,3.1vw,2.6rem)/1.28 var(--serif);letter-spacing:-.025em;color:var(--navy-deep)}.rwo a{text-decoration:none;white-space:nowrap}
+.rwd{border:0;padding:0;width:min(640px,calc(100vw - 24px));background:#fff;color:var(--text)}.rwd::backdrop{background:rgba(19,35,45,.72)}.rwd > div{padding:20px clamp(16px,4vw,28px) 26px}.rwd header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.rwd h2{font-size:1.7rem;font-weight:400}.rwd header button{border:0;background:none;font:600 1rem var(--sans);color:var(--navy);min-height:44px;cursor:pointer}
+.rwd figure{margin:0;border:1px solid var(--rule)}.rwd img{display:block;width:100%;aspect-ratio:1200/630}.rwd figcaption{padding:12px 16px;font-size:1rem;line-height:1.35}.rwd figcaption b{display:block;color:var(--navy);font-weight:600}.rwd .rwb{margin-top:18px}.rwd .btn{flex:1 1 180px}
+::view-transition-group(rwpic){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.75,.2,1)}::view-transition-old(rwpic),::view-transition-new(rwpic){height:100%;object-fit:cover;object-position:60% 0}::view-transition-old(rwpic),::view-transition-old(root){animation-duration:.14s}
+@media (max-width:1000px){.rwcs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.rwv h1{padding-top:88px}}
+@media (max-width:860px){.rwho.few .in{grid-template-columns:minmax(0,1fr)}.rwv{height:auto;min-height:0;max-height:none}.rwv h1{font-size:min(20vw,calc((100vw - 40px)/var(--w,6)));line-height:.9}
+.rwph{position:relative;height:auto;width:100%;max-width:600px;margin:-6px 0 0 auto;aspect-ratio:1/.95}.rwg{position:relative;display:block;right:auto;bottom:auto;font-size:calc(70vw*var(--f,1));line-height:.98;padding-left:20px}
+.rwsay{position:relative;bottom:auto;background:#fff;padding:26px 0 0}.rwsay .btn{flex:1 1 auto}.rwbig{padding:64px 0 48px}.rwbig .wrap{grid-template-columns:minmax(0,1fr);gap:22px}.rwbig b{font-size:calc(52vw*var(--k,1))}
+.rwrow a{grid-template-columns:minmax(0,1fr) auto}.rwrow h3{grid-column:1/-1;grid-row:1}.rwrow a span:last-child{display:none}}
+@media (max-width:600px){.rwcs,.rwho.few .rwcs{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 16px;margin-top:28px}.rwp{margin-bottom:12px}.rwc h3{font-size:1.3rem}.rwc i{display:none}.rwc p span{display:block}.rwc .lt{display:block;font:400 1.02rem/1.22 var(--serif);color:var(--navy-deep);margin-top:8px}}
 .rsempty{margin-top:40px;color:var(--muted)}
 .rsnote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:40px}
 .rsnote h4{font:400 1.35rem var(--serif);color:var(--navy);margin-bottom:8px}
@@ -4740,7 +4777,7 @@ window.AFPlanner={markup,mount};
     const f=rsLead();
     return `<section class="head light rsc" style="padding:0">${rsState==="wait"?"":rsA("rsA")}<div class="wrap"><h1>${esc(RSNAME)}</h1></div>
       <div class="rsstage">${f&&f.cover_photo?`${f.cover_mask?`<div class="rsph m"><img class="mk" src="${esc(f.cover_mask)}" alt=""></div>`:""}<div class="rsph"><img src="${esc(f.cover_photo)}" alt="${esc(f.cover_alt||"")}"></div>`:""}</div>
-      <div class="rssay"><div class="wrap">${f?`<p class="rsk">${esc(rsSerName(f.series,1))} by ${esc(rsWho(f))}</p><h2>${esc(f.cover_line||f.title)}</h2><a class="btn" href="${esc(f.url)}">Read the ${f.series==="explainer"?"explainer":f.series==="event-briefing"?"briefing":"report"}</a>`
+      <div class="rssay"><div class="wrap">${f?`<p class="rsk">${esc(rsSerName(f.series,1))} by ${rwBy(f)}</p><h2>${esc(f.cover_line||f.title)}</h2><a class="btn" href="${esc(f.url)}">Read the ${f.series==="explainer"?"explainer":f.series==="event-briefing"?"briefing":"report"}</a>`
         :rsState==="none"?`<h2>The first pieces are on their way</h2>`:""}</div></div></section>`;
   }
   const rsFigs=f=>!f||!(f.figures||[]).length?"":`<section class="rsfigs"><div class="wrap">${f.figures.slice(0,3).map(([n,t,h])=>`<a href="${esc(f.url+(h||""))}"><b>${esc(n)}</b><p>${esc(t)}</p></a>`).join("")}</div></section>`;
@@ -4815,10 +4852,68 @@ window.AFPlanner={markup,mount};
       ${au.length>1?`<div class="grp" aria-label="Author">${b("ra","all","All authors",rsAuth)}${au.map(a=>b("ra",a,a,rsAuth)).join("")}</div>`:""}
     </div>`;
   }
-  function rsBody(){ return `<div id="rsBody">${rsCoverHtml()}${rsFigs(rsLead())}<div id="rsMk"></div><div id="rsMore">${rsMore()}</div>${rsState==="wait"||(RS&&RS.pieces.length>=5)?"":rsKinds()}</div>`; }
+  /* Writers. People come from data/writers.json: only someone who has agreed goes in it (the file is public), and nobody is shown before their first piece.
+     Fields: slug, name (exactly as in a piece's `authors` / `checked_by`), role, linkedin, tile (4:5 crop), photo (4:5, tinted, on white), mask, alt. No photo = initials.
+     After adding a person or a piece, run tools/writers.py: it makes research/by/<slug>/ (share picture and the page LinkedIn reads). */
+  let RW=[], rwCur=null, rwPos=0, rwIo;
+  const rwSlug=()=>(location.hash.match(/^#research\/by\/([a-z0-9-]+)$/)||[])[1]||"";
+  const rwDid=w=>rsState!=="ok"?[]:RS.pieces.map(p=>(p.authors||[]).includes(w.name)?[p,"Wrote"]:(p.checked_by||[]).includes(w.name)?[p,"Checked"]:null).filter(Boolean);
+  const rwTop=w=>{const d=rwDid(w);return (d.find(x=>x[1]==="Wrote"&&!rsIsChart(x[0]))||d[0]||[])[0]};
+  const rwOn=()=>RW.filter(w=>rwDid(w).length);
+  const rwFind=()=>rwOn().find(w=>w.slug===rwSlug());
+  const rwNum=p=>String(p.figure||((p.figures||[])[0]||[])[0]||""), rwK=n=>Math.min(1,2.1/n.length).toFixed(2), rwLine=p=>p.cover_line||p.title;
+  const rwBy=p=>{const L=rwOn();return (p.authors||[]).length?p.authors.map(a=>{const w=L.find(x=>x.name===a);return w?`<a href="#research/by/${esc(w.slug)}">${esc(a)}</a>`:esc(a)}).join(", "):esc(rsWho(p))};
+  const rwUrl=(w,src)=>`https://dereeafsociety.com/research/by/${w.slug}/${src?"?src="+src:""}`;
+  const rwName=w=>{const a=w.name.trim().split(/\s+/);return [a.slice(0,-1).join(" "),a[a.length-1]].filter(Boolean)};
+  function rwWho(){
+    const L=rwOn(); if(!L.length) return "";
+    return `<section class="rwho${L.length<3?" few":""}"><div class="wrap in"><div><h2>Who writes ${esc(RSNAME)}</h2><p>Students who research, write and check every piece.</p></div>
+      <div class="rwcs">${L.map((w,i)=>{const p=rwTop(w),n=rwNum(p),c=rwDid(w).length;return `<a class="rwc" href="#research/by/${esc(w.slug)}"><div class="rwp${!w.tile&&[1,3,4,6].includes(i%8)?" d":""}">${w.tile?`<img src="${esc(w.tile)}" alt="" loading="lazy">`:`<div class="rwi" aria-hidden="true">${esc(tmInit(w.name))}</div>`}<div class="rwn" aria-hidden="true">${n?`<b style="--k:${rwK(n)}">${esc(n)}</b>`:""}<span>${esc(rwLine(p))}</span></div></div>
+        <h3>${esc(w.name)}</h3><p>${esc(w.role)}<i>, </i><span>${c} ${c===1?"piece":"pieces"}</span></p><p class="lt">${esc(rwLine(p))}</p></a>`}).join("")}</div></div></section>`;
+  }
+  function rwPage(w){
+    const p=rwTop(w), n=rwNum(p), d=rwDid(w), nm=rwName(w), wd=(Math.max(...nm.map(x=>x.length))*.475).toFixed(2), cap=!p.figure&&((p.figures||[])[0]||[])[1], ot=rwOn().filter(x=>x!==w).slice(0,5);
+    return `<section class="head light rwv" style="padding:0"><div class="wrap"><h1 style="--w:${wd}">${nm.map(x=>`<span>${esc(x)}</span>`).join(" ")}</h1></div>
+      ${w.photo?`<div class="rwph"><img src="${esc(w.photo)}" alt="${esc(w.alt||w.name)}"></div>`:`<div class="rwg" aria-hidden="true">${esc(tmInit(w.name))}</div>`}
+      <div class="rwsay"><div class="wrap"><p>${esc(w.role)}<br>Accounting &amp; Finance Society, Deree</p><div class="rwb">${/^https:\/\//.test(w.linkedin||"")?`<a class="btn" href="${esc(w.linkedin)}" ${ext}>LinkedIn</a>`:""}<button class="btn ghost" type="button" id="rwShare">Share</button></div></div></div></section>
+    <section class="rwbig"><div class="wrap${n?"":" nof"}">${n?`<div><b style="--k:${rwK(n)}" aria-hidden="true">${esc(n)}</b>${cap?`<p class="cap">${esc(cap)}</p>`:""}</div>`:""}<div><p>${esc(rsSerName(p.series,1))}, ${esc(rsDate(p.date))}</p><h2>${esc(p.title)}</h2><p>${esc(p.summary)}</p><a class="btn" href="${esc(p.url)}">Read it</a></div></div></section>
+    ${d.length>1?`<section class="rwrow"><div class="wrap"><h2>Everything ${esc(nm[0])} worked on</h2>${d.map(([q,k])=>`<a href="${esc(q.url)}"><span class="rsk">${esc(rsSerName(q.series,1))}</span><h3>${esc(q.title)}</h3><span class="rsk">${k}</span><span class="rsk">${esc(rsDate(q.date))}</span></a>`).join("")}</div></section>`:""}
+    <section class="rwo"><div class="wrap">${ot.length?`<p>Also writing</p><div>${ot.map(x=>`<a href="#research/by/${esc(x.slug)}">${esc(x.name)}</a>`).join(", ")}</div>`:`<div><a href="#research">Read ${esc(RSNAME)}</a></div>`}</div></section>`;
+  }
+  function rwShare(w){
+    const g=document.createElement("dialog"); g.className="rwd"; g.setAttribute("aria-label","Share this page");
+    g.innerHTML=`<div><header><h2>Share this page</h2><button type="button">Close</button></header><figure><img src="research/by/${esc(w.slug)}/card.jpg" alt="The picture people see with the link"><figcaption><b>${esc(w.name)} in ${esc(RSNAME)}</b>dereeafsociety.com</figcaption></figure>
+      <div class="rwb"><a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(rwUrl(w,"share-linkedin"))}" ${ext}>Post on LinkedIn</a><button class="btn ghost" type="button" id="rwCopy">Copy link</button></div></div>`;
+    document.body.appendChild(g); g.addEventListener("close",()=>g.remove()); g.addEventListener("click",e=>{if(e.target===g) g.close()}); g.querySelector("header button").addEventListener("click",()=>g.close());
+    const c=g.querySelector("#rwCopy"), u=rwUrl(w,"share-copy"); c.addEventListener("click",()=>{const bad=()=>{prompt("Copy this link",u)};try{navigator.clipboard.writeText(u).then(()=>{c.textContent="Link copied";setTimeout(()=>{c.textContent="Copy link"},1600)},bad)}catch(e){bad()}});
+    g.showModal();
+  }
+  /* Initials fill the space they have, whatever the letters */
+  function rwFit(){document.querySelectorAll(".rwi,.rwg").forEach(x=>{x.style.setProperty("--f",1);const g=document.createRange();g.selectNodeContents(x);const w=g.getBoundingClientRect().width,c=x.classList.contains("rwi")?x.clientWidth*.86:innerWidth>860?Math.min(innerWidth,1160)*.56:innerWidth-60;if(w) x.style.setProperty("--f",Math.min(1.12,c/w).toFixed(3))})}
+  function rwWire(){
+    const w=rwFind(), b=document.getElementById("rwShare"); if(b&&w) b.addEventListener("click",()=>rwShare(w));
+    if(w&&window.afCount&&rwCur!==w.slug) afCount("/research/by/"+w.slug); rwCur=w?w.slug:location.hash==="#research"&&rsState==="ok"?"list":null;
+    rwFit(); if(document.fonts) document.fonts.ready.then(rwFit);
+    /* phones: each card opens once along the logo's slope, then closes */
+    if(rwIo) rwIo.disconnect(); if(rsCalm()||!("IntersectionObserver" in window)||matchMedia("(hover:hover) and (min-width:861px)").matches) return;
+    rwIo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){rwIo.unobserve(e.target);e.target.closest(".rwc").classList.add("peek")}}),{threshold:.75}); document.querySelectorAll(".rwp").forEach(p=>rwIo.observe(p));
+  }
+  /* Between the cards and a writer's page, the picture grows or shrinks into place */
+  function rwGo(){
+    const from=rwCur, w=rwFind(), to=w?w.slug:location.hash==="#research"?"list":null, d=document.querySelector(".rwd"); if(d) d.close();
+    if(from==="list") rwPos=window.scrollY;
+    const back=()=>{if(to==="list"&&from&&from!=="list") window.scrollTo(0,rwPos)};
+    if(!from||!to||from===to||rsCalm()||!document.startViewTransition){show();back();return}
+    const pic=()=>document.querySelector(".rwph,.rwg"), tile=s=>{const a=document.querySelector(`.rwc[href="#research/by/${s}"] .rwp`);return a}, set=(x,v)=>{if(x) x.style.viewTransitionName=v};
+    const a=from==="list"?tile(to):pic(); document.body.classList.add("rwvt"); set(a,"rwpic");
+    const t=document.startViewTransition(()=>{set(a,"");show();back();set(to==="list"?tile(from):pic(),"rwpic")});
+    t.finished.finally(()=>document.querySelectorAll(".rwph,.rwg,.rwp").forEach(x=>set(x,"")));
+  }
+  function rsBody(){ const w=rwFind(); if(w) return `<div id="rsBody">${rwPage(w)}</div>`; if(rwSlug()&&rsState==="wait") return `<div id="rsBody"><section class="head light rwv" style="padding:0"></section></div>`;
+    return `<div id="rsBody">${rsCoverHtml()}${rsFigs(rsLead())}<div id="rsMk"></div><div id="rsMore">${rsMore()}</div>${rwWho()}${rsState==="wait"||(RS&&RS.pieces.length>=5)?"":rsKinds()}</div>`; }
   function research(){
     return `${rsBody()}
-    <section class="s"><div class="wrap">
+    <section class="s" id="rsHow"${rwSlug()?" hidden":""}><div class="wrap">
       ${label("How we publish")}
       <div class="rsnote">
         <div><h4>Written by students</h4><p>Every piece is researched and written by student members of the Society.</p></div>
@@ -4836,8 +4931,9 @@ window.AFPlanner={markup,mount};
   function rsLoad(){
     if(rsState!=="wait") return;
     fetch("data/research.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()})
+      .then(d=>fetch("data/writers.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(x=>{RW=x.writers||[];return d}))
       .then(d=>{RS=d;RS.pieces=(d.pieces||[]).map(p=>({...p,series:rsKey(p.series)})).sort((a,b)=>b.date.localeCompare(a.date));rsState=RS.pieces.length?"ok":"none"})
-      .catch(()=>{rsState="none"}).then(()=>{const box=document.getElementById("rsBody"); if(box){box.outerHTML=rsBody(); rsWire(); rsMove(); rsBand(); hdr();}});
+      .catch(()=>{rsState="none"}).then(()=>{const box=document.getElementById("rsBody"); if(box){box.outerHTML=rsBody(); const how=document.getElementById("rsHow"); if(how) how.hidden=!!rwFind(); rsWire(); rwWire(); rsMove(); rsBand(); hdr();}});
   }
 
   function home(){
@@ -5266,7 +5362,7 @@ window.AFPlanner={markup,mount};
     document.getElementById("drawer").hidden=true; document.getElementById("menuBtn").setAttribute("aria-expanded","false");
     window.scrollTo(0,0); wire(); startFilm(); hdr();
     if(v==="planner"&&window.AFPlanner) window.AFPlanner.mount();
-    if(v==="research"){rsLoad();rsWire();rsMove();rsBand();}
+    if(v==="research"){if(rsState==="ok"){const how=document.getElementById("rsHow"); how.hidden=!!rwFind();} rsLoad();rsWire();rwWire();rsMove();rsBand();} else rwCur=null;
     cdShow(v);
     if(v==="play") location.replace("play/"+location.search);
   }
@@ -5298,7 +5394,7 @@ window.AFPlanner={markup,mount};
     }));
   }
   document.getElementById("menuBtn").addEventListener("click",e=>{const d=document.getElementById("drawer");d.hidden=!d.hidden;e.currentTarget.setAttribute("aria-expanded",String(!d.hidden));hdr();});
-  window.addEventListener("hashchange",show);
+  window.addEventListener("hashchange",rwGo); window.addEventListener("resize",rwFit);
   window.addEventListener("scroll",hdr,{passive:true});
   fetch("data/site.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;document.getElementById("foot").innerHTML=footer();menuLinks();show();mkLoad();})
     .catch(()=>{document.getElementById("app").innerHTML='<div class="wrap err">The page content could not load. Refresh the page, or email dc.afsoc@acg.edu.</div>'});
