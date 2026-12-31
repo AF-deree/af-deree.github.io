@@ -35,7 +35,7 @@ PAGE = """<!doctype html>
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{alt}">
 <meta name="twitter:card" content="summary_large_image">
-<!-- made from {ver} -->
+<!-- share picture made from {ver} -->
 <link rel="icon" href="../../../assets/favicon.png">
 <script>location.replace("/"+location.search+"#research/by/{slug}")</script>
 </head>
@@ -83,7 +83,7 @@ def main():
             for k in ("photo", "mask"):
                 if w.get(k): h.update(open(os.path.join(ROOT, w[k]), "rb").read())
             ver = h.hexdigest()[:10]
-            if os.path.isfile(card) and os.path.isfile(page) and f"made from {ver}" in open(page, encoding="utf-8").read():
+            if os.path.isfile(card) and os.path.isfile(page) and f"share picture made from {ver}" in open(page, encoding="utf-8").read():
                 continue
             pg.goto("about:blank")
             pg.set_content(CARD.format(size=round(144 * min(1, 9.6 / max(len(first), len(last), 1))), fw=500 if w.get("photo") else 520, first=e(first), last=e(last), art=art,
